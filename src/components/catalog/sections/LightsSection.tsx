@@ -69,7 +69,7 @@ export const LightsSection = async () => {
           <div className="relative aspect-4/3">
             <Image
               src={batteryPhoto}
-              alt="ExamVision Total LED with its battery on a dental tray"
+              alt="ExamVision PowerGo control unit with Total LED"
               fill
               unoptimized
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
@@ -182,7 +182,7 @@ export const LightsSection = async () => {
           <div className="relative aspect-4/3">
             <Image
               src={accessoriesPhoto}
-              alt="ExamVision loupes with LED light and a Visionshield"
+              alt="ExamVision loupes with LED light, filter and Visionshield"
               fill
               unoptimized
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
