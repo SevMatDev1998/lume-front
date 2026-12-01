@@ -60,6 +60,8 @@ export default function CatalogPage() {
             flipped={index % 2 === 1}
             className={cn("border-b-0", "background" in section && section.background)}
             blend={"background" in section}
+            imageClassName={"imageClassName" in section ? section.imageClassName : undefined}
+            textClassName={"textClassName" in section ? section.textClassName : undefined}
             wide
           >
             <CircleLink href={catalogSectionRoute(section.slug)} className="mt-6">

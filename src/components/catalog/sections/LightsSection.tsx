@@ -26,7 +26,9 @@ export const LightsSection = async () => {
         eyebrow="Products"
         title="ExamVision Lights"
         image={headingPhoto}
+        className="[--heading-bg:#3a3d3e]"
         imageClassName="max-sm:object-[50%_75%]"
+        fullScreen
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
@@ -42,8 +44,10 @@ export const LightsSection = async () => {
           </>
         }
       >
-        Add bright, white, shadow free light exactly in your field of view. Slim
-        and light LEDs with a focused spot.
+        Experience outstanding visibility with advanced LED illumination
+        engineered to complement your ExamVision loupes. Enjoy bright,
+        consistent, shadow-free light that reveals every detail of your working
+        field.
       </PageHeading>
 
       <ContentSection id="range" title="Light range">

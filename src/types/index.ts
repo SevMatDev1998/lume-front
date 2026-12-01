@@ -83,6 +83,7 @@ export interface ShowcaseHero {
   hero: {
     image: StaticImageData;
     background: string;
+    imageClassName?: string;
     intro: string;
     highlight: string;
   };

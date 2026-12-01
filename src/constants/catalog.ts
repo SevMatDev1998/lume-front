@@ -10,6 +10,7 @@ export const CATALOG_SECTIONS = [
   {
     slug: "loupes",
     image: loupesPhoto,
+    imageClassName: "scale-125 origin-[92%_62%]",
     paragraphs: [
       "Discover ExamVision TTL loupes, expertly handcrafted in Denmark and customized to your exact specifications. Combining premium optical components with exceptional Danish craftsmanship, they deliver outstanding clarity, precision, and comfort.",
       "Available in magnifications from 2.3x to 7.6x, tailored to your professional needs.",
@@ -51,7 +52,9 @@ export const CATALOG_SECTIONS = [
   {
     slug: "frames",
     image: framesPhoto,
-    background: "bg-black",
+    imageClassName: "scale-140",
+    textClassName: "lg:-mt-24",
+    background: "bg-black lg:pt-16",
     paragraphs: [
       "Crafted from premium-quality, lightweight materials, ExamVision frames combine exceptional comfort, durability, a remarkably lightweight feel, and elegant aesthetics. Engineered to retain their shape, they provide lasting reliability and comfort throughout the working day.",
     ],

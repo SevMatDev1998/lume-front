@@ -66,6 +66,7 @@ const ProductContent = async ({
           title={product.name}
           image={hero.image}
           className={hero.background}
+          imageClassName={hero.imageClassName}
           fullScreen
           actions={
             <>

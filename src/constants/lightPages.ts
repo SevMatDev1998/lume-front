@@ -108,6 +108,7 @@ export const LIGHT_PAGES: Record<string, LightPage> = {
     hero: {
       image: nanoHero,
       background: "[--heading-bg:#3f4143]",
+      imageClassName: "lg:object-[15%_top]",
       intro:
         "Essential Nano is an ultra-compact LED light, delivering natural white light exactly where you need it.",
       highlight: "Ultra-compact design, weighing only 9 grams",

@@ -15,6 +15,8 @@ export const LoupesSection = async () => {
         eyebrow="Products"
         title="ExamVision Loupes"
         image={headingPhoto}
+        className="[--heading-bg:#3a3d3e]"
+        fullScreen
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
