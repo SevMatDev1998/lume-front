@@ -93,7 +93,7 @@ export interface ShowcaseFeature {
   title: string;
   image: StaticImageData;
   subtitle?: string;
-  paragraphs?: string[];
+  paragraphs?: readonly string[];
   points?: string[];
 }
 

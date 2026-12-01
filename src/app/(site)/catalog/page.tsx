@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { catalogSectionRoute } from "@/enums/route.enum";
+import headingPhoto from "@/assets/catalog-heading.jpg";
+import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
 import { CATALOG_SECTIONS } from "@/constants/catalog";
-import { ButtonLink, Container, Placeholder } from "@/components/ui";
-import { ContactCta } from "@/components/sections/ContactCta";
+import { ButtonLink, CircleLink } from "@/components/ui";
+import { FeatureBlock } from "@/components/sections/FeatureBlock";
+import { FittingCta } from "@/components/sections/FittingCta";
+import { PageHeading } from "@/components/sections/PageHeading";
 import { cn } from "@/utils/cn";
 
 export const metadata: Metadata = {
@@ -13,35 +16,60 @@ export const metadata: Metadata = {
 export default function CatalogPage() {
   return (
     <>
-      <section className="relative flex min-h-72 items-end bg-ink text-white sm:min-h-96">
-        <Container className="py-10">
-          <p className="mb-3 text-xs tracking-widest text-white/60 uppercase">Lume · ExamVision</p>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Loupes & Lights</h1>
-          <p className="mt-3 max-w-md text-white/70">
-            Handmade Danish loupes fitted to you. Magnification from 2.3x to 7.6x.
-          </p>
-        </Container>
-      </section>
+      <PageHeading
+        eyebrow="Lume · ExamVision"
+        title="Loupes & Lights"
+        image={headingPhoto}
+        className="[--heading-bg:#2b323b]"
+        imageClassName="lg:object-[50%_30%] lg:origin-left lg:translate-x-[5%] lg:translate-y-[6%] lg:scale-[1.35] max-lg:origin-[40%_36%] max-lg:scale-[1.85] max-sm:scale-100"
+        imageWrapperClassName="lg:left-0 lg:w-full max-sm:bottom-auto max-sm:aspect-4/3"
+        overlayClassName="max-sm:bg-linear-to-t max-sm:from-(--heading-bg) max-sm:via-transparent max-sm:via-35% lg:bg-[linear-gradient(to_top,var(--heading-bg),transparent_25%),linear-gradient(to_right,var(--heading-bg)_20%,color-mix(in_srgb,var(--heading-bg)_70%,transparent)_35%,color-mix(in_srgb,var(--heading-bg)_15%,transparent)_50%,transparent_62%)]"
+        fullScreen
+        actions={
+          <>
+            <ButtonLink href={RouteEnum.BOOKING} variant="light">
+              Book a visit
+            </ButtonLink>
+            <ButtonLink
+              href="#sections"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-ink"
+            >
+              View products
+            </ButtonLink>
+          </>
+        }
+      >
+        <p>
+          Five design awards stand behind the most customisable loupes on the
+          market. Each pair is handmade in Denmark to your measurements and
+          prescription, with magnification from 2.3x to 7.6x. Maximum
+          sharpness, detailed vision and an ergonomic working posture. Without
+          compromise.
+        </p>
+      </PageHeading>
 
-      {CATALOG_SECTIONS.map((section, index) => (
-        <section key={section.slug} className="border-b border-line">
-          <div className="grid items-center lg:grid-cols-2">
-            <Placeholder className={cn("aspect-video lg:aspect-auto lg:h-full lg:min-h-96", index % 2 && "lg:order-2")}>
-              {section.title} photo
-            </Placeholder>
-            <div className="flex flex-col gap-4 px-4 py-10 sm:px-10 lg:px-16">
-              <span className="text-xs tracking-widest text-muted">{String(index + 1).padStart(2, "0")}</span>
-              <h2 className="text-3xl font-semibold">{section.title}</h2>
-              <p className="max-w-md text-muted">{section.description}</p>
-              <ButtonLink href={catalogSectionRoute(section.slug)} variant="outline" className="w-max">
-                Explore →
-              </ButtonLink>
-            </div>
-          </div>
-        </section>
-      ))}
+      <div id="sections" className="theme-dark">
+        {CATALOG_SECTIONS.map((section, index) => (
+          <FeatureBlock
+            key={section.slug}
+            title={section.title}
+            image={section.image}
+            paragraphs={section.paragraphs}
+            alt={section.title}
+            flipped={index % 2 === 1}
+            className={cn("border-b-0", "background" in section && section.background)}
+            blend={"background" in section}
+            wide
+          >
+            <CircleLink href={catalogSectionRoute(section.slug)} className="mt-6">
+              Explore
+            </CircleLink>
+          </FeatureBlock>
+        ))}
+      </div>
 
-      <ContactCta />
+      <FittingCta />
     </>
   );
 }

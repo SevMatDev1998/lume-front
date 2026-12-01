@@ -11,6 +11,8 @@ type PageHeadingProps = {
   image?: StaticImageData;
   className?: string;
   imageClassName?: string;
+  overlayClassName?: string;
+  imageWrapperClassName?: string;
   fullScreen?: boolean;
 };
 
@@ -22,6 +24,8 @@ export const PageHeading = ({
   image,
   className,
   imageClassName,
+  overlayClassName,
+  imageWrapperClassName,
   fullScreen,
 }: PageHeadingProps) => {
   const content = (
@@ -71,7 +75,11 @@ export const PageHeading = ({
       )}
     >
       <div
-        className={cn("absolute inset-0", fullScreen ? "lg:left-auto lg:w-[60%]" : "sm:left-auto sm:h-full sm:max-w-[60%]")}
+        className={cn(
+          "absolute inset-0 overflow-hidden",
+          fullScreen ? "lg:left-auto lg:w-[60%]" : "sm:left-auto sm:h-full sm:max-w-[60%]",
+          imageWrapperClassName,
+        )}
         style={fullScreen ? undefined : { aspectRatio: `${image.width} / ${image.height}` }}
       >
         <Image
@@ -91,6 +99,7 @@ export const PageHeading = ({
           className={cn(
             "absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent lg:from-(--heading-bg) lg:via-transparent lg:via-30%",
             !fullScreen && "sm:from-(--heading-bg) sm:via-transparent sm:via-30%",
+            overlayClassName,
           )}
         />
       </div>
