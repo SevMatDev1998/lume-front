@@ -4,14 +4,18 @@ import { getCatalog } from "@/api/catalog";
 import { FRAME_DETAILS } from "@/constants/frames";
 import { BROCHURE_PDF } from "@/constants/optics";
 import { ButtonLink, Container } from "@/components/ui";
+import { APPLE_FONT } from "@/components/catalog/examvisionStyles";
 import { FrameShowcase } from "@/components/catalog/FrameShowcase";
 import { PageHeading } from "@/components/sections/PageHeading";
 
 export const FramesSection = async () => {
   const catalog = await getCatalog();
-  const nameOf = (slug: string) => catalog.find((product) => product.slug === slug)?.name;
+  const nameOf = (slug: string) =>
+    catalog.find((product) => product.slug === slug)?.name;
   const loupeNames = Object.fromEntries(
-    catalog.filter((product) => product.category?.slug === "loupes").map((loupe) => [loupe.slug, loupe.name]),
+    catalog
+      .filter((product) => product.category?.slug === "loupes")
+      .map((loupe) => [loupe.slug, loupe.name]),
   );
 
   return (
@@ -38,31 +42,41 @@ export const FramesSection = async () => {
         }
       >
         <p>
-          Selecting the right frame to support your loupes is just as important as selecting the correct magnification.
+          Selecting the right frame to support your loupes is just as important
+          as selecting the correct magnification.
           <br />
-          With ExamVision, you can expect an extensive range of colours and frames that not only provide support, comfort
-          and functionality but also elevate your professional appearance.
+          With ExamVision, you can expect an extensive range of colours and
+          frames that not only provide support, comfort and functionality but
+          also elevate your professional appearance.
         </p>
       </PageHeading>
 
-      {FRAME_DETAILS.map((frame, index) => (
-        <FrameShowcase
-          key={frame.slug}
-          frame={frame}
-          title={nameOf(frame.slug) ?? frame.slug}
-          loupeNames={loupeNames}
-          className={index % 2 === 1 ? "bg-[#f6f6f6]" : undefined}
-        />
-      ))}
+      <div className={APPLE_FONT}>
+        {FRAME_DETAILS.map((frame) => (
+          <FrameShowcase
+            key={frame.slug}
+            frame={frame}
+            title={nameOf(frame.slug) ?? frame.slug}
+            loupeNames={loupeNames}
+          />
+        ))}
 
-      <section>
-        <Container className="flex flex-col items-start gap-6 py-14 sm:py-20">
-          <h2 className="text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">Downloads</h2>
-          <ButtonLink href={BROCHURE_PDF} target="_blank" rel="noreferrer" variant="outline">
-            Corporate Brochure Dental (PDF)
-          </ButtonLink>
-        </Container>
-      </section>
+        <section>
+          <Container className="flex flex-col items-start gap-6 py-14 sm:py-20">
+            <h2 className="text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">
+              Downloads
+            </h2>
+            <ButtonLink
+              href={BROCHURE_PDF}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-[#0071e3] text-white hover:bg-[#0077ed]"
+            >
+              Corporate Brochure Dental (PDF)
+            </ButtonLink>
+          </Container>
+        </section>
+      </div>
     </>
   );
 };
