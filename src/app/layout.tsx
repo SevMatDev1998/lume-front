@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Inter, Noto_Sans_Armenian } from "next/font/google";
+import { DM_Serif_Display, Inter, Noto_Sans_Armenian, Roboto } from "next/font/google";
 import { StoreProvider } from "@/providers/StoreProvider";
 import "./globals.css";
 
@@ -19,6 +19,12 @@ const dmSerif = DM_Serif_Display({
   weight: "400",
 });
 
+const roboto = Roboto({
+  variable: "--font-roboto-face",
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "700"],
+});
+
 export const metadata: Metadata = {
   title: {
     template: "%s | Lume",
@@ -29,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${notoArmenian.variable} ${dmSerif.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${notoArmenian.variable} ${dmSerif.variable} ${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <StoreProvider>{children}</StoreProvider>
       </body>

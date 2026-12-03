@@ -1,72 +1,68 @@
+import headingPhoto from "@/assets/catalog-frames.jpg";
 import RouteEnum from "@/enums/route.enum";
-import { ProductImage } from "@/components/product/ProductImage";
-import { getCategoryProducts } from "@/api/catalog";
-import { optionValues, specValue } from "@/utils/catalog";
-import { Button, ButtonLink, Chip } from "@/components/ui";
-import { ContentSection } from "@/components/sections/ContentSection";
+import { getCatalog } from "@/api/catalog";
+import { FRAME_DETAILS } from "@/constants/frames";
+import { BROCHURE_PDF } from "@/constants/optics";
+import { ButtonLink, Container } from "@/components/ui";
+import { FrameShowcase } from "@/components/catalog/FrameShowcase";
 import { PageHeading } from "@/components/sections/PageHeading";
-import { cn } from "@/utils/cn";
-
-const ChipList = ({ label, items }: { label: string; items: string[] }) =>
-  items.length > 0 && (
-    <div>
-      <p className="mb-1.5 text-xs tracking-wider text-muted uppercase">{label}</p>
-      <div className="flex flex-wrap gap-1">
-        {items.map((item) => (
-          <Chip key={item}>{item}</Chip>
-        ))}
-      </div>
-    </div>
-  );
 
 export const FramesSection = async () => {
-  const frames = await getCategoryProducts("frames");
+  const catalog = await getCatalog();
+  const nameOf = (slug: string) => catalog.find((product) => product.slug === slug)?.name;
+  const loupeNames = Object.fromEntries(
+    catalog.filter((product) => product.category?.slug === "loupes").map((loupe) => [loupe.slug, loupe.name]),
+  );
 
   return (
     <>
       <PageHeading
         eyebrow="Products"
         title="ExamVision Frames"
+        image={headingPhoto}
+        className="[--heading-bg:#000]"
+        fullScreen
         actions={
           <>
-            <ButtonLink href={RouteEnum.CONFIGURATOR}>Design your own loupe</ButtonLink>
-            <ButtonLink href={RouteEnum.BOOKING} variant="outline">
-              Try them on
+            <ButtonLink href={RouteEnum.BOOKING} variant="light">
+              Book a visit
+            </ButtonLink>
+            <ButtonLink
+              href={RouteEnum.CONFIGURATOR}
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-ink"
+            >
+              Design your own loupe
             </ButtonLink>
           </>
         }
       >
-        The frame matters as much as the magnification. Choose the shape, colour and size that fit you.
+        <p>
+          Selecting the right frame to support your loupes is just as important as selecting the correct magnification.
+          <br />
+          With ExamVision, you can expect an extensive range of colours and frames that not only provide support, comfort
+          and functionality but also elevate your professional appearance.
+        </p>
       </PageHeading>
 
-      {frames.map((frame, index) => (
-        <section key={frame.slug} id={frame.slug} className="scroll-mt-header border-t border-line">
-          <div className="grid items-center lg:grid-cols-2">
-            <ProductImage
-              src={frame.images[0]}
-              alt={frame.name}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={cn("aspect-video lg:aspect-auto lg:h-full lg:min-h-[28rem]", index % 2 && "lg:order-2")}
-            />
-            <div className="flex flex-col gap-4 px-4 py-10 sm:px-10 lg:px-16">
-              <span className="text-xs tracking-widest text-muted">{String(index + 1).padStart(2, "0")}</span>
-              <h2 className="text-3xl font-semibold">{frame.name}</h2>
-              <p className="max-w-md text-muted">{frame.description}</p>
-              <p className="text-sm">
-                {[specValue(frame, "Material"), specValue(frame, "Weight")].filter(Boolean).join(" · ")}
-              </p>
-              <ChipList label="Colours" items={optionValues(frame, "COLOR")} />
-              <ChipList label="Temple tips" items={optionValues(frame, "TEMPLE_TIP")} />
-              <ChipList label="Sizes" items={optionValues(frame, "SIZE")} />
-              <ChipList label="Fits loupes" items={specValue(frame, "Fits loupes")?.split(", ") ?? []} />
-            </div>
-          </div>
-        </section>
+      {FRAME_DETAILS.map((frame, index) => (
+        <FrameShowcase
+          key={frame.slug}
+          frame={frame}
+          title={nameOf(frame.slug) ?? frame.slug}
+          loupeNames={loupeNames}
+          className={index % 2 === 1 ? "bg-[#f6f6f6]" : undefined}
+        />
       ))}
 
-      <ContentSection title="Downloads">
-        <Button variant="outline">Corporate Brochure Dental (PDF)</Button>
-      </ContentSection>
+      <section>
+        <Container className="flex flex-col items-start gap-6 py-14 sm:py-20">
+          <h2 className="text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">Downloads</h2>
+          <ButtonLink href={BROCHURE_PDF} target="_blank" rel="noreferrer" variant="outline">
+            Corporate Brochure Dental (PDF)
+          </ButtonLink>
+        </Container>
+      </section>
     </>
   );
 };

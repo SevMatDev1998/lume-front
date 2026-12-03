@@ -1,128 +1,113 @@
-import { Button, ButtonLink, Placeholder } from "@/components/ui";
-import { ContentSection, InfoCard } from "@/components/sections/ContentSection";
+import headingPhoto from "@/assets/optics-heading.jpg";
+import { ButtonLink, Container } from "@/components/ui";
+import { FeatureBlock } from "@/components/sections/FeatureBlock";
 import { PageHeading } from "@/components/sections/PageHeading";
-
-const BUILT_IN = [
-  ["Eye protection", "Coatings that filter harmful light are built into the lenses."],
-  ["Smudge resistance", "Lenses repel dust, grease and fingerprints."],
-  ["No reflections", "Anti reflective optics give a clear, bright image."],
-  ["Any prescription", "Loupe and carrier lenses take any prescription, and can be updated later."],
-];
-
-const LENS_TYPES = [
-  [
-    "Monofocal lenses",
-    "Correct one distance. Good for most users under 40. Later a near or intermediate correction may be needed.",
-  ],
-  [
-    "Multifocal lenses",
-    "Several powers in one lens without visible lines. They replace bifocals and are easy to get used to.",
-  ],
-];
-
-const COATINGS = [
-  ["Hi-index lenses", "Thinner and lighter than standard lenses. Standard in all loupes."],
-  [
-    "VLP coating",
-    "Vision and Lens Protection: scratch resistant, anti reflective, filters 99% of UV and repels dust. Standard on all lenses.",
-  ],
-];
-
-const BLP_RISKS = [
-  "Long hours under LED light above 4,500 K",
-  "Age over 45",
-  "Family history of AMD",
-  "Early signs of AMD",
-];
+import { SectionIntro } from "@/components/sections/SectionIntro";
+import {
+  BLP_NOTE,
+  BLUE_LIGHT_PROTECTION,
+  BROCHURE_PDF,
+  OPTICAL_SOLUTIONS,
+  OPTICAL_SPECIALISTS,
+  PROTECTIVE_COATINGS,
+  UV_CURING_WARNING,
+} from "@/constants/optics";
 
 export const OpticsSafetySection = () => (
   <>
     <PageHeading
       eyebrow="Products"
-      title="Top quality optics and specialist advice"
+      title="Top-quality Optics and Specialist Advice"
+      image={headingPhoto}
+      className="[--heading-bg:#332d27] [&_h1]:max-w-[10em]"
+      fullScreen
       actions={
         <>
-          <ButtonLink href="#optical-solutions">Optical solutions</ButtonLink>
-          <ButtonLink href="#coatings" variant="outline">
+          <ButtonLink href="#optical-solutions" variant="light">
+            Optical solutions
+          </ButtonLink>
+          <ButtonLink
+            href="#coatings"
+            variant="outline"
+            className="border-white text-white hover:bg-white hover:text-ink"
+          >
             Coatings and filters
           </ButtonLink>
         </>
       }
     >
-      Loupes fitted to you improve both your vision and your posture.
-    </PageHeading>
-
-    <section className="border-t border-line">
-      <div className="grid items-center lg:grid-cols-2">
-        <Placeholder className="aspect-video lg:aspect-auto lg:h-full lg:min-h-96">Optometrist photo</Placeholder>
-        <div className="flex flex-col gap-4 px-4 py-10 sm:px-10 lg:px-16">
-          <h2 className="text-3xl font-semibold">Optical specialists</h2>
-          <p className="max-w-md text-muted">
-            We take your measurements at your workplace. Danish optometrists make every loupe to measure, and each one
-            passes quality control before it is shipped.
+      ExamVision is a specialist in optics. As its official dealer in Armenia, we fit every loupe to you individually, for sharper vision and a better working posture.    </PageHeading>
+    <section className="bg-[#f6f6f6]">
+      <Container className="flex flex-col gap-10 py-14 sm:py-20">
+        <div className="flex flex-col gap-6">
+          <h2 className="max-w-4xl text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">
+            Optical Specialists
+          </h2>
+          <p className="max-w-5xl text-[17px] leading-[1.6] font-light text-muted">
+            ExamVision specialises in optics and optical solutions. We are proud to offer the most customisable loupes
+            on the market, built from only the finest components and with a wide range of magnifications. Our ExamVision
+            specialists can take your unique measurements at your place of work. Your loupes and magnification of choice
+            will then be made to measure by optometrists in Denmark. All our products are the result of a perfect synergy
+            between technology and handcraft. We produce and assemble each loupe based on individual measurements. They
+            then undergo a rigorous quality control process before leaving the factory.
           </p>
         </div>
-      </div>
+        <div className="flex max-w-5xl flex-col gap-10">
+          {OPTICAL_SPECIALISTS.map((item) => (
+            <div key={item.title} className="flex flex-col gap-4">
+              <h3 className="text-2xl font-medium tracking-tight sm:text-3xl">{item.title}</h3>
+              <p className="text-[17px] leading-[1.6] font-light text-muted">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
     </section>
 
-    <ContentSection
-      title="The most customisable loupes on the market"
-      intro="Together we choose the oculars and carrier lenses that fit your eyes and your work."
-    >
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {BUILT_IN.map(([title, text]) => (
-          <InfoCard key={title} title={title}>
-            {text}
-          </InfoCard>
-        ))}
-      </div>
-    </ContentSection>
+    <SectionIntro id="optical-solutions" title="Ultimate Optical Solutions">
+      <p>Carrier lens solutions - 100% customised.</p>
+    </SectionIntro>
+    {OPTICAL_SOLUTIONS.map((feature, index) => (
+      <FeatureBlock key={feature.title} {...feature} alt={feature.title} flipped={index % 2 === 1} className="border-b-0" />
+    ))}
 
-    <ContentSection id="optical-solutions" title="Optical solutions" intro="Carrier lenses are fully made for you.">
-      <div className="grid gap-3 sm:grid-cols-2">
-        {LENS_TYPES.map(([title, text]) => (
-          <InfoCard key={title} title={title}>
-            {text}
-          </InfoCard>
-        ))}
-      </div>
-    </ContentSection>
+    <div className="bg-[#f6f6f6]">
+      <SectionIntro id="coatings" title="Protective Coatings and Filters">
+        <p>
+          ExamVision offers you world class optics with the finest anti-reflective, protective coatings built into the
+          carrier lenses. They provide you with a lightweight, high-quality loupe which is more scratch-resistant and has
+          increased light transmission to protect and improve your vision. Effective, protective coatings offer you and
+          your eyes protection against harmful UV and Blue light.
+        </p>
+      </SectionIntro>
+      {PROTECTIVE_COATINGS.map((feature, index) => (
+        <FeatureBlock key={feature.title} {...feature} alt={feature.title} flipped={index % 2 === 1} className="border-b-0" />
+      ))}
+    </div>
 
-    <ContentSection
-      id="coatings"
-      title="Protective coatings and filters"
-      intro="Coatings built into the lenses make the loupe lighter, more scratch resistant and brighter."
-    >
-      <div className="grid gap-3 sm:grid-cols-2">
-        {COATINGS.map(([title, text]) => (
-          <InfoCard key={title} title={title}>
-            {text}
-          </InfoCard>
-        ))}
-      </div>
-    </ContentSection>
+    <SectionIntro title="Extra Protection Against Blue-Violet Light">
+      <p>Protect yourself. High quality work depends on healthy eyes.</p>
+    </SectionIntro>
+    {BLUE_LIGHT_PROTECTION.map((feature, index) => (
+      <FeatureBlock key={feature.title} {...feature} alt={feature.title} flipped={index % 2 === 1} className="border-b-0">
+        {index === BLUE_LIGHT_PROTECTION.length - 1 && (
+          <>
+            <p className="text-lg font-light text-muted">{BLP_NOTE}</p>
+            <p className="text-lg font-light">
+              <span className="font-semibold">NOTE:</span> {UV_CURING_WARNING}
+            </p>
+          </>
+        )}
+      </FeatureBlock>
+    ))}
 
-    <ContentSection
-      title="Extra protection against blue violet light"
-      intro="Blue violet light between 400 and 455 nm passes the VLP coating and can contribute to cataract and AMD."
-    >
-      <div className="grid gap-3 lg:grid-cols-2">
-        <InfoCard title="BlueLight Protection (BLP)">
-          Optional for ocular and carrier lenses. About three times more effective against UV and blue violet light than
-          standard prescription lenses. It does not replace a filter for UV curing lights.
-        </InfoCard>
-        <InfoCard title="Recommended if you have">
-          <ul className="flex list-disc flex-col gap-1 pl-4">
-            {BLP_RISKS.map((risk) => (
-              <li key={risk}>{risk}</li>
-            ))}
-          </ul>
-        </InfoCard>
-      </div>
-    </ContentSection>
+    <section>
+      <Container className="flex flex-col items-start gap-6 py-14 sm:py-20">
+        <h2 className="text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">Downloads</h2>
+        <ButtonLink href={BROCHURE_PDF} target="_blank" rel="noreferrer" variant="outline">
+          Corporate Brochure Dental (PDF)
+        </ButtonLink>
+      </Container>
+    </section>
 
-    <ContentSection title="Downloads">
-      <Button variant="outline">Corporate Brochure Dental (PDF)</Button>
-    </ContentSection>
   </>
 );

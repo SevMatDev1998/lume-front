@@ -9,6 +9,7 @@
   --color-page: #ffffff;
   --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, sans-serif;
   --font-logo: var(--font-dm-serif), serif;
+  --font-ev: var(--font-roboto-face), Helvetica, Arial, sans-serif;
   --font-nav: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --spacing-header: 3.5rem;
 }
@@ -22,6 +23,13 @@
 body {
   background: var(--color-page);
   color: var(--color-ink);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 @utility theme-dark {

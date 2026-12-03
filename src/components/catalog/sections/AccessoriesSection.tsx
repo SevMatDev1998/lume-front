@@ -1,58 +1,80 @@
-import Link from "next/link";
-import { ProductImage } from "@/components/product/ProductImage";
+import headingPhoto from "@/assets/catalog-accessories.jpg";
 import { productRoute } from "@/enums/route.enum";
-import { ButtonLink } from "@/components/ui";
-import { getCategoryProducts } from "@/api/catalog";
-import { CatalogProduct } from "@/types";
-import { ContentSection } from "@/components/sections/ContentSection";
+import { LIGHT_ACCESSORIES, LOUPE_ACCESSORIES } from "@/constants/accessories";
+import { ButtonLink, CircleLink } from "@/components/ui";
+import { FeatureBlock } from "@/components/sections/FeatureBlock";
 import { PageHeading } from "@/components/sections/PageHeading";
+import { SectionIntro } from "@/components/sections/SectionIntro";
 
-const AccessoryGrid = ({ items }: { items: CatalogProduct[] }) => (
-  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {items.map(({ slug, name, description, images }) => (
-      <Link
-        key={slug}
-        href={productRoute("accessories", slug)}
-        className="overflow-hidden rounded-xl border border-line hover:border-ink"
-      >
-        <ProductImage src={images[0]} alt={name} sizes="(min-width: 1024px) 33vw, 100vw" className="aspect-video" />
-        <div className="p-4">
-          <h3 className="font-semibold">{name}</h3>
-          {description && <p className="mt-1 text-sm text-muted">{description}</p>}
-        </div>
-      </Link>
-    ))}
-  </div>
+const AccessoryBlocks = ({
+  items,
+  startFlipped,
+}: {
+  items: (typeof LOUPE_ACCESSORIES)[number][];
+  startFlipped?: boolean;
+}) =>
+  items.map(({ slug, title, subtitle, image, paragraphs, pdf }, index) => (
+    <FeatureBlock
+      key={slug}
+      title={title}
+      subtitle={subtitle}
+      image={image}
+      paragraphs={paragraphs}
+      alt={title}
+      flipped={(index % 2 === 1) !== Boolean(startFlipped)}
+      className="border-b-0"
+    >
+      {pdf && (
+        <a href={pdf.href} target="_blank" rel="noreferrer" className="text-lg font-light underline">
+          {pdf.label}
+        </a>
+      )}
+      <CircleLink href={productRoute("accessories", slug)} className="mt-4">
+        Explore
+      </CircleLink>
+    </FeatureBlock>
+  ));
+
+export const AccessoriesSection = () => (
+  <>
+    <PageHeading
+      eyebrow="ExamVision"
+      title="Accessories"
+      image={headingPhoto}
+      className="[--heading-bg:#2c2c2e]"
+      fullScreen
+      actions={
+        <>
+          <ButtonLink href="#loupes" variant="light">
+            Loupes accessories
+          </ButtonLink>
+          <ButtonLink
+            href="#lights"
+            variant="outline"
+            className="border-white text-white hover:bg-white hover:text-ink"
+          >
+            Lights accessories
+          </ButtonLink>
+        </>
+      }
+    >
+      ExamVision provides a range of products which complement and complete your loupes. Our specialists in optics and
+      ergonomics ensure a solution tailored entirely to you.
+    </PageHeading>
+
+    <SectionIntro id="loupes" title="Loupe Accessories">
+      <p>
+        The ExamVision range of loupe and light accessories adds unique design features and functionality to your
+        loupes.
+      </p>
+    </SectionIntro>
+    <AccessoryBlocks items={LOUPE_ACCESSORIES} />
+
+    <div className="bg-[#f6f6f6]">
+      <SectionIntro id="lights" title="Lights Accessories">
+        <p>ExamVision provides a range of products which complement and complete your light.</p>
+      </SectionIntro>
+      <AccessoryBlocks items={LIGHT_ACCESSORIES} startFlipped />
+    </div>
+  </>
 );
-
-export const AccessoriesSection = async () => {
-  const accessories = await getCategoryProducts("accessories");
-  const bySubcategory = (slug: string) => accessories.filter((product) => product.subcategory.slug === slug);
-
-  return (
-    <>
-      <PageHeading
-        eyebrow="Products"
-        title="ExamVision Accessories"
-        actions={
-          <>
-            <ButtonLink href="#loupes">Loupe accessories</ButtonLink>
-            <ButtonLink href="#lights" variant="outline">
-              Light accessories
-            </ButtonLink>
-          </>
-        }
-      >
-        Protection, comfort and style for your loupes and lights.
-      </PageHeading>
-
-      <ContentSection id="loupes" title="Loupe accessories">
-        <AccessoryGrid items={bySubcategory("loupe-accessories")} />
-      </ContentSection>
-
-      <ContentSection id="lights" title="Light accessories">
-        <AccessoryGrid items={bySubcategory("light-accessories")} />
-      </ContentSection>
-    </>
-  );
-};
