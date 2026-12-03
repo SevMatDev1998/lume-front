@@ -1,6 +1,6 @@
-import RouteEnum, { catalogSectionRoute, professionRoute } from "@/enums/route.enum";
+import RouteEnum, { catalogSectionRoute, professionPageRoute } from "@/enums/route.enum";
 import { CATALOG_SECTIONS } from "@/constants/catalog";
-import { PROFESSION_AUDIENCES } from "@/constants/professions";
+import { PROFESSION_GATEWAY } from "@/constants/professions";
 
 export const MAIN_NAV = [
   { href: RouteEnum.CONFIGURATOR, label: "3D Configurator" },
@@ -17,7 +17,7 @@ export const DROPDOWN_NAV = [
   {
     label: "Professions",
     href: RouteEnum.PROFESSIONS,
-    items: PROFESSION_AUDIENCES.map((profession) => ({ href: professionRoute(profession.slug), title: profession.title })),
+    items: PROFESSION_GATEWAY.map((profession) => ({ href: professionPageRoute(profession.slug), title: profession.title })),
   },
   {
     label: "Service & Warranty",

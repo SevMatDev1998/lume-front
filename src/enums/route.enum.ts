@@ -21,8 +21,7 @@ export enum RouteEnum {
 export const catalogSectionRoute = (section: string) =>
   `${RouteEnum.CATALOG}/${section}`;
 
-export const professionRoute = (slug: string) =>
-  `${RouteEnum.PROFESSIONS}#${slug}`;
+export const professionPageRoute = (slug: string) => `${RouteEnum.PROFESSIONS}/${slug}`;
 
 export const productRoute = (section: string, slug: string) =>
   `${RouteEnum.CATALOG}/${section}/${slug}`;

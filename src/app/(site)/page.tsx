@@ -2,12 +2,12 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import heroDesktopPhoto from "@/assets/hero-desktop.jpg";
 import heroMobilePhoto from "@/assets/hero-mobile.jpg";
-import RouteEnum, { professionRoute } from "@/enums/route.enum";
+import RouteEnum, { professionPageRoute } from "@/enums/route.enum";
 import { ModelCard } from "@/components/catalog/ModelCard";
 import { getCategoryProducts } from "@/api/catalog";
 import { Badge, ButtonLink, Container, Placeholder } from "@/components/ui";
 import { ContactCta } from "@/components/sections/ContactCta";
-import { PROFESSION_AUDIENCES } from "@/constants/professions";
+import { PROFESSION_GATEWAY } from "@/constants/professions";
 
 const heroImage = { alt: "Two people wearing ExamVision loupes", fill: true, unoptimized: true } as const;
 const heroDesktop = getImageProps({ ...heroImage, src: heroDesktopPhoto }).props;
@@ -60,11 +60,11 @@ export default async function HomePage() {
 
       <Container className="border-t border-line py-14">
         <h2 className="mb-6 text-2xl font-semibold">Who it is for</h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {PROFESSION_AUDIENCES.map((profession) => (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+          {PROFESSION_GATEWAY.map((profession) => (
             <Link
               key={profession.slug}
-              href={professionRoute(profession.slug)}
+              href={professionPageRoute(profession.slug)}
               className="rounded-xl bg-soft p-5 text-sm font-semibold hover:bg-line"
             >
               {profession.title}

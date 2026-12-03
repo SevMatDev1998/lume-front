@@ -98,6 +98,19 @@ export interface ShowcaseFeature {
   points?: string[];
 }
 
+export type ArticleSection = Partial<Pick<ShowcaseFeature, "title" | "paragraphs" | "points">>;
+
+export interface ProfessionPage {
+  slug: string;
+  title: string;
+  intro: string;
+  image: StaticImageData;
+  article: ArticleSection[];
+  more: ArticleSection[];
+  sectors?: (ShowcaseFeature & { loupe: string })[];
+  faq?: { question: string; answer: string[] }[];
+}
+
 export interface LightPage extends ShowcaseHero {
   features: ShowcaseFeature[];
 }
