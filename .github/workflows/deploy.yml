@@ -19,17 +19,20 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_API_URL: https://lume-back-pkn3.onrender.com/api
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Wake up API
+        run: curl -sSf -o /dev/null --max-time 120 --retry 10 --retry-delay 15 --retry-all-errors "$NEXT_PUBLIC_API_URL/products"
       - run: npm ci
       - run: npm run build
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_API_URL: https://lume-back-pkn3.onrender.com/api
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
