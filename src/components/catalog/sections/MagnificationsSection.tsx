@@ -32,6 +32,9 @@ export const MagnificationsSection = async () => {
         title="ExamVision Magnifications"
         image={headingPhoto}
         className="[--heading-bg:#3a3d3e] [&_h1]:max-w-[9em]"
+        imageWrapperClassName="lg:w-[72%]"
+        imageClassName="lg:object-[100%_top] lg:[transform-origin:38%_22%] lg:[transform:scale(1.7)]"
+        overlayClassName="lg:from-(--heading-bg) lg:from-0% lg:via-(--heading-bg)/50 lg:via-18% lg:to-transparent lg:to-45%"
         fullScreen
         actions={
           <>
@@ -80,20 +83,18 @@ export const MagnificationsSection = async () => {
             </h2>
             <div className="flex max-w-2xl flex-col gap-2 text-muted">
               <p>
-                This overview shows the magnification, depth of field (DoF), and
-                field of view (FoV) for our different loupe systems. The Kepler
-                system uses angular magnification, while the Galilean system
-                uses linear magnification.
+                Compare magnification, depth of field (DoF) and field of view
+                (FoV) across our loupe systems.
+              </p>
+              <p>
+                The Kepler system uses angular magnification, while the Galilean
+                system uses linear magnification.
               </p>
               <p>
                 Please note that the perceived magnification may vary depending
                 on working distance and prescription and DoF varies depending on
                 age. The examples shown here are based on a working distance of
-                45 cm. For more details on{" "}
-                <a href="#galilean" className="underline">
-                  each magnification
-                </a>
-                , see below.
+                45 cm.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -127,6 +128,7 @@ export const MagnificationsSection = async () => {
       <ContentSection
         title="Designed Meticulously to Meet Specific Demands and Needs"
         intro="Why use loupes and magnification?"
+        className="[&_h2]:text-[1.875rem] sm:[&_h2]:text-[2.344rem] [&_h2+div]:text-xl [&_h3]:text-xl [&_h3+div]:text-[1.094rem]"
       >
         <div className="grid gap-3 sm:grid-cols-2">
           {LOUPE_REASONS.map((reason) => (

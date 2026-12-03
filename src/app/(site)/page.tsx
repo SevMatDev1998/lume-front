@@ -19,10 +19,14 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative flex min-h-[calc(100svh-var(--spacing-header))] items-end bg-black text-white lg:items-center">
-        <div className="absolute inset-0 lg:left-auto lg:w-[60%] xl:w-[70%]">
+        <div className="absolute inset-0 overflow-hidden lg:left-auto lg:w-[60%] xl:w-[70%]">
           <picture>
             <source media="(min-width: 640px)" srcSet={heroDesktop.src} />
-            <img {...heroMobile} alt={heroMobile.alt} className="object-cover" />
+            <img
+              {...heroMobile}
+              alt={heroMobile.alt}
+              className="object-cover [transform-origin:50%_32%] sm:[transform:scale(1.35)]"
+            />
           </picture>
           <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent lg:bg-linear-to-r lg:from-black lg:via-transparent lg:via-10%" />
         </div>
