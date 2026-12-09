@@ -4,7 +4,7 @@ import { PROFESSION_GATEWAY } from "@/constants/professions";
 
 export const MAIN_NAV = [
   { href: RouteEnum.CONFIGURATOR, label: "3D Configurator" },
-  { href: RouteEnum.ABOUT, label: "About" },
+  // { href: RouteEnum.ABOUT, label: "About" },
   { href: RouteEnum.CONTACT, label: "Contact" },
 ];
 

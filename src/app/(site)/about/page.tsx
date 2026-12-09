@@ -1,3 +1,10 @@
+import { notFound } from "next/navigation";
+
+export default function AboutPage() {
+  notFound();
+}
+
+/*
 import type { Metadata } from "next";
 import { Badge, Container, Placeholder } from "@/components/ui";
 import { ContactCta } from "@/components/sections/ContactCta";
@@ -15,7 +22,7 @@ const STATS = [
 
 const STEPS = ["You choose a model on the site", "We contact you and take measurements", "Your loupes are made for you"];
 
-export default function AboutPage() {
+export function AboutPageContent() {
   return (
     <>
       <section className="grid lg:grid-cols-2">
@@ -52,3 +59,4 @@ export default function AboutPage() {
     </>
   );
 }
+*/
