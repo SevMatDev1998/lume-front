@@ -5,7 +5,7 @@ import heroMobilePhoto from "@/assets/hero-mobile.jpg";
 import RouteEnum, { professionPageRoute } from "@/enums/route.enum";
 import { ModelCard } from "@/components/catalog/ModelCard";
 import { getCategoryProducts } from "@/api/catalog";
-import { Badge, ButtonLink, Container, Placeholder } from "@/components/ui";
+import { Badge, ButtonLink, Container } from "@/components/ui";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { PROFESSION_GATEWAY } from "@/constants/professions";
 
@@ -74,14 +74,6 @@ export default async function HomePage() {
               {profession.title}
             </Link>
           ))}
-        </div>
-      </Container>
-
-      <Container className="grid items-center gap-8 border-t border-line py-14 lg:grid-cols-2">
-        <Placeholder className="aspect-video rounded-xl">Made in Denmark</Placeholder>
-        <div>
-          <h2 className="mb-3 text-2xl font-semibold">Why ExamVision</h2>
-          <p className="text-muted">More than magnification. A vision tailored to you. Discover the craftsmanship, personalisation and quality behind ExamVision.</p>
         </div>
       </Container>
 
