@@ -3,6 +3,7 @@ import curveGallery1 from "@/assets/frames/curve/gallery-1.jpg";
 import curveGallery2 from "@/assets/frames/curve/gallery-2.jpg";
 import curveGallery3 from "@/assets/frames/curve/gallery-3.jpg";
 import curveGallery4 from "@/assets/frames/curve/gallery-4.jpg";
+import curveAccessories from "@/assets/frames/curve/accessories.jpg";
 import curveFrameColoursRoseGold from "@/assets/frames/curve/frame-colours-rose-gold.jpg";
 import curveFrameColoursBlueSlate from "@/assets/frames/curve/frame-colours-blue-slate.jpg";
 import curveFrameColoursLunarGrey from "@/assets/frames/curve/frame-colours-lunar-grey.jpg";
@@ -29,6 +30,7 @@ import carbonGallery1 from "@/assets/frames/carbon/gallery-1.jpg";
 import carbonGallery2 from "@/assets/frames/carbon/gallery-2.jpg";
 import carbonGallery3 from "@/assets/frames/carbon/gallery-3.jpg";
 import carbonGallery4 from "@/assets/frames/carbon/gallery-4.jpg";
+import carbonAccessories from "@/assets/frames/carbon/accessories.jpg";
 import carbonTempleColoursRoseGold from "@/assets/frames/carbon/temple-colours-rose-gold.jpg";
 import carbonTempleColoursBlueSlate from "@/assets/frames/carbon/temple-colours-blue-slate.jpg";
 import carbonTempleColoursRaw from "@/assets/frames/carbon/temple-colours-raw.jpg";
@@ -36,6 +38,7 @@ import pantoGallery1 from "@/assets/frames/panto/gallery-1.jpg";
 import pantoGallery2 from "@/assets/frames/panto/gallery-2.jpg";
 import pantoGallery3 from "@/assets/frames/panto/gallery-3.jpg";
 import pantoGallery4 from "@/assets/frames/panto/gallery-4.jpg";
+import pantoAccessories from "@/assets/frames/panto/accessories.jpg";
 import pantoSplashColoursDustyGold from "@/assets/frames/panto/splash-colours-dusty-gold.jpg";
 import pantoSplashColoursRoseGold from "@/assets/frames/panto/splash-colours-rose-gold.jpg";
 import pantoSplashColoursBurntBronze from "@/assets/frames/panto/splash-colours-burnt-bronze.jpg";
@@ -51,6 +54,7 @@ import sportGallery1 from "@/assets/frames/sport/gallery-1.jpg";
 import sportGallery2 from "@/assets/frames/sport/gallery-2.jpg";
 import sportGallery3 from "@/assets/frames/sport/gallery-3.jpg";
 import sportGallery4 from "@/assets/frames/sport/gallery-4.jpg";
+import sportAccessories from "@/assets/frames/sport/accessories.jpg";
 import sportFrameColoursLunarGrey from "@/assets/frames/sport/frame-colours-lunar-grey.jpg";
 import sportFrameColoursMidnightBlue from "@/assets/frames/sport/frame-colours-midnight-blue.jpg";
 import sportFrameColoursDesertRose from "@/assets/frames/sport/frame-colours-desert-rose.jpg";
@@ -58,6 +62,7 @@ import iconGallery1 from "@/assets/frames/icon/gallery-1.jpg";
 import iconGallery2 from "@/assets/frames/icon/gallery-2.jpg";
 import iconGallery3 from "@/assets/frames/icon/gallery-3.jpg";
 import iconGallery4 from "@/assets/frames/icon/gallery-4.jpg";
+import iconAccessories from "@/assets/frames/icon/accessories.jpg";
 import iconFrameColoursBlack from "@/assets/frames/icon/frame-colours-black.jpg";
 import iconFrameColoursAzureBlue from "@/assets/frames/icon/frame-colours-azure-blue.jpg";
 import iconFrameColoursRed from "@/assets/frames/icon/frame-colours-red.jpg";
@@ -66,6 +71,7 @@ import metroEssentialGallery1 from "@/assets/frames/metro-essential/gallery-1.jp
 import metroEssentialGallery2 from "@/assets/frames/metro-essential/gallery-2.jpg";
 import metroEssentialGallery3 from "@/assets/frames/metro-essential/gallery-3.jpg";
 import metroEssentialGallery4 from "@/assets/frames/metro-essential/gallery-4.jpg";
+import metroEssentialAccessories from "@/assets/frames/metro-essential/accessories.jpg";
 import metroEssentialFrameColoursUrbanViolet from "@/assets/frames/metro-essential/frame-colours-urban-violet.jpg";
 import metroEssentialFrameColoursCityGreen from "@/assets/frames/metro-essential/frame-colours-city-green.jpg";
 import metroEssentialFrameColoursDowntownMocha from "@/assets/frames/metro-essential/frame-colours-downtown-mocha.jpg";
@@ -73,7 +79,13 @@ import metroEssentialFrameColoursDowntownMocha from "@/assets/frames/metro-essen
 export const FRAME_DETAILS = [
   {
     slug: "curve",
-    gallery: [curveGallery1, curveGallery2, curveGallery3, curveGallery4],
+    gallery: [
+      curveGallery1,
+      curveGallery2,
+      curveGallery3,
+      curveGallery4,
+      curveAccessories,
+    ],
     intro: [
       "Our new wrap-around Curve frame is here to give you maximum colour choice and combinations. We understand the importance of maintaining your personal style in your professional life.",
       "With 3 Titanium frame colours to be matched with a choice of 8 different rims, you can effortlessly match your loupe to your desired aesthetic. Choose from the selection of 24 different looks and enjoy a world of colour.",
@@ -161,7 +173,13 @@ export const FRAME_DETAILS = [
   },
   {
     slug: "carbon",
-    gallery: [carbonGallery1, carbonGallery2, carbonGallery3, carbonGallery4],
+    gallery: [
+      carbonGallery1,
+      carbonGallery2,
+      carbonGallery3,
+      carbonGallery4,
+      carbonAccessories,
+    ],
     intro: [
       "Now introducing Carbon. The elegant and stylishly dark carbon-fibre front is complemented by your preferred titanium temples in Raw, Rose Gold or Blue Slate. For an extra touch of personalisation, pair it with our new matching Galilean HD Coloured Oculars or choose any other Kepler Advanced or Galilean Essential loupe.",
     ],
@@ -230,7 +248,13 @@ export const FRAME_DETAILS = [
   },
   {
     slug: "panto",
-    gallery: [pantoGallery1, pantoGallery2, pantoGallery3, pantoGallery4],
+    gallery: [
+      pantoGallery1,
+      pantoGallery2,
+      pantoGallery3,
+      pantoGallery4,
+      pantoAccessories,
+    ],
     intro: [
       "Iconic. Modern. Urban. Panto has a timeless, lightweight style with a perfect shape, suitable for most faces. The rounded edges and the sleek, vintage feel are combined in a frame durable enough for your every procedure. Available in Classic and SPLASH Colours.",
     ],
@@ -315,7 +339,6 @@ export const FRAME_DETAILS = [
     ],
     description: [
       "An iconic design meets crystal-clear magnification. At only 10.6 g (frame only) Panto can be fitted with any of our four loupes systems and any prescription including multifocal solutions, to ensure a perfect optical result and crystal-clear magnification.",
-      "Choose between Classic Colours: Midnight Blue, Lunar Grey or Desert Rose for your ultra-lightweight, titanium frame and mix with a choice of seven stylish temple tip colours. Or try our new, bold and exclusive SPLASH Colours range for even more customisation - adding a splash of colour to your world.",
     ],
     accessories: [
       {
@@ -350,7 +373,13 @@ export const FRAME_DETAILS = [
   },
   {
     slug: "sport",
-    gallery: [sportGallery1, sportGallery2, sportGallery3, sportGallery4],
+    gallery: [
+      sportGallery1,
+      sportGallery2,
+      sportGallery3,
+      sportGallery4,
+      sportAccessories,
+    ],
     intro: [
       "We have facelifted our Red Dot Design winning Sport frame for an even lighter fit and perfect balance.",
     ],
@@ -390,7 +419,6 @@ export const FRAME_DETAILS = [
     ],
     description: [
       "The comfortably curved design can be fitted with any of our four loupe systems to stylishly suit your professional needs. Sport comes in colours Desert Rose, Lunar Grey or Midnight Blue and the lightweight titanium frame (only 14.4 g) can be combined with a choice between six temple tip colours for further personalisation.",
-      "Sport frame is available in two sizes and takes most prescription to ensure a perfectly balanced fit and optical results for your working environment.",
     ],
     accessories: [
       {
@@ -425,7 +453,13 @@ export const FRAME_DETAILS = [
   },
   {
     slug: "icon",
-    gallery: [iconGallery1, iconGallery2, iconGallery3, iconGallery4],
+    gallery: [
+      iconGallery1,
+      iconGallery2,
+      iconGallery3,
+      iconGallery4,
+      iconAccessories,
+    ],
     intro: [
       "Lightweight titanium temples and front make up the elegant Icon frame. Icon allows a customised loupe angle to be fitted, to facilitate an optimal ergonomic position.",
     ],
@@ -446,9 +480,20 @@ export const FRAME_DETAILS = [
     ],
     description: [
       "The cable management in the temples is an elegant Icon frame feature, doing away with extra clips, and the removable side shields give almost invisible protection against splashes and debris. Icon frame is available with any prescription including multifocal solutions, to ensure a perfect optical result.",
-      "If total customisation is not enough, why not add a Diamond? A 0.02 carat (1.7 mm) diamond nestling in a sterling silver stud, handmade by a Danish jewellery designer to embellish your beautiful Icon frame. Also, rubies and sapphires are available.",
     ],
     accessories: [
+      {
+        name: "Diamond",
+        href: productRoute("accessories", "jewels"),
+      },
+      {
+        name: "Ruby",
+        href: productRoute("accessories", "jewels"),
+      },
+      {
+        name: "Sapphire",
+        href: productRoute("accessories", "jewels"),
+      },
       {
         name: "Total Pure & Intense",
         image: accessoriesTotalPureIntense,
@@ -476,6 +521,7 @@ export const FRAME_DETAILS = [
       metroEssentialGallery2,
       metroEssentialGallery3,
       metroEssentialGallery4,
+      metroEssentialAccessories,
     ],
     intro: [
       "The stainless-steel Essential Metro frame design is a timeless, unisex style that comes in 3 gorgeous matte colours – Urban Violet, City Green & Downtown Mocha. A perfect fit with the stylish new dark grey Galilean Essential oculars.",
@@ -516,7 +562,6 @@ export const FRAME_DETAILS = [
     ],
     description: [
       "Essential Metro is part of our Essential range. Its stainless-steel quality frame with the classic look is perfect for students, hygienists and others looking for a stylish, light, and affordable frame.",
-      "Essential Metro is available in two sizes, small and large, and can be fitted with your prescription and any of our loupe systems to ensure a perfectly balanced fit and perfect optical results.",
     ],
     accessories: [
       {
