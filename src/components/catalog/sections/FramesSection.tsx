@@ -70,7 +70,6 @@ export const FramesSection = async () => {
               href={BROCHURE_PDF}
               target="_blank"
               rel="noreferrer"
-              className="bg-[#0071e3] text-white hover:bg-[#0077ed]"
             >
               Corporate Brochure Dental (PDF)
             </ButtonLink>
