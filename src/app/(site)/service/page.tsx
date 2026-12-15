@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import headingPhoto from "@/assets/service-heading.jpg";
 import RouteEnum from "@/enums/route.enum";
 import { ButtonLink, Container } from "@/components/ui";
-import { APPLE_DARK, APPLE_LOCKUP, APPLE_THEME } from "@/components/catalog/examvisionStyles";
+import { APPLE_LOCKUP, APPLE_TYPE } from "@/components/catalog/examvisionStyles";
 import { PageHeading } from "@/components/sections/PageHeading";
 import { SectionIntro } from "@/components/sections/SectionIntro";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { FittingSteps } from "@/components/sections/FittingSteps";
-import { cn } from "@/utils/cn";
 
 export const metadata: Metadata = {
   title: "Service & Warranty",
@@ -70,7 +70,7 @@ export default function ServicePage() {
         Adjustment, warranty, cleaning and repair. All in Armenia, with the official dealer.
       </PageHeading>
 
-      <div className={APPLE_THEME}>
+      <div className={APPLE_TYPE}>
         <div className="border-b border-line">
           <SectionIntro className={APPLE_LOCKUP} id="service" title="Service">
             <p>Everything your loupes need, for as long as you use them.</p>
@@ -88,16 +88,16 @@ export default function ServicePage() {
         <div className="border-b border-line">
           <Container
             id="warranty"
-            className="flex scroll-mt-header flex-col gap-6 py-16 font-sans [--color-muted:#9aa3ae] sm:py-22"
+            className="flex scroll-mt-header flex-col gap-6 py-16 font-sans sm:py-22"
           >
             <h2 className="!text-4xl !leading-tight !font-light !tracking-tight sm:!text-[2.75rem]">Warranty</h2>
             <p className={WARRANTY_TEXT}>
               The warranty does not cover defects caused by normal wear and tear, misuse, neglect, accidental damage,
               modification, shipping in non-original packaging, or faults due to improper fitting, maintenance, service
               or cleaning procedures. It is also void if the product is not used according to the{" "}
-              <a href={WARRANTY_URL} target="_blank" rel="noreferrer" className={LINK}>
+              <Link href={`${RouteEnum.SUPPORT}#instructions`} className={LINK}>
                 Instructions for Use
-              </a>
+              </Link>
               .
             </p>
             <p className={WARRANTY_TEXT}>Additional information:</p>
@@ -119,7 +119,7 @@ export default function ServicePage() {
         </div>
       </div>
 
-      <FittingSteps className={cn(APPLE_DARK, "[--color-muted:#9aa3ae]")} />
+      <FittingSteps className="border-t border-line" />
 
       <ContactCta />
     </>

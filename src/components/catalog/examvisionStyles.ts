@@ -18,13 +18,14 @@ export const APPLE_FONT =
 export const APPLE_DARK =
   "theme-dark [--color-page:#000] [--color-ink:#f5f5f7] [--color-muted:#86868b] [--color-line:#29292a] [--color-soft:#161617]";
 
-export const APPLE_THEME = cn(
-  APPLE_DARK,
+export const APPLE_TYPE = cn(
   APPLE_FONT,
   "[&_h2]:text-[32px] [&_h2]:leading-[1.125] [&_h2]:font-semibold [&_h2]:tracking-[.004em] sm:[&_h2]:text-[40px] sm:[&_h2]:leading-[1.1] sm:[&_h2]:tracking-[-0.02em] lg:[&_h2]:text-[48px] lg:[&_h2]:leading-[1.083] lg:[&_h2]:tracking-[-0.003em]",
   "[&_h3]:text-[24px] [&_h3]:leading-[1.167] [&_h3]:font-semibold [&_h3]:tracking-[.009em] lg:[&_h3]:text-[28px] lg:[&_h3]:leading-[1.143] lg:[&_h3]:tracking-[.007em]",
   "[&_:is(p,li)]:text-[17px] [&_:is(p,li)]:leading-[1.47] [&_:is(p,li)]:font-semibold [&_:is(p,li)]:tracking-[-0.022em] lg:[&_:is(p,li)]:text-[21px] lg:[&_:is(p,li)]:leading-[1.38] lg:[&_:is(p,li)]:tracking-[.011em]",
 );
+
+export const APPLE_THEME = cn(APPLE_DARK, APPLE_TYPE);
 
 export const APPLE_LOCKUP = cn(
   "[&>div>h2]:text-[40px] [&>div>h2]:leading-[1.1] [&>div>h2]:font-semibold [&>div>h2]:tracking-normal",
