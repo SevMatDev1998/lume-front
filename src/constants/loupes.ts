@@ -40,12 +40,28 @@ import { LoupePage } from "@/types";
 export const FITTING_STEPS = [
   {
     title: "Free fitting",
-    text: "We come to your clinic and you try the demo set.",
+    text: "We visit your clinic so you can try the demo loupes in your own working position.",
   },
-  { title: "Measurements", text: "Working distance, angle, prescription." },
-  { title: "Frame and colour", text: "Choose frame, temple tips and options." },
-  { title: "Made in Denmark", text: "6 to 8 weeks, quality checked." },
-  { title: "Delivery", text: "We adjust the loupe on you at your chair." },
+  {
+    title: "Measurements",
+    text: "We measure your working distance, declination angle and prescription.",
+  },
+  {
+    title: "Frame and colour",
+    text: "You choose the frame, colour, temple tips and options.",
+  },
+  {
+    title: "Made in Denmark",
+    text: "Handcrafted in 6 to 8 weeks and quality checked before shipping.",
+  },
+  {
+    title: "Delivery",
+    text: "We deliver your loupes and adjust them to you at your workplace.",
+  },
+  {
+    title: "Service",
+    text: "Free check-ups and support for as long as you use your loupes.",
+  },
 ];
 
 export const LOUPE_PAGES: Record<string, LoupePage> = {

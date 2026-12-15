@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import headingPhoto from "@/assets/service-heading.jpg";
 import RouteEnum from "@/enums/route.enum";
-import { Badge, ButtonLink, Container, Placeholder } from "@/components/ui";
+import { ButtonLink, Container } from "@/components/ui";
+import { APPLE_DARK, APPLE_LOCKUP, APPLE_THEME } from "@/components/catalog/examvisionStyles";
+import { PageHeading } from "@/components/sections/PageHeading";
+import { SectionIntro } from "@/components/sections/SectionIntro";
 import { ContactCta } from "@/components/sections/ContactCta";
+import { FittingSteps } from "@/components/sections/FittingSteps";
+import { cn } from "@/utils/cn";
 
 export const metadata: Metadata = {
   title: "Service & Warranty",
@@ -9,79 +15,111 @@ export const metadata: Metadata = {
 };
 
 const SERVICES = [
-  ["Fitting and adjustment", "We set the working distance and angle for you, and adjust them again whenever you need."],
-  ["Cleaning and check-up", "Professional cleaning of lenses and frame, and a check of the optics and screws."],
-  ["Repair", "We send the loupes to ExamVision in Denmark and give you a replacement while you wait."],
+  [
+    "Fitting and adjustment",
+    "We help you choose the frame that fits your face, then set the right working distance and angle for the most ergonomic posture.",
+  ],
+  [
+    "Cleaning and check-up",
+    "Every two years we clean the lenses and frame and check the optics and screws as a routine process.",
+  ],
+  ["Repair", "We resolve any issue with your loupes quickly and professionally, so you can get back to work."],
   ["Spare parts", "Visionshields, temple tips, nose pads, batteries and cables for your LED light."],
-  ["Prescription change", "If your vision changes, we update the prescription lenses in your loupes."],
+  ["Prescription change", "If your eyesight, working distance or angle changes, we correct the oculars and prescription lenses in a short time and service your loupes at the same time."],
 ];
 
 const WARRANTY = [
-  ["Official manufacturer warranty", "Every ExamVision loupe and LED light bought from Lume is covered by the ExamVision warranty."],
-  ["Handled in Yerevan", "You bring the loupes to us, we take care of everything with ExamVision in Denmark."],
-  ["Replacement while you wait", "You get loupes to work with until yours come back from repair."],
+  "Soft parts such as nose pads and temple tips are not covered, as these are treated as consumable parts and need to be replaced as they wear.",
+  "Detachable cables are considered replaceable parts that can be expected to wear. Detachable cables are covered for manufacturing defects for one year.",
+  "A battery is defined as defective if it drops to below 50% of its original specification within the specified warranty term.",
 ];
 
-const STEPS = [
-  ["Order", "You choose a model and leave an order on the site."],
-  ["Measurement", "We visit you and take measurements in your working posture."],
-  ["Production", "Your loupes are handmade in Denmark."],
-  ["Delivery", "We bring them to you and adjust them in place."],
-  ["Service", "Free check-ups and help for the whole time you use them."],
-];
+const WARRANTY_URL = "https://examvision.com/loupes-lights/warranty/";
+const LINK = "font-normal text-ink underline underline-offset-2 hover:no-underline";
+const WARRANTY_TEXT = "!text-lg !leading-relaxed !font-light !tracking-normal text-muted";
+
+const CARD = "flex flex-col gap-3 rounded-[28px] bg-soft p-8";
+const CARD_TEXT = "text-muted";
 
 export default function ServicePage() {
   return (
     <>
-      <section className="grid lg:grid-cols-2">
-        <Container className="flex flex-col justify-center gap-4 py-14 lg:pr-12">
-          <Badge>● Service & Warranty</Badge>
-          <h1 className="text-4xl font-semibold tracking-tight">We stay with you after the purchase</h1>
-          <p className="text-muted">Adjustment, warranty, cleaning and repair. All in Yerevan, with the official dealer.</p>
-          <ButtonLink href={RouteEnum.BOOKING} className="w-max">
-            Book a service visit
-          </ButtonLink>
-        </Container>
-        <Placeholder className="min-h-64">Service photo</Placeholder>
-      </section>
+      <PageHeading
+        title="We stay with you after the purchase"
+        image={headingPhoto}
+        className="[--heading-bg:#4a4a4d] lg:bg-[linear-gradient(to_right,#4a4a4d_0%,#4a4a4d_32%,#7b7a7e_48%,#abaaaf_64%)] [&_h1]:max-w-[11em]"
+        imageWrapperClassName="lg:w-[62%] lg:translate-x-[30px] lg:[mask-image:linear-gradient(to_right,transparent_0%,rgb(0_0_0/0.25)_12%,rgb(0_0_0/0.6)_25%,rgb(0_0_0/0.88)_36%,black_45%)]"
+        imageClassName="max-lg:object-[48%_top] lg:object-[55%_center]"
+        overlayClassName="lg:hidden"
+        fullScreen
+        actions={
+          <>
+            <ButtonLink href={RouteEnum.BOOKING} variant="light">
+              Book a service visit
+            </ButtonLink>
+            <ButtonLink
+              href="#warranty"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-ink"
+            >
+              Warranty
+            </ButtonLink>
+          </>
+        }
+      >
+        Adjustment, warranty, cleaning and repair. All in Armenia, with the official dealer.
+      </PageHeading>
 
-      <Container id="service" className="scroll-mt-header border-t border-line py-14">
-        <h2 className="mb-6 text-2xl font-semibold">Service</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(([title, text]) => (
-            <div key={title} className="rounded-xl bg-soft p-6">
-              <h3 className="mb-2 font-semibold">{title}</h3>
-              <p className="text-sm text-muted">{text}</p>
-            </div>
-          ))}
+      <div className={APPLE_THEME}>
+        <div className="border-b border-line">
+          <SectionIntro className={APPLE_LOCKUP} id="service" title="Service">
+            <p>Everything your loupes need, for as long as you use them.</p>
+          </SectionIntro>
+          <Container className="grid max-w-[96rem] gap-6 py-16 sm:py-22 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map(([title, text]) => (
+              <div key={title} className={CARD}>
+                <h3>{title}</h3>
+                <p className={CARD_TEXT}>{text}</p>
+              </div>
+            ))}
+          </Container>
         </div>
-      </Container>
 
-      <Container id="warranty" className="scroll-mt-header border-t border-line py-14">
-        <h2 className="mb-2 text-2xl font-semibold">Warranty</h2>
-        <p className="mb-6 max-w-2xl text-muted">Warranty terms and periods come from ExamVision. Keep your order number, we find everything by it.</p>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {WARRANTY.map(([title, text]) => (
-            <div key={title} className="rounded-xl border border-line p-6">
-              <h3 className="mb-2 font-semibold">✓ {title}</h3>
-              <p className="text-sm text-muted">{text}</p>
-            </div>
-          ))}
+        <div className="border-b border-line">
+          <Container
+            id="warranty"
+            className="flex scroll-mt-header flex-col gap-6 py-16 font-sans [--color-muted:#9aa3ae] sm:py-22"
+          >
+            <h2 className="!text-4xl !leading-tight !font-light !tracking-tight sm:!text-[2.75rem]">Warranty</h2>
+            <p className={WARRANTY_TEXT}>
+              The warranty does not cover defects caused by normal wear and tear, misuse, neglect, accidental damage,
+              modification, shipping in non-original packaging, or faults due to improper fitting, maintenance, service
+              or cleaning procedures. It is also void if the product is not used according to the{" "}
+              <a href={WARRANTY_URL} target="_blank" rel="noreferrer" className={LINK}>
+                Instructions for Use
+              </a>
+              .
+            </p>
+            <p className={WARRANTY_TEXT}>Additional information:</p>
+            <ul className="flex list-disc flex-col gap-2 pl-6 marker:text-muted">
+              {WARRANTY.map((text) => (
+                <li key={text} className={WARRANTY_TEXT}>
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <p className={WARRANTY_TEXT}>
+              Read more about the{" "}
+              <a href={WARRANTY_URL} target="_blank" rel="noreferrer" className={LINK}>
+                ExamVision Product Warranty
+              </a>
+              .
+            </p>
+          </Container>
         </div>
-      </Container>
+      </div>
 
-      <Container className="border-t border-line py-14">
-        <h2 className="mb-6 text-2xl font-semibold">After you order</h2>
-        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {STEPS.map(([title, text], index) => (
-            <li key={title} className="flex flex-col gap-2 rounded-xl border border-line p-5">
-              <span className="text-xs tracking-widest text-muted">{String(index + 1).padStart(2, "0")}</span>
-              <p className="font-semibold">{title}</p>
-              <p className="text-sm text-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
+      <FittingSteps className={cn(APPLE_DARK, "[--color-muted:#9aa3ae]")} />
 
       <ContactCta />
     </>

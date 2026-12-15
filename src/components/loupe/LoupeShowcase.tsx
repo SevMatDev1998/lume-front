@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Container } from "@/components/ui";
 import { FittingCta } from "@/components/sections/FittingCta";
+import { FittingSteps } from "@/components/sections/FittingSteps";
 import { FeatureBlock } from "@/components/sections/FeatureBlock";
 import { ShowcaseStats } from "@/components/sections/ShowcaseStats";
-import { FITTING_STEPS } from "@/constants/loupes";
 import { LoupePage } from "@/types";
 import { cn } from "@/utils/cn";
 import { LoupeDetails } from "./LoupeDetails";
@@ -101,24 +101,7 @@ export const LoupeShowcase = ({ name, page }: LoupeShowcaseProps) => {
           </Container>
         </section>
 
-        <section>
-          <Container className="flex flex-col gap-8 py-16 sm:py-22">
-            <h2 className="text-4xl font-light tracking-tight sm:text-[2.75rem]">
-              From fitting to first patient
-            </h2>
-            <ol className="grid gap-4 sm:grid-cols-5">
-              {FITTING_STEPS.map((step, index) => (
-                <li key={step.title} className="border-t-2 border-ink pt-4">
-                  <p className="text-[13px] text-muted">Step {index + 1}</p>
-                  <p className="mt-1 mb-1.5 text-[17px] font-medium">
-                    {step.title}
-                  </p>
-                  <p className="text-sm text-muted">{step.text}</p>
-                </li>
-              ))}
-            </ol>
-          </Container>
-        </section>
+        <FittingSteps />
       </div>
 
       <FittingCta />
