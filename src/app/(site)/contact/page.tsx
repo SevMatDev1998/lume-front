@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 const CONTACTS = [
   ["Phone", "+374 77 210119"],
   ["Email", "artush.stomatology@gmail.com"],
-  ["Address", "4 Mazmanian street, Apt. 55, 0088 Yerevan"],
 ];
 
 export default function ContactPage() {
