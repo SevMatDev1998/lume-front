@@ -1,19 +1,25 @@
 "use client";
 
+import { useMessages, useTranslations } from "next-intl";
 import { ReactNode } from "react";
 import RouteEnum from "@/enums/route.enum";
 import { ButtonLink } from "@/components/ui";
 import { STATUS_STYLES } from "@/constants/statuses";
-import { VISIT_PURPOSES, VISIT_TYPES } from "@/constants/booking";
 import { useGetMyInquiriesQuery } from "@/services/inquiry/inquiry.service";
 import { useGetMyBookingsQuery } from "@/services/booking/booking.service";
 import { BookingStatus, InquiryStatus } from "@/types";
-import { formatDateTime } from "@/utils/calendar";
+import useDateFormat from "@/hooks/useDateFormat";
+import { optionLabel } from "@/utils/catalog";
 import { cn } from "@/utils/cn";
 
 const StatusBadge = ({ status }: { status: InquiryStatus | BookingStatus }) => {
-  const [label, className] = STATUS_STYLES[status];
-  return <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold", className)}>{label}</span>;
+  const t = useTranslations("account.statuses");
+
+  return (
+    <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold", STATUS_STYLES[status])}>
+      {t(status)}
+    </span>
+  );
 };
 
 const Section = ({ title, empty, children }: { title: string; empty: ReactNode; children: ReactNode[] }) => (
@@ -33,24 +39,26 @@ const Row = ({ title, subtitle, status }: { title: string; subtitle: string; sta
   </li>
 );
 
-const label = <V extends string>(options: readonly { value: V; label: string }[], value: V) =>
-  options.find((option) => option.value === value)?.label ?? value;
-
 const MyOrdersContainer = () => {
+  const t = useTranslations("account");
+  const tCommon = useTranslations("common");
+  const tBooking = useTranslations("booking");
+  const { options } = useMessages();
+  const { dateTime } = useDateFormat();
   const { data: inquiries = [], isLoading: isInquiriesLoading } = useGetMyInquiriesQuery();
   const { data: bookings = [], isLoading: isBookingsLoading } = useGetMyBookingsQuery();
 
-  if (isInquiriesLoading || isBookingsLoading) return <p className="text-sm text-muted">Loading…</p>;
+  if (isInquiriesLoading || isBookingsLoading) return <p className="text-sm text-muted">{tCommon("loading")}</p>;
 
   return (
     <div className="flex flex-col gap-10">
       <Section
-        title="Requests"
+        title={t("requests")}
         empty={
           <div className="flex flex-col items-start gap-3 rounded-xl bg-soft p-6 text-sm text-muted">
-            You have not sent any requests yet.
+            {t("noRequests")}
             <ButtonLink href={RouteEnum.CATALOG} size="sm">
-              View products
+              {t("viewProducts")}
             </ButtonLink>
           </div>
         }
@@ -58,20 +66,23 @@ const MyOrdersContainer = () => {
         {inquiries.map((inquiry) => (
           <Row
             key={inquiry.id}
-            title={[inquiry.product?.name ?? "Configurator", inquiry.selection].filter(Boolean).join(" · ")}
-            subtitle={formatDateTime(inquiry.createdAt)}
+            title={[
+              inquiry.product?.name ?? t("configurator"),
+              ...(inquiry.selection?.split(" · ").map((value) => optionLabel(options, value)) ?? []),
+            ].join(" · ")}
+            subtitle={dateTime(inquiry.createdAt)}
             status={inquiry.status}
           />
         ))}
       </Section>
 
       <Section
-        title="Visits"
+        title={t("visits")}
         empty={
           <div className="flex flex-col items-start gap-3 rounded-xl bg-soft p-6 text-sm text-muted">
-            You have no visits booked.
+            {t("noVisits")}
             <ButtonLink href={RouteEnum.BOOKING} size="sm">
-              Book a visit
+              {tCommon("bookVisit")}
             </ButtonLink>
           </div>
         }
@@ -79,8 +90,8 @@ const MyOrdersContainer = () => {
         {bookings.map((booking) => (
           <Row
             key={booking.id}
-            title={formatDateTime(booking.startsAt)}
-            subtitle={`${label(VISIT_TYPES, booking.visitType)} · ${label(VISIT_PURPOSES, booking.purpose)}`}
+            title={dateTime(booking.startsAt)}
+            subtitle={`${tBooking(`types.${booking.visitType}.label`)} · ${tBooking(`purposes.${booking.purpose}`)}`}
             status={booking.status}
           />
         ))}

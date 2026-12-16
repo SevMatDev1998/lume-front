@@ -1,0 +1,27 @@
+{
+  "bookVisit": "Ամրագրել այց",
+  "explore": "Մանրամասն",
+  "products": "Արտադրանք",
+  "designOwnLoupe": "Հավաքել սեփական լուպան",
+  "configure3d": "Հավաքել 3D-ով",
+  "readMore": "Կարդալ ավելին",
+  "showLess": "Փակել տեքստը",
+  "viewMore": "Դիտել",
+  "loading": "Բեռնվում է…",
+  "close": "Փակել",
+  "logIn": "Մուտք",
+  "signUp": "Գրանցվել",
+  "myAccount": "Իմ էջը",
+  "myOrders": "Իմ հայտերը",
+  "comment": "Մեկնաբանություն",
+  "photo": "Լուսանկար",
+  "downloads": "Ներբեռնելու նյութեր",
+  "brochure": "Ընկերության բրոշյուր, ստոմատոլոգիա (PDF)",
+  "professions": {
+    "DENTIST": "Ատամնաբույժ",
+    "HYGIENIST": "Հիգիենիստ",
+    "SURGEON": "Վիրաբույժ",
+    "STUDENT": "Ուսանող",
+    "OTHER": "Այլ"
+  }
+}

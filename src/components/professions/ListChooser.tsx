@@ -1,23 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import { professionPageRoute } from "@/enums/route.enum";
-import { PROFESSION_GATEWAY } from "@/constants/professions";
+import { ProfessionCard } from "@/types";
 import { Container } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
-export const ListChooser = () => {
+export const ListChooser = ({ title, items }: { title: string; items: ProfessionCard[] }) => {
   const [active, setActive] = useState(0);
 
   return (
     <section className="bg-[#353535] text-white">
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <div className="flex flex-col justify-center gap-8">
-          <h2 className="text-sm tracking-widest text-white/60 uppercase">Choose Profession</h2>
+          <h2 className="text-sm tracking-widest text-white/60 uppercase">{title}</h2>
           <ul className="flex flex-col">
-            {PROFESSION_GATEWAY.map(({ slug, title, text }, index) => (
+            {items.map(({ slug, title, text }, index) => (
               <li key={slug} className="border-b border-white/15">
                 <Link
                   href={professionPageRoute(slug)}
@@ -60,7 +60,7 @@ export const ListChooser = () => {
           </ul>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden max-lg:hidden">
-          {PROFESSION_GATEWAY.map(({ slug, title, image }, index) => (
+          {items.map(({ slug, title, image }, index) => (
             <Image
               key={slug}
               src={image}

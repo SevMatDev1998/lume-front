@@ -1,3 +1,4 @@
+import { getMessages } from "next-intl/server";
 import headingPhoto from "@/assets/catalog-frames.jpg";
 import RouteEnum from "@/enums/route.enum";
 import { getCatalog } from "@/api/catalog";
@@ -9,7 +10,7 @@ import { FrameShowcase } from "@/components/catalog/FrameShowcase";
 import { PageHeading } from "@/components/sections/PageHeading";
 
 export const FramesSection = async () => {
-  const catalog = await getCatalog();
+  const [catalog, { common, frames }] = await Promise.all([getCatalog(), getMessages()]);
   const nameOf = (slug: string) =>
     catalog.find((product) => product.slug === slug)?.name;
   const loupeNames = Object.fromEntries(
@@ -21,33 +22,30 @@ export const FramesSection = async () => {
   return (
     <>
       <PageHeading
-        eyebrow="Products"
-        title="ExamVision Frames"
+        eyebrow={common.products}
+        title={frames.title}
         image={headingPhoto}
         className="[--heading-bg:#000]"
         fullScreen
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
-              Book a visit
+              {common.bookVisit}
             </ButtonLink>
             <ButtonLink
               href={RouteEnum.CONFIGURATOR}
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-ink"
             >
-              Design your own loupe
+              {common.designOwnLoupe}
             </ButtonLink>
           </>
         }
       >
         <p>
-          Selecting the right frame to support your loupes is just as important
-          as selecting the correct magnification.
+          {frames.intro[0]}
           <br />
-          With ExamVision, you can expect an extensive range of colours and
-          frames that not only provide support, comfort and functionality but
-          also elevate your professional appearance.
+          {frames.intro[1]}
         </p>
       </PageHeading>
 
@@ -55,7 +53,15 @@ export const FramesSection = async () => {
         {FRAME_DETAILS.map((frame) => (
           <FrameShowcase
             key={frame.slug}
-            frame={frame}
+            frame={{
+              ...frame,
+              ...frames.items[frame.slug],
+              colorGroups: frame.colorGroups.map(({ id, colors }) => ({ name: frames.colorGroups[id], colors })),
+              accessories: frame.accessories.map(({ id, ...accessory }) => ({
+                ...accessory,
+                name: frames.accessories[id],
+              })),
+            }}
             title={nameOf(frame.slug) ?? frame.slug}
             loupeNames={loupeNames}
           />
@@ -64,14 +70,14 @@ export const FramesSection = async () => {
         <section>
           <Container className="flex flex-col items-start gap-6 py-14 sm:py-20">
             <h2 className="text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">
-              Downloads
+              {common.downloads}
             </h2>
             <ButtonLink
               href={BROCHURE_PDF}
               target="_blank"
               rel="noreferrer"
             >
-              Corporate Brochure Dental (PDF)
+              {common.brochure}
             </ButtonLink>
           </Container>
         </section>

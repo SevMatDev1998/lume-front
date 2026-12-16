@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "3D Configurator",
+    "description": "Combine an ExamVision loupe, magnification, frame and colour and see it in 3D."
+  },
+  "title": "Build your loupes",
+  "intro": "Choose the loupe, magnification, frame and colour, and see the result.",
+  "loupeModel": "Loupe model",
+  "magnification": "Magnification",
+  "frame": "Frame",
+  "frameColour": "Frame colour · {colour}",
+  "frameName": "{name} frame",
+  "price": "Price and delivery time are discussed by phone.",
+  "placeholder": "3D model goes here"
+}

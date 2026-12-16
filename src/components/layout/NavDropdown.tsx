@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 type NavDropdownProps = { label: string; href: string; items: { href: string; title: string }[] };
 

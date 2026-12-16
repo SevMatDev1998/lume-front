@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { MouseEvent, useState } from "react";
 import { cn } from "@/utils/cn";
 import { ProductImage } from "./ProductImage";
@@ -37,6 +38,7 @@ const ZoomableImage = ({ src, alt }: { src?: string; alt: string }) => {
 };
 
 export const ProductGallery = ({ images, name }: { images: string[]; name: string }) => {
+  const t = useTranslations("viewer");
   const [active, setActive] = useState(0);
 
   return (
@@ -48,7 +50,7 @@ export const ProductGallery = ({ images, name }: { images: string[]; name: strin
             <button
               key={image}
               onClick={() => setActive(index)}
-              aria-label={`Show photo ${index + 1}`}
+              aria-label={t("showPhoto", { number: index + 1 })}
               className={cn(
                 "overflow-hidden rounded-md ring-offset-2 transition",
                 index === active ? "ring-2 ring-ink" : "opacity-70 hover:opacity-100",

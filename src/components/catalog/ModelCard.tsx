@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { CatalogProduct } from "@/types";
 import { productRoute } from "@/enums/route.enum";
 import { ProductImage } from "@/components/product/ProductImage";
@@ -7,6 +8,7 @@ import { optionValues } from "@/utils/catalog";
 const IMAGE_SIZES = "(min-width: 1024px) 33vw, 50vw";
 
 export const ModelCard = ({ product }: { product: CatalogProduct }) => {
+  const t = useTranslations("product");
   const [frontImage, hoverImage] = product.images;
   const magnifications = optionValues(product, "MAGNIFICATION");
 
@@ -37,7 +39,7 @@ export const ModelCard = ({ product }: { product: CatalogProduct }) => {
             <div className="overflow-hidden">
               {magnifications.length > 0 ? (
                 <>
-                  <p className="mt-1 text-sm text-white/80">Magnifications:</p>
+                  <p className="mt-1 text-sm text-white/80">{t("magnifications")}</p>
                   <p className="flex flex-wrap gap-x-3 text-base font-medium">
                     {magnifications.map((magnification) => (
                       <span key={magnification}>{magnification}</span>

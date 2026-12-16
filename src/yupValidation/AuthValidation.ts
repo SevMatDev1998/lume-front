@@ -2,25 +2,25 @@ import * as yup from "yup";
 import { PROFESSIONS } from "@/constants/professions";
 import { Profession } from "@/types";
 
-const email = yup.string().trim().email("Invalid email format").required("Email is required");
-const password = yup.string().min(6, "Password must be at least 6 characters").required("Password is required");
+const email = yup.string().trim().email("emailFormat").required("emailRequired");
+const password = yup.string().min(6, "passwordLength").required("passwordRequired");
 const confirmedPassword = (field: string) =>
   yup
     .string()
-    .oneOf([yup.ref(field)], "Passwords must match")
-    .required("Repeat the password");
+    .oneOf([yup.ref(field)], "passwordsMatch")
+    .required("repeatPassword");
 
 export const profileSchema = yup.object({
-  firstName: yup.string().trim().required("First name is required"),
-  lastName: yup.string().trim().required("Last name is required"),
+  firstName: yup.string().trim().required("firstName"),
+  lastName: yup.string().trim().required("lastName"),
   phone: yup
     .string()
     .trim()
-    .matches(/^\+\d[\d\s-]{6,}$/, "Enter the phone with the country code, for example +374 77 123456")
-    .required("Phone is required"),
+    .matches(/^\+\d[\d\s-]{6,}$/, "phoneFormat")
+    .required("phoneRequired"),
   profession: yup
     .mixed<Profession>()
-    .oneOf(PROFESSIONS.map(({ value }) => value))
+    .oneOf(PROFESSIONS)
     .transform((value) => value || undefined)
     .optional(),
 });
@@ -31,7 +31,7 @@ export const signUpSchema = profileSchema.shape({
   email,
   password,
   confirmedPassword: confirmedPassword("password"),
-  consent: yup.boolean().oneOf([true], "Please accept the privacy policy").required(),
+  consent: yup.boolean().oneOf([true], "consent").required(),
 });
 
 export const forgotPasswordSchema = yup.object({ email });

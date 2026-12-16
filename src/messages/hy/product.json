@@ -1,0 +1,15 @@
+{
+  "lightEyebrow": "ExamVision · LED լույս",
+  "systemEyebrow": "ExamVision · {system} համակարգ",
+  "allLights": "Բոլոր լույսերը",
+  "downloadPdf": "Ներբեռնել PDF-ը",
+  "magnifications": "Խոշորացումներ՝",
+  "subcategories": {
+    "galilean": "Galilean",
+    "kepler": "Kepler",
+    "frames": "Շրջանակներ",
+    "led-lights": "LED լույսեր",
+    "loupe-accessories": "Լուպաների աքսեսուարներ",
+    "light-accessories": "Լույսերի աքսեսուարներ"
+  }
+}

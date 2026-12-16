@@ -86,13 +86,9 @@ export const FRAME_DETAILS = [
       curveGallery4,
       curveAccessories,
     ],
-    intro: [
-      "Our new wrap-around Curve frame is here to give you maximum colour choice and combinations. We understand the importance of maintaining your personal style in your professional life.",
-      "With 3 Titanium frame colours to be matched with a choice of 8 different rims, you can effortlessly match your loupe to your desired aesthetic. Choose from the selection of 24 different looks and enjoy a world of colour.",
-    ],
     colorGroups: [
       {
-        name: "Frame Colours",
+        id: "frame",
         colors: [
           {
             name: "Rose Gold",
@@ -112,7 +108,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Rim Colours",
+        id: "rim",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: curveRimColoursPetrol },
           { name: "Burgundy", hex: "#932C2C", image: curveRimColoursBurgundy },
@@ -125,7 +121,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Temple Tip Colours",
+        id: "templeTip",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: templeTipsPetrol },
           { name: "Burgundy", hex: "#932C2C", image: templeTipsBurgundy },
@@ -137,27 +133,24 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "The elegantly curved and protective, wrap-around Curve frame ensures a great fit suitable with any of our four loupe systems. The frame colours Rose Gold and Blue Slate can be matched with our new Galilean HD Coloured Oculars and for further personalisation, our 7 temple tip colours each have a corresponding rim colour.",
-    ],
     accessories: [
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Essential Nano",
+        id: "essential-nano",
         image: accessoriesEssentialNano,
         href: productRoute("lights", "essential-nano"),
       },
       {
-        name: "Essential Alpha",
+        id: "essential-alpha",
         image: accessoriesEssentialAlpha,
         href: productRoute("lights", "essential-alpha"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -180,12 +173,9 @@ export const FRAME_DETAILS = [
       carbonGallery4,
       carbonAccessories,
     ],
-    intro: [
-      "Now introducing Carbon. The elegant and stylishly dark carbon-fibre front is complemented by your preferred titanium temples in Raw, Rose Gold or Blue Slate. For an extra touch of personalisation, pair it with our new matching Galilean HD Coloured Oculars or choose any other Kepler Advanced or Galilean Essential loupe.",
-    ],
     colorGroups: [
       {
-        name: "Temple Colours",
+        id: "temple",
         colors: [
           {
             name: "Rose Gold",
@@ -201,7 +191,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Temple Tip Colours",
+        id: "templeTip",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: templeTipsPetrol },
           { name: "Burgundy", hex: "#932C2C", image: templeTipsBurgundy },
@@ -213,27 +203,24 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "The perfect synergy of high-end materials. A unique combination of a strong and durable carbon-fibre front and titanium temples in three colours. At only 13.5 g Carbon is the perfect choice for comfortable all-day wear and can be fitted with any prescription.",
-    ],
     accessories: [
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Essential Nano",
+        id: "essential-nano",
         image: accessoriesEssentialNano,
         href: productRoute("lights", "essential-nano"),
       },
       {
-        name: "Essential Alpha",
+        id: "essential-alpha",
         image: accessoriesEssentialAlpha,
         href: productRoute("lights", "essential-alpha"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -255,12 +242,9 @@ export const FRAME_DETAILS = [
       pantoGallery4,
       pantoAccessories,
     ],
-    intro: [
-      "Iconic. Modern. Urban. Panto has a timeless, lightweight style with a perfect shape, suitable for most faces. The rounded edges and the sleek, vintage feel are combined in a frame durable enough for your every procedure. Available in Classic and SPLASH Colours.",
-    ],
     colorGroups: [
       {
-        name: "SPLASH Colours",
+        id: "splash",
         colors: [
           {
             name: "Dusty Gold",
@@ -305,7 +289,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Classic Colours",
+        id: "classic",
         colors: [
           {
             name: "Midnight Blue",
@@ -325,7 +309,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Temple Tip Colours",
+        id: "templeTip",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: templeTipsPetrol },
           { name: "Burgundy", hex: "#932C2C", image: templeTipsBurgundy },
@@ -337,27 +321,24 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "An iconic design meets crystal-clear magnification. At only 10.6 g (frame only) Panto can be fitted with any of our four loupes systems and any prescription including multifocal solutions, to ensure a perfect optical result and crystal-clear magnification.",
-    ],
     accessories: [
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Essential Nano",
+        id: "essential-nano",
         image: accessoriesEssentialNano,
         href: productRoute("lights", "essential-nano"),
       },
       {
-        name: "Essential Alpha",
+        id: "essential-alpha",
         image: accessoriesEssentialAlpha,
         href: productRoute("lights", "essential-alpha"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -380,12 +361,9 @@ export const FRAME_DETAILS = [
       sportGallery4,
       sportAccessories,
     ],
-    intro: [
-      "We have facelifted our Red Dot Design winning Sport frame for an even lighter fit and perfect balance.",
-    ],
     colorGroups: [
       {
-        name: "Frame Colours",
+        id: "frame",
         colors: [
           {
             name: "Lunar Grey",
@@ -405,7 +383,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Temple Tip Colours",
+        id: "templeTip",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: templeTipsPetrol },
           { name: "Burgundy", hex: "#932C2C", image: templeTipsBurgundy },
@@ -417,27 +395,24 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "The comfortably curved design can be fitted with any of our four loupe systems to stylishly suit your professional needs. Sport comes in colours Desert Rose, Lunar Grey or Midnight Blue and the lightweight titanium frame (only 14.4 g) can be combined with a choice between six temple tip colours for further personalisation.",
-    ],
     accessories: [
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Essential Nano",
+        id: "essential-nano",
         image: accessoriesEssentialNano,
         href: productRoute("lights", "essential-nano"),
       },
       {
-        name: "Essential Alpha",
+        id: "essential-alpha",
         image: accessoriesEssentialAlpha,
         href: productRoute("lights", "essential-alpha"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -460,16 +435,13 @@ export const FRAME_DETAILS = [
       iconGallery4,
       iconAccessories,
     ],
-    intro: [
-      "Lightweight titanium temples and front make up the elegant Icon frame. Icon allows a customised loupe angle to be fitted, to facilitate an optimal ergonomic position.",
-    ],
     colorGroups: [
       {
-        name: "Frame Colours",
+        id: "frame",
         colors: [
           { name: "Black", hex: "#000000", image: iconFrameColoursBlack },
           {
-            name: "Azure blue",
+            name: "Azure Blue",
             hex: "#6690A6",
             image: iconFrameColoursAzureBlue,
           },
@@ -478,29 +450,26 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "The cable management in the temples is an elegant Icon frame feature, doing away with extra clips, and the removable side shields give almost invisible protection against splashes and debris. Icon frame is available with any prescription including multifocal solutions, to ensure a perfect optical result.",
-    ],
     accessories: [
       {
-        name: "Diamond",
+        id: "diamond",
         href: productRoute("accessories", "jewels"),
       },
       {
-        name: "Ruby",
+        id: "ruby",
         href: productRoute("accessories", "jewels"),
       },
       {
-        name: "Sapphire",
+        id: "sapphire",
         href: productRoute("accessories", "jewels"),
       },
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -523,12 +492,9 @@ export const FRAME_DETAILS = [
       metroEssentialGallery4,
       metroEssentialAccessories,
     ],
-    intro: [
-      "The stainless-steel Essential Metro frame design is a timeless, unisex style that comes in 3 gorgeous matte colours – Urban Violet, City Green & Downtown Mocha. A perfect fit with the stylish new dark grey Galilean Essential oculars.",
-    ],
     colorGroups: [
       {
-        name: "Frame Colours",
+        id: "frame",
         colors: [
           {
             name: "Urban Violet",
@@ -548,7 +514,7 @@ export const FRAME_DETAILS = [
         ],
       },
       {
-        name: "Temple Tip Colours",
+        id: "templeTip",
         colors: [
           { name: "Petrol", hex: "#3C79A0", image: templeTipsPetrol },
           { name: "Burgundy", hex: "#932C2C", image: templeTipsBurgundy },
@@ -560,27 +526,24 @@ export const FRAME_DETAILS = [
         ],
       },
     ],
-    description: [
-      "Essential Metro is part of our Essential range. Its stainless-steel quality frame with the classic look is perfect for students, hygienists and others looking for a stylish, light, and affordable frame.",
-    ],
     accessories: [
       {
-        name: "Total Pure & Intense",
+        id: "total-pure-intense",
         image: accessoriesTotalPureIntense,
         href: productRoute("lights", "total-pure-intense"),
       },
       {
-        name: "Essential Nano",
+        id: "essential-nano",
         image: accessoriesEssentialNano,
         href: productRoute("lights", "essential-nano"),
       },
       {
-        name: "Essential Alpha",
+        id: "essential-alpha",
         image: accessoriesEssentialAlpha,
         href: productRoute("lights", "essential-alpha"),
       },
       {
-        name: "Neck Cord",
+        id: "neck-cord",
         image: accessoriesNeckCord,
         href: productRoute("accessories", "neck-cord"),
       },
@@ -594,4 +557,4 @@ export const FRAME_DETAILS = [
     ],
     sizes: ["Small", "Large"],
   },
-];
+] as const;

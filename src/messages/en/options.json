@@ -1,0 +1,40 @@
+{
+  "labels": {
+    "MAGNIFICATION": "Magnification",
+    "COLOR": "Colour",
+    "SIZE": "Size",
+    "TEMPLE_TIP": "Temple tips"
+  },
+  "colors": {
+    "Black": "Black",
+    "Raw": "Raw",
+    "Red": "Red",
+    "Rose Gold": "Rose Gold",
+    "Blue Slate": "Blue Slate",
+    "Lunar Grey": "Lunar Grey",
+    "Midnight Blue": "Midnight Blue",
+    "Desert Rose": "Desert Rose",
+    "Dusty Gold": "Dusty Gold",
+    "Sage Green": "Sage Green",
+    "Pure White": "Pure White",
+    "Azure Blue": "Azure Blue",
+    "Urban Violet": "Urban Violet",
+    "City Green": "City Green",
+    "Downtown Mocha": "Downtown Mocha",
+    "Petrol": "Petrol",
+    "Burgundy": "Burgundy",
+    "Vanilla": "Vanilla",
+    "Army": "Army",
+    "Orange": "Orange",
+    "Grey": "Grey",
+    "Havana": "Havana",
+    "Burnt Bronze": "Burnt Bronze",
+    "Antique Plum": "Antique Plum",
+    "Purple Mist": "Purple Mist"
+  },
+  "sizes": {
+    "Small": "Small",
+    "Medium": "Medium",
+    "Large": "Large"
+  }
+}

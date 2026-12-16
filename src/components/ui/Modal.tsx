@@ -1,10 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ReactNode, useEffect, useRef } from "react";
 
 type ModalProps = { open: boolean; onClose: () => void; title: string; children: ReactNode };
 
 export const Modal = ({ open, onClose, title, children }: ModalProps) => {
+  const t = useTranslations("common");
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export const Modal = ({ open, onClose, title, children }: ModalProps) => {
     >
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <h2 className="font-semibold">{title}</h2>
-        <button onClick={onClose} aria-label="Close" className="text-muted hover:text-ink">
+        <button onClick={onClose} aria-label={t("close")} className="text-muted hover:text-ink">
           ✕
         </button>
       </div>

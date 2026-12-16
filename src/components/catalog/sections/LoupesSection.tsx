@@ -1,3 +1,4 @@
+import { getMessages } from "next-intl/server";
 import headingPhoto from "@/assets/loupes-heading.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
 import { getCategoryProducts } from "@/api/catalog";
@@ -7,43 +8,43 @@ import { PageHeading } from "@/components/sections/PageHeading";
 import { LoupeSolutions } from "@/components/catalog/LoupeSolutions";
 
 export const LoupesSection = async () => {
-  const loupes = await getCategoryProducts("loupes");
+  const [products, { common, loupes }] = await Promise.all([getCategoryProducts("loupes"), getMessages()]);
 
   return (
     <>
       <PageHeading
-        eyebrow="Products"
-        title="ExamVision Loupes"
+        eyebrow={common.products}
+        title={loupes.title}
         image={headingPhoto}
         className="[--heading-bg:#3a3d3e]"
         fullScreen
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
-              Book a visit
+              {common.bookVisit}
             </ButtonLink>
             <ButtonLink
               href={RouteEnum.CONFIGURATOR}
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-ink"
             >
-              Design your own
+              {loupes.designOwn}
             </ButtonLink>
           </>
         }
       >
-        Five systems, all made to your measurements. Not sure which one to choose? We will help you pick at a fitting.
+        {loupes.intro}
       </PageHeading>
 
       <Container className="py-10 sm:py-14">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {loupes.map((model) => (
+          {products.map((model) => (
             <ModelCard key={model.slug} product={model} />
           ))}
         </div>
         <div className="mt-8 flex justify-center">
           <ButtonLink href={catalogSectionRoute("magnifications")} variant="outline">
-            Compare magnifications
+            {loupes.compare}
           </ButtonLink>
         </div>
       </Container>

@@ -1,0 +1,120 @@
+{
+  "title": "Accessories",
+  "intro": "ExamVision provides a range of products which complement and complete your loupes. Our specialists in optics and ergonomics ensure a solution tailored entirely to you.",
+  "loupesLink": "Loupes accessories",
+  "lightsLink": "Lights accessories",
+  "loupesTitle": "Loupe Accessories",
+  "loupesText": "The ExamVision range of loupe and light accessories adds unique design features and functionality to your loupes.",
+  "lightsTitle": "Lights Accessories",
+  "lightsText": "ExamVision provides a range of products which complement and complete your light.",
+  "sizes": "Check out the exact size of each Visionshield version",
+  "items": {
+    "visionshield-max": {
+      "title": "Visionshield MAX",
+      "subtitle": "Protective Screen, Full-face Visor in XXL",
+      "paragraphs": [
+        "The Visionshield MAX is made from a non-splintering, flexible plastic film which can be easily cleaned, disinfected and reused.",
+        "The full-face visor is easily attached to and fits on any ExamVision loupe as part of your new work routine."
+      ]
+    },
+    "visionshield-l-xl": {
+      "title": "Visionshield L & XL",
+      "subtitle": "Protective Screen, Full-face in Two Sizes",
+      "paragraphs": [
+        "Protects the loupes and your face from splashes and dirt. Easily attached to ExamVision loupes using a velcro adapter. Size L fits Galilei loupes and size XL fits Kepler loupes.",
+        "These versions have a cut out in the visor for a head lamp."
+      ]
+    },
+    "sideshields": {
+      "title": "Sideshields",
+      "paragraphs": [
+        "Almost invisible, featherlight sideshields protect the eyes from splashes and debris. Disposable, in packs of three pairs."
+      ]
+    },
+    "cleaning-solution": {
+      "title": "ExamVision Custom Cleaning Solution",
+      "paragraphs": [
+        "Our custom cleaning solution will keep your loupes in perfect condition. Use a small amount on a microfibre lens cloth to safely remove dirt, dust and grease."
+      ]
+    },
+    "temple-tip-extender": {
+      "title": "Temple Tip Extender",
+      "paragraphs": [
+        "Ensure the loupes stay in place and don't glide."
+      ]
+    },
+    "coloured-temple-tips": {
+      "title": "Coloured Temple Tips",
+      "paragraphs": [
+        "Non-latex anti-allergy temple tips for personalisation and a comfortable fit.",
+        "Available in a large number of colours."
+      ]
+    },
+    "neck-cord": {
+      "title": "Neck Cord",
+      "paragraphs": [
+        "Delicate yet durable cord for extra security when wearing the loupes.",
+        "*Included in the price when purchasing ExamVision loupes."
+      ]
+    },
+    "nose-pads": {
+      "title": "Nose Pads",
+      "paragraphs": [
+        "Non-latex nose pads, available in clear silicone."
+      ]
+    },
+    "jewels": {
+      "title": "Jewels",
+      "paragraphs": [
+        "If total customisation is not enough, why not add a diamond? A 0.02 carat (1.7mm) diamond nestling in a sterling silver stud, handmade by a Danish jewellery designer to enhance your beautiful Icon frame. Rubies and sapphires are also available. We perfect it. You personalise it."
+      ]
+    },
+    "loupe-case": {
+      "title": "Loupe Case",
+      "paragraphs": [
+        "Elegant, durable protection for your loupe and accessories at work or in transit.",
+        "2 versions: loupe only and loupe+light."
+      ]
+    },
+    "powergo-control-unit": {
+      "title": "PowerGo Control Unit",
+      "paragraphs": [
+        "ExamVision’s unique PowerGo control unit is operated easily by pressing the front panel, with your hand or forearm. A short press will activate the unit, and further clicks will cycle the unit through low, medium and high settings. PowerGo weighs only 155 g and provides a minimum of eight hours at high intensity."
+      ]
+    },
+    "focus-xtend-control-unit": {
+      "title": "Focus Xtend Control Unit",
+      "paragraphs": [
+        "The Focus Xtend control unit is operated by pressing the front panel. This innovative and useful feature will help you to maintain a sterile environment. A short press will activate the unit, and further clicks will cycle the unit through low, medium and high settings (hands-free). The working time of your battery varies with light intensity. The lowest setting gives up to 24 hours of continuous use, and the highest approximately 6 hours."
+      ]
+    },
+    "curing-filter": {
+      "title": "Curing Filter",
+      "paragraphs": [
+        "For our high-end Total LEDs, we have designed a magnetic curing filter with an exclusive Dichroic glass lens. The specially made coating prevents UV and near-UV light from passing through.",
+        "The filter can be quickly flipped up or down and snaps into position allowing you to easily transition between desired lights.",
+        "For other ExamVision light systems a standard curing filter is provided."
+      ]
+    },
+    "led-connect-system": {
+      "title": "LED Connect Systems",
+      "paragraphs": [
+        "Slides smoothly on and off, maintains the light in a stable manner. Can be locked into position.",
+        "For Total LEDs you can use our Connect v3 framepart offering smooth fitting and adjustability. This is available with a standard length attachment as well as a coaxial (as shown on the left). The coaxial allows for steeper angles which is necessary with our Kepler Reflekt and can also be a helpful addition to reduce shadowing when working with Galilean or Kepler direct vision loupes, as the light beam can align exactly with the line of sight.",
+        "ExamVision Lights are compatible with our existing Connect v2 system."
+      ]
+    },
+    "cable-clips": {
+      "title": "Cable Clips and Cable Adapters",
+      "paragraphs": [
+        "Cable cord clip holder for the temples and clothing clips holder, to keep the cord in place."
+      ]
+    },
+    "belt-clip": {
+      "title": "Belt Clip",
+      "paragraphs": [
+        "Belt clip, with ratchet rotation feature."
+      ]
+    }
+  }
+}

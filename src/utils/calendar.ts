@@ -23,9 +23,13 @@ export const monthGrid = (month: Date) => {
   ];
 };
 
-export const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) =>
-  date.toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+const ZONED_PARTS = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: BOOKING_TIME_ZONE,
+  dateStyle: "short",
+  timeStyle: "short",
+});
 
-const DATE_TIME = new Intl.DateTimeFormat("en-GB", { timeZone: BOOKING_TIME_ZONE, dateStyle: "medium", timeStyle: "short" });
-
-export const formatDateTime = (value: string) => DATE_TIME.format(new Date(value));
+export const zonedDateTime = (value: string) => {
+  const [date, time] = ZONED_PARTS.format(new Date(value)).split(" ");
+  return { date: fromKey(date), time };
+};

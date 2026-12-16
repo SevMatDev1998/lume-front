@@ -9,8 +9,8 @@
   --color-page: #ffffff;
   --font-sans: var(--font-inter), var(--font-armenian), ui-sans-serif, system-ui, sans-serif;
   --font-logo: var(--font-dm-serif), serif;
-  --font-ev: var(--font-roboto-face), Helvetica, Arial, sans-serif;
-  --font-nav: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-ev: var(--font-roboto-face), var(--font-armenian), Helvetica, Arial, sans-serif;
+  --font-nav: "Helvetica Neue", Helvetica, Arial, var(--font-armenian), sans-serif;
   --spacing-header: 3.5rem;
 }
 
@@ -29,6 +29,12 @@ body {
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
   }
 }
 

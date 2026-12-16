@@ -1,0 +1,47 @@
+{
+  "showPhoto": "Show photo {number}",
+  "frame": {
+    "closer": "Take a closer look at {title}.",
+    "heading": "{title}.",
+    "colours": "Colours",
+    "chooseFinish": "Choose from {count} gorgeous finishes.",
+    "chooseColour": "Choose from {count} colours.",
+    "shown": "{title} shown in {colour}.",
+    "design": "Design",
+    "loupeSystems": "Loupe systems",
+    "loupeSystemsCount": "{count} loupe systems",
+    "fits": "{title} fits every loupe below, fitted and balanced to your prescription.",
+    "sizes": "Sizes",
+    "accessories": "Accessories",
+    "accessoriesText": "Complete your loupe with lights and everyday essentials.",
+    "previous": "Previous item",
+    "next": "Next item"
+  },
+  "magnification": {
+    "preview": "Preview at {value}",
+    "value": "magnification",
+    "fieldOfView": "field of view",
+    "depthOfField": "depth of field"
+  },
+  "specs": {
+    "system": "Loupe System",
+    "title": "Magnification Specs",
+    "fieldOfView": "Field of View",
+    "depthOfField": "Depth of Field",
+    "benefits": "Benefits"
+  },
+  "zoom": {
+    "label": "Simulated view through the loupe at the selected magnification",
+    "simulated": "Simulated view",
+    "title": "Continuous zoom, {from} to {to}",
+    "text": "Drag the slider to zoom without steps or lens changes. On a computer, move over the image to look around.",
+    "magnification": "Magnification",
+    "times": "{value} times",
+    "views": {
+      "smile": "Full smile overview",
+      "incisors": "Two central incisors",
+      "enamel": "Enamel and gum line",
+      "surface": "Fine surface detail"
+    }
+  }
+}

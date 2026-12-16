@@ -1,0 +1,12 @@
+{
+  "order": "Order",
+  "title": "Send a request",
+  "guest": "Log in or create an account to send a request. We will call you to discuss the details.",
+  "sent": "Request sent",
+  "sentText": "We will call you to discuss the price and details.",
+  "sentPhone": "We will call you at {phone} to discuss the price and details.",
+  "commentPlaceholder": "Prescription, preferred time to call…",
+  "sending": "Sending…",
+  "send": "Send request",
+  "note": "We will discuss the price and details by phone."
+}

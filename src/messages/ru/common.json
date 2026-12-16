@@ -1,0 +1,27 @@
+{
+  "bookVisit": "Записаться на визит",
+  "explore": "Подробнее",
+  "products": "Продукция",
+  "designOwnLoupe": "Собрать свои лупы",
+  "configure3d": "Собрать в 3D",
+  "readMore": "Читать дальше",
+  "showLess": "Свернуть",
+  "viewMore": "Смотреть",
+  "loading": "Загрузка…",
+  "close": "Закрыть",
+  "logIn": "Войти",
+  "signUp": "Регистрация",
+  "myAccount": "Мой кабинет",
+  "myOrders": "Мои заявки",
+  "comment": "Комментарий",
+  "photo": "Фото",
+  "downloads": "Материалы для скачивания",
+  "brochure": "Корпоративная брошюра, стоматология (PDF)",
+  "professions": {
+    "DENTIST": "Стоматолог",
+    "HYGIENIST": "Гигиенист",
+    "SURGEON": "Хирург",
+    "STUDENT": "Студент",
+    "OTHER": "Другое"
+  }
+}

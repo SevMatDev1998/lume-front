@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ReactNode, useId, useState } from "react";
 
 export const ReadMore = ({ children }: { children: ReactNode }) => {
+  const t = useTranslations("common");
   const [isOpen, setIsOpen] = useState(false);
   const contentId = useId();
 
@@ -33,7 +35,7 @@ export const ReadMore = ({ children }: { children: ReactNode }) => {
           <path d="M12 3v18M3 12h18" />
         </svg>
         <span className="relative text-sm font-bold tracking-[0.15em] text-ink uppercase transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">
-          {isOpen ? "Show less" : "Read more"}
+          {isOpen ? t("showLess") : t("readMore")}
         </span>
       </button>
     </div>

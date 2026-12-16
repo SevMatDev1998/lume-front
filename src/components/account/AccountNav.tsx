@@ -1,22 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import RouteEnum from "@/enums/route.enum";
 import { cn } from "@/utils/cn";
 import ApiInstance from "@/api/api";
 import useAppDispatch from "@/hooks/useAppDispatch";
 import { logOut } from "@/store/slices/auth.slice";
 
-const ITEMS = [
-  { href: RouteEnum.ACCOUNT, label: "My orders" },
-  { href: RouteEnum.ACCOUNT_PROFILE, label: "Profile" },
-];
-
 export const AccountNav = () => {
+  const t = useTranslations("account");
+  const tCommon = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+  const items = [
+    { href: RouteEnum.ACCOUNT, label: tCommon("myOrders") },
+    { href: RouteEnum.ACCOUNT_PROFILE, label: t("profile") },
+  ];
 
   const handleLogOut = () => {
     dispatch(logOut());
@@ -26,7 +28,7 @@ export const AccountNav = () => {
 
   return (
     <nav className="flex gap-2 overflow-x-auto lg:flex-col">
-      {ITEMS.map((item) => (
+      {items.map((item) => (
         <Link
           key={item.href}
           href={item.href}
@@ -39,7 +41,7 @@ export const AccountNav = () => {
         </Link>
       ))}
       <button onClick={handleLogOut} className="rounded-lg px-3 py-2 text-left text-sm text-muted hover:text-ink">
-        Log out
+        {t("logOut")}
       </button>
     </nav>
   );

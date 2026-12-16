@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Container } from "@/components/ui";
 import { FittingCta } from "@/components/sections/FittingCta";
@@ -11,7 +12,8 @@ import { MagnificationViewer } from "./MagnificationViewer";
 
 type LoupeShowcaseProps = { name: string; page: LoupePage };
 
-export const LoupeShowcase = ({ name, page }: LoupeShowcaseProps) => {
+export const LoupeShowcase = async ({ name, page }: LoupeShowcaseProps) => {
+  const t = await getTranslations("loupes.showcase");
   const spotOffsets = page.details.map((_, index) =>
     page.details
       .slice(0, index)
@@ -27,10 +29,10 @@ export const LoupeShowcase = ({ name, page }: LoupeShowcaseProps) => {
           <Container className="flex flex-col gap-18 py-16 sm:py-22">
             <div>
               <p className="text-xs tracking-widest text-muted uppercase">
-                Details
+                {t("details")}
               </p>
               <h2 className="mt-2 text-4xl font-light tracking-tight sm:text-[2.75rem]">
-                Built for long, precise work
+                {t("detailsTitle")}
               </h2>
             </div>
             {page.details.map((group, index) => (
@@ -58,8 +60,8 @@ export const LoupeShowcase = ({ name, page }: LoupeShowcaseProps) => {
         {page.light && (
           <FeatureBlock
             {...page.light}
-            title="Light where you need it"
-            alt={`${name} with an LED light`}
+            title={t("lightTitle")}
+            alt={t("lightAlt", { name })}
             imageClassName="object-[50%_35%]"
           />
         )}
@@ -68,12 +70,10 @@ export const LoupeShowcase = ({ name, page }: LoupeShowcaseProps) => {
           <Container className="flex flex-col gap-10 py-16 sm:py-22">
             <div className="mx-auto flex max-w-2xl flex-col gap-3 text-center">
               <h2 className="text-4xl font-light tracking-tight sm:text-[2.75rem]">
-                The Perfect Combination of Precision and Elegance
+                {t("framesTitle")}
               </h2>
               <p className="text-lg font-light text-muted">
-                Your patients see your loupes every day, so choose a frame that
-                feels like you. Each one is balanced for {name}, light enough to
-                forget after the first patient.
+                {t("framesText", { name })}
               </p>
             </div>
             <div

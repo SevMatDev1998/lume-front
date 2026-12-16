@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import toast from "react-hot-toast";
@@ -8,9 +9,12 @@ import { ProfileFields } from "@/components/account/ProfileFields";
 import { useUpdateMeMutation } from "@/services/auth/auth.service";
 import useAppSelector from "@/hooks/useAppSelector";
 import { ProfileFormType, profileSchema } from "@/yupValidation/AuthValidation";
-import { getApiErrorMessage } from "@/utils/utils";
+import useApiErrorMessage from "@/hooks/useApiErrorMessage";
 
 const ProfileContainer = () => {
+  const t = useTranslations("account");
+  const tFields = useTranslations("auth.fields");
+  const getApiErrorMessage = useApiErrorMessage();
   const user = useAppSelector((state) => state.auth.user)!;
   const [updateMe, { isLoading }] = useUpdateMeMutation();
   const form = useForm<ProfileFormType>({
@@ -26,7 +30,7 @@ const ProfileContainer = () => {
   const onSubmit = async (data: ProfileFormType) => {
     try {
       await updateMe(data).unwrap();
-      toast.success("Profile saved");
+      toast.success(t("saved"));
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     }
@@ -36,11 +40,11 @@ const ProfileContainer = () => {
     <FormProvider {...form}>
       <form className="flex max-w-md flex-col gap-4" noValidate onSubmit={form.handleSubmit(onSubmit)}>
         <ProfileFields />
-        <Field label="Email">
+        <Field label={tFields("email")}>
           <Input type="email" value={user.email} disabled />
         </Field>
         <Button type="submit" className="w-max" disabled={isLoading}>
-          {isLoading ? "Saving…" : "Save"}
+          {isLoading ? t("saving") : t("save")}
         </Button>
       </form>
     </FormProvider>

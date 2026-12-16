@@ -1,6 +1,7 @@
+import { getMessages, getTranslations } from "next-intl/server";
 import Image from "next/image";
-import Link from "next/link";
-import { Fragment } from "react";
+import { Link } from "@/i18n/navigation";
+import { Fragment, ReactNode } from "react";
 import allMagnificationsPhoto from "@/assets/magnifications/all-mags.jpg";
 import headingPhoto from "@/assets/magnifications-heading.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
@@ -17,19 +18,30 @@ import {
   GALILEAN_MAGNIFICATIONS,
   KEPLER_MAGNIFICATIONS,
   LENS_SYSTEMS,
-  LOUPE_REASONS,
-  LOUPE_SYSTEM_TEXTS,
   SYSTEM_OVERVIEWS,
 } from "@/constants/magnifications";
+import { mergeText } from "@/utils/messages";
+
+const pdfLink = (index: number) => {
+  const PdfLink = (text: ReactNode) => (
+    <a href={SYSTEM_OVERVIEWS[index].pdf} target="_blank" rel="noreferrer">
+      {text}
+    </a>
+  );
+  return PdfLink;
+};
 
 export const MagnificationsSection = async () => {
-  const loupes = await getCategoryProducts("loupes");
+  const t = await getTranslations("magnifications");
+  const [loupes, { common, magnifications }] = await Promise.all([getCategoryProducts("loupes"), getMessages()]);
+  const lensSystems = mergeText(LENS_SYSTEMS, magnifications.lensSystems);
+  const [galilean, kepler] = magnifications.lensSystems;
 
   return (
     <>
       <PageHeading
-        eyebrow="Products"
-        title="ExamVision Magnifications"
+        eyebrow={common.products}
+        title={magnifications.title}
         image={headingPhoto}
         className="[--heading-bg:#3a3d3e] [&_h1]:max-w-[9em]"
         imageWrapperClassName="lg:w-[72%]"
@@ -39,27 +51,25 @@ export const MagnificationsSection = async () => {
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
-              Book a visit
+              {common.bookVisit}
             </ButtonLink>
             <ButtonLink
               href="#range"
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-ink"
             >
-              Range of magnification
+              {magnifications.range}
             </ButtonLink>
           </>
         }
       >
-        ExamVision offers you a wide range of magnifications available in five
-        loupe systems: Galilean Essential, Galilean HD, Kepler Kompakt, Kepler
-        Reflekt and Kepler Advanced.
+        {magnifications.intro}
       </PageHeading>
 
       <section className="border-t border-line">
         <Container className="flex flex-col gap-10 py-14 sm:py-20">
           <h2 className="max-w-4xl text-4xl leading-[1.2] font-light tracking-tight sm:text-[2.9rem]">
-            Every Detail, Every Contour, Rendered in Lifelike Clarity
+            {magnifications.clarity}
           </h2>
           <ZoomViewer />
         </Container>
@@ -71,7 +81,7 @@ export const MagnificationsSection = async () => {
             <div className="relative aspect-1697/1239 overflow-hidden rounded-xl bg-soft">
               <Image
                 src={allMagnificationsPhoto}
-                alt="All ExamVision magnifications by loupe system"
+                alt={magnifications.overview.alt}
                 fill
                 unoptimized
                 sizes="(min-width: 1280px) 1216px, 100vw"
@@ -79,23 +89,12 @@ export const MagnificationsSection = async () => {
               />
             </div>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Galilean and Kepler System Overview
+              {magnifications.overview.title}
             </h2>
             <div className="flex max-w-2xl flex-col gap-2 text-muted">
-              <p>
-                Compare magnification, depth of field (DoF) and field of view
-                (FoV) across our loupe systems.
-              </p>
-              <p>
-                The Kepler system uses angular magnification, while the Galilean
-                system uses linear magnification.
-              </p>
-              <p>
-                Please note that the perceived magnification may vary depending
-                on working distance and prescription and DoF varies depending on
-                age. The examples shown here are based on a working distance of
-                45 cm.
-              </p>
+              {magnifications.overview.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {SYSTEM_OVERVIEWS.map((overview) => (
@@ -109,7 +108,7 @@ export const MagnificationsSection = async () => {
                   <div className="relative aspect-2400/1751 overflow-hidden rounded-xl bg-soft">
                     <Image
                       src={overview.image}
-                      alt={`Magnification overview for ${overview.title}`}
+                      alt={t("overview.itemAlt", { title: overview.title })}
                       fill
                       unoptimized
                       sizes="(min-width: 640px) 33vw, 100vw"
@@ -117,7 +116,7 @@ export const MagnificationsSection = async () => {
                     />
                   </div>
                   <p className="text-sm font-semibold">{overview.title}</p>
-                  <p className="text-xs text-muted">Printable overview (PDF)</p>
+                  <p className="text-xs text-muted">{magnifications.overview.printable}</p>
                 </a>
               ))}
             </div>
@@ -126,12 +125,12 @@ export const MagnificationsSection = async () => {
       </section>
 
       <ContentSection
-        title="Designed Meticulously to Meet Specific Demands and Needs"
-        intro="Why use loupes and magnification?"
+        title={magnifications.reasonsTitle}
+        intro={magnifications.reasonsIntro}
         className="[&_h2]:text-[1.875rem] sm:[&_h2]:text-[2.344rem] [&_h2+div]:text-xl [&_h3]:text-xl [&_h3+div]:text-[1.094rem]"
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          {LOUPE_REASONS.map((reason) => (
+          {magnifications.reasons.map((reason) => (
             <InfoCard key={reason.title} title={reason.title}>
               <p>{reason.text}</p>
               {reason.points && (
@@ -149,23 +148,19 @@ export const MagnificationsSection = async () => {
       <section id="range" className={cn("scroll-mt-header", EV_SECTION)}>
         <div className={EV_WRAP}>
           <h2 className={EV_H2}>
-            A Wide Range of 15 Magnifications Available in Five Loupe Systems
+            {magnifications.systemsTitle}
           </h2>
           <div className={EV_TEXT}>
             <p>
-              <strong>
-                Five Different Loupe Systems to Suit your Choice of
-                Magnification
-              </strong>
+              <strong>{magnifications.systemsLead}</strong>
               <br />
-              ExamVision offers a range of five different loupe systems to suit
-              our range of magnifications: Galilean Essential and Galilean HD
-              are both based on <a href="#galilean">Galilean lens system</a>;
-              Kepler Kompakt, Kepler Reflekt and Kepler Advanced which are all
-              based on <a href="#kepler">Prismatic lens system.</a>
+              {t.rich("systemsText", {
+                galilean: (text) => <a href="#galilean">{text}</a>,
+                kepler: (text) => <a href="#kepler">{text}</a>,
+              })}
             </p>
             <ul>
-              {Object.entries(LOUPE_SYSTEM_TEXTS).map(([slug, texts]) => {
+              {Object.entries(magnifications.systems).map(([slug, texts]) => {
                 const model = loupes.find((loupe) => loupe.slug === slug);
                 if (!model) return null;
                 return (
@@ -178,14 +173,7 @@ export const MagnificationsSection = async () => {
                 );
               })}
             </ul>
-            <p>
-              <strong>PLEASE NOTE</strong>: It is very important not to select
-              a magnification for your loupes that is higher than you need as
-              you will be compromising your ergonomics and comfort. Ideally,
-              anyone using more advanced loupes has a set of Galilean as well as
-              Kepler with different magnifications and switches between them
-              throughout the day depending on the task at hand.
-            </p>
+            <p>{t.rich("note", { strong: (text) => <strong>{text}</strong> })}</p>
           </div>
         </div>
       </section>
@@ -193,14 +181,13 @@ export const MagnificationsSection = async () => {
       <section className={EV_SECTION}>
         <div className={EV_WRAP}>
           <h2 className={EV_H2}>
-            Two Different Lens Systems for Perfect Loupe Magnification
+            {magnifications.lensTitle}
           </h2>
           <div className={EV_TEXT}>
             <p>
-              The examples below represent a linear magnification, based on a
-              working distance of 45 cm.
+              {magnifications.lensIntro}
             </p>
-            {LENS_SYSTEMS.map((system) => (
+            {lensSystems.map((system) => (
               <Fragment key={system.title}>
                 <p>
                   <strong>{system.title}</strong>
@@ -210,48 +197,24 @@ export const MagnificationsSection = async () => {
                     <Fragment key={line}>
                       {index > 0 && <br />}
                       {line}
-                      {system.lightsLink.line === index && (
+                      {system.lightsLine === index && (
                         <>
                           {system.lightsLink.before}
-                          <Link href={catalogSectionRoute("lights")}>
-                            {system.lightsLink.text}
-                          </Link>
-                          .
+                          <Link href={catalogSectionRoute("lights")}>{system.lightsLink.text}</Link>
+                          {system.lightsLink.after}
                         </>
                       )}
                     </Fragment>
                   ))}
                 </p>
                 <p>
-                  {system.overviews.length === 1 ? (
-                    <>
-                      See a{" "}
-                      <a
-                        href={SYSTEM_OVERVIEWS[system.overviews[0]].pdf}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        printable overview here
-                      </a>
-                    </>
-                  ) : (
-                    <>
-                      See a printable overview for{" "}
-                      {system.overviews.map((index, position) => (
-                        <Fragment key={index}>
-                          {position > 0 && " and for "}
-                          <a
-                            href={SYSTEM_OVERVIEWS[index].pdf}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {SYSTEM_OVERVIEWS[index].title}
-                          </a>
-                        </Fragment>
-                      ))}
-                    </>
-                  )}{" "}
-                  or jump to <a href={`#${system.anchor}`}>magnifications</a>.
+                  {t.rich(system.overviews.length === 1 ? "seeOne" : "seeTwo", {
+                    firstTitle: SYSTEM_OVERVIEWS[system.overviews[0]].title,
+                    secondTitle: SYSTEM_OVERVIEWS[system.overviews.at(-1)!].title,
+                    first: pdfLink(system.overviews[0]),
+                    second: pdfLink(system.overviews.at(-1)!),
+                    rows: (text) => <a href={`#${system.anchor}`}>{text}</a>,
+                  })}
                 </p>
               </Fragment>
             ))}
@@ -259,9 +222,17 @@ export const MagnificationsSection = async () => {
         </div>
       </section>
 
-      <MagnificationAccordion id="galilean" title="Galilean Lens System" rows={GALILEAN_MAGNIFICATIONS} />
+      <MagnificationAccordion
+        id="galilean"
+        title={galilean.title}
+        rows={mergeText(GALILEAN_MAGNIFICATIONS, magnifications.galilean)}
+      />
 
-      <MagnificationAccordion id="kepler" title="Kepler Lens System" rows={KEPLER_MAGNIFICATIONS} />
+      <MagnificationAccordion
+        id="kepler"
+        title={kepler.title}
+        rows={mergeText(KEPLER_MAGNIFICATIONS, magnifications.kepler)}
+      />
     </>
   );
 };

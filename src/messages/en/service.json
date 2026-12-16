@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "Service & Warranty",
+    "description": "Official warranty, adjustment, cleaning and repair of ExamVision loupes in Armenia."
+  },
+  "title": "We stay with you after the purchase",
+  "intro": "Adjustment, warranty, cleaning and repair. All in Armenia, with the official dealer.",
+  "book": "Book a service visit",
+  "warranty": "Warranty",
+  "service": "Service",
+  "serviceText": "Everything your loupes need, for as long as you use them.",
+  "items": [
+    {
+      "title": "Fitting and adjustment",
+      "text": "We help you choose the frame that fits your face, then set the right working distance and angle for the most ergonomic posture."
+    },
+    {
+      "title": "Cleaning and check-up",
+      "text": "Every two years we clean the lenses and frame and check the optics and screws as a routine process."
+    },
+    {
+      "title": "Repair",
+      "text": "We resolve any issue with your loupes quickly and professionally, so you can get back to work."
+    },
+    {
+      "title": "Spare parts",
+      "text": "Visionshields, temple tips, nose pads, batteries and cables for your LED light."
+    },
+    {
+      "title": "Prescription change",
+      "text": "If your eyesight, working distance or angle changes, we correct the oculars and prescription lenses in a short time and service your loupes at the same time."
+    }
+  ],
+  "warrantyText": "The warranty does not cover defects caused by normal wear and tear, misuse, neglect, accidental damage, modification, shipping in non-original packaging, or faults due to improper fitting, maintenance, service or cleaning procedures. It is also void if the product is not used according to the <link>Instructions for Use</link>.",
+  "additional": "Additional information:",
+  "warrantyItems": [
+    "Soft parts such as nose pads and temple tips are not covered, as these are treated as consumable parts and need to be replaced as they wear.",
+    "Detachable cables are considered replaceable parts that can be expected to wear. Detachable cables are covered for manufacturing defects for one year.",
+    "A battery is defined as defective if it drops to below 50% of its original specification within the specified warranty term."
+  ],
+  "warrantyMore": "Read more about the <link>ExamVision Product Warranty</link>."
+}

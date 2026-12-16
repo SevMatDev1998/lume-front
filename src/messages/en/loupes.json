@@ -1,0 +1,625 @@
+{
+  "title": "ExamVision Loupes",
+  "intro": "Five systems, all made to your measurements. Not sure which one to choose? We will help you pick at a fitting.",
+  "designOwn": "Design your own",
+  "compare": "Compare magnifications",
+  "solutions": {
+    "eyebrow": "Made for you",
+    "title": "The most customisable loupes on the market, fitted to you in Armenia",
+    "text": "Every ExamVision loupe is built around one person: YOU. Your height, working distance, facial features and prescription all go into the specification. The loupes are handmade in Denmark under optometrist supervision and pass strict quality control before they ship. Lume measures you at your clinic and does the final fitting, so you put them on and start working.",
+    "details": [
+      {
+        "title": "More than magnification",
+        "paragraphs": [
+          "ExamVision loupes are built for dentists, hygienists, surgeons, students, veterinarians and every professional whose work depends on fine detail. You get a wider field of view, deeper depth of field and true colour, so you see more and guess less.",
+          "The award winning frame balances the weight of the loupes, so after a few minutes they feel like ordinary glasses. That is what makes a full working day with them comfortable."
+        ]
+      },
+      {
+        "title": "Magnification and ergonomics go hand in hand",
+        "paragraphs": [
+          "Without loupes most of us lean in to see better. Day after day that posture turns into neck and lower back pain, tired eyes and headaches. With the right magnification and working distance you sit upright and the detail comes to you.",
+          "Try ExamVision loupes yourself. At the fitting we advise you on magnification, vision, optics, eye protection and ergonomics."
+        ]
+      },
+      {
+        "title": "Ergonomic guidance",
+        "paragraphs": [
+          "When you order loupes from Lume, we also look at how you work. We check your working position and distance, the height of your chair and tools, your lighting and your eyesight, and show you how to set things up better.",
+          "Long static positions are a common cause of pain and injury, so we also share simple ways to change position during the day and stretches you can do between patients. The result is better treatments, faster procedures and more energy at the end of the day."
+        ]
+      },
+      {
+        "title": "Longer working life",
+        "paragraphs": [
+          "Bright LED lights and curing lamps expose your eyes to UV and blue violet light every day. Over the years this is one of the factors behind cataracts and age related macular degeneration.",
+          "ExamVision BLP and VLP coatings protect both the ocular and the carrier lenses, and ExamVision LED lights give you the right amount of light exactly where you need it. Your eyes stay healthier and your vision stays relaxed."
+        ]
+      },
+      {
+        "title": "Your perfect loupe",
+        "paragraphs": [
+          "ExamVision design has won the Red Dot Product Design Award five times: in 2010, 2012, 2014, 2019 and 2024. Book a fitting with Lume and find the loupe that is made for you."
+        ]
+      }
+    ]
+  },
+  "ergonomics": {
+    "alt": "Dentist sitting upright while working with ExamVision loupes",
+    "title": "Ergonomics",
+    "paragraphs": [
+      "Loupes help improve your work position significantly. Longer working distances place greater demand on your vision. Loupes offer the solution.",
+      "Good ergonomics are a crucial prerequisite for a long, enjoyable and healthy working life."
+    ]
+  },
+  "showcase": {
+    "details": "Details",
+    "detailsTitle": "Built for long, precise work",
+    "lightTitle": "Light where you need it",
+    "lightAlt": "{name} with an LED light",
+    "framesTitle": "The Perfect Combination of Precision and Elegance",
+    "framesText": "Your patients see your loupes every day, so choose a frame that feels like you. Each one is balanced for {name}, light enough to forget after the first patient."
+  },
+  "pages": {
+    "kepler-advanced": {
+      "hero": {
+        "intro": "4.0x to 7.0x in a single loupe. At 49 g, Kepler Advanced is the lightest adjustable loupe we offer.",
+        "highlight": "The only loupe with 4-in-1 magnification: 4.0x, 5.0x, 6.0x, 7.0x"
+      },
+      "stats": [
+        {
+          "value": "4 in 1",
+          "label": "magnifications in one loupe"
+        },
+        {
+          "value": "49 g",
+          "label": "full loupe with oculars"
+        },
+        {
+          "value": "31–69 cm",
+          "label": "working distance, set to you"
+        },
+        {
+          "value": "5 years",
+          "label": "warranty"
+        }
+      ],
+      "details": [
+        {
+          "spots": [
+            {
+              "title": "Turn'N'Click System",
+              "text": "4 magnifications in 1 loupe, with easy adjustment system."
+            },
+            {
+              "title": "Ultra-lightweight",
+              "text": "Kepler Advanced is at just 49 grams the world's lightest adjustable loupe, for ultimate comfort and all-day wear."
+            },
+            {
+              "title": "Customisable Declination",
+              "text": "Personalised declination angle up to 40º for optimised posture and tailored working distance from 31 cm to 69 cm to meet your ergonomic and vision precision needs."
+            },
+            {
+              "title": "Wide and Crystal Clear",
+              "text": "Wide field of view and a depth of field that supports clear vision across the entire area seen through the lens."
+            },
+            {
+              "title": "Carbon Reinforced Structure",
+              "text": "Light, stable carbon composite housing with titanium cover for precise adjustments."
+            }
+          ]
+        },
+        {
+          "spots": [
+            {
+              "title": "High Quality Lenses",
+              "text": "Hi-index multi-layer lenses: Lighter, thinner and more impact-resistant. No reflections and no colour separation."
+            },
+            {
+              "title": "BlueLight Protection (BLP)",
+              "text": "An optimal eye protection, safeguarding your eyes from harmful UV and Blue-Violet light."
+            },
+            {
+              "title": "Non-reflection Housing",
+              "text": "Get a relaxed and crystal-clear image without any disturbing reflections."
+            },
+            {
+              "title": "Prismatic System",
+              "text": "Unique advanced incorporated Kepler system."
+            },
+            {
+              "title": "LED Lights",
+              "text": "Compatible with a range of LED lights. Slides smoothly on and off, and maintains the light in a stable manner."
+            },
+            {
+              "title": "Fine-adjustable Focus",
+              "text": "Adjustable fine-focus on each ocular allows you to achieve a perfectly focused image."
+            }
+          ]
+        }
+      ],
+      "magnifications": [
+        {
+          "fieldOfView": "6.5 cm",
+          "depthOfField": "8 cm",
+          "use": "General procedures and diagnosis."
+        },
+        {
+          "fieldOfView": "6 cm",
+          "depthOfField": "7 cm",
+          "use": "Intricate restorative work."
+        },
+        {
+          "fieldOfView": "5.5 cm",
+          "depthOfField": "6 cm",
+          "use": "Endodontics and fine detail."
+        },
+        {
+          "fieldOfView": "5 cm",
+          "depthOfField": "5 cm",
+          "use": "Near-microscopic work."
+        }
+      ],
+      "viewer": {
+        "eyebrow": "Turn'N'Click",
+        "title": "One click, a new magnification",
+        "text": "Choose a step to see what changes in your field of view at 40 cm."
+      },
+      "light": {
+        "paragraphs": [
+          "We recommend adding a light to your Kepler Advanced to get even more out of every magnification.",
+          "Kepler Advanced works with ExamVision LED lights. The light slides smoothly on and off and stays steady, so the illumination falls exactly where you work."
+        ]
+      },
+      "frames": [
+        {
+          "name": "Panto"
+        },
+        {
+          "name": "Curve"
+        },
+        {
+          "name": "Sport"
+        },
+        {
+          "name": "Carbon"
+        }
+      ]
+    },
+    "kepler-reflekt": {
+      "hero": {
+        "intro": "Sit upright and still see everything around you. Kepler Reflekt sits low in the lens, so your patient, your tools and your x-rays stay in view without taking the loupes off.",
+        "highlight": "The world's lightest reflective loupe: 4.0x and 6.0x"
+      },
+      "stats": [
+        {
+          "value": "4.0x | 6.0x",
+          "label": "magnifications"
+        },
+        {
+          "value": "37 g",
+          "label": "two oculars with lenses"
+        },
+        {
+          "value": "44–68 cm",
+          "label": "working distance, set to you"
+        },
+        {
+          "value": "5 years",
+          "label": "warranty"
+        }
+      ],
+      "details": [
+        {
+          "spots": [
+            {
+              "title": "Comfortable, Relaxed Ergonomics",
+              "text": "Find your most comfortable, relaxed position and we tailor-make your Kepler Reflekt to work for you."
+            },
+            {
+              "title": "Unmatched Peripheral Vision",
+              "text": "No need to remove loupes during procedures to look elsewhere."
+            },
+            {
+              "title": "Lightweight and Robust",
+              "text": "Titanium and magnesium casing make for durable and light oculars."
+            },
+            {
+              "title": "Customised Declination",
+              "text": "Precise declination to suit your desired working position."
+            },
+            {
+              "title": "Fine-adjustable Focus",
+              "text": "Adjustable fine-focus on each ocular allows you to achieve a perfectly focused image on both eyes."
+            }
+          ]
+        },
+        {
+          "spots": [
+            {
+              "title": "High Quality Lenses",
+              "text": "Hi-index multi-layer lenses: Lighter, thinner and more impact-resistant. No reflections or colour separation."
+            },
+            {
+              "title": "LED Lights",
+              "text": "Compatible with our high-end Total LED lights."
+            },
+            {
+              "title": "BlueLight Protection (BLP)",
+              "text": "An optimal eye protection, available in both ocular and carrier, which safeguards your eyes from harmful UV and blue-violet light."
+            },
+            {
+              "title": "Prismatic System",
+              "text": "Unique integrated Kepler prismatic system for sharp image quality."
+            }
+          ]
+        }
+      ],
+      "magnifications": [
+        {
+          "fieldOfView": "7.2 cm",
+          "depthOfField": "13 cm",
+          "use": "General procedures, diagnosis and all-day wear."
+        },
+        {
+          "fieldOfView": "5.6 cm",
+          "depthOfField": "8 cm",
+          "use": "Intricate procedures that need high magnification."
+        }
+      ],
+      "viewer": {
+        "eyebrow": "Two magnifications",
+        "title": "Pick the detail you need",
+        "text": "Choose a magnification to see what changes in your field of view at 45 cm."
+      },
+      "light": {
+        "paragraphs": [
+          "We recommend adding a light to your Kepler Reflekt to get even more out of every magnification.",
+          "Kepler Reflekt works with the ExamVision Total LED. The coaxial connector sets the light at the right angle, so the illumination falls exactly where you work."
+        ]
+      },
+      "frames": [
+        {
+          "name": "Curve"
+        },
+        {
+          "name": "Carbon"
+        },
+        {
+          "name": "Icon"
+        },
+        {
+          "name": "Panto"
+        }
+      ]
+    },
+    "kepler-kompakt": {
+      "hero": {
+        "intro": "3.4x, 5.0x and 7.6x in our most compact Kepler. Redesigned in 2025 to be even lighter, with a refined fine focus for deep cavities and microsurgery.",
+        "highlight": "Our lightest high magnification loupe: up to 7.6x"
+      },
+      "stats": [
+        {
+          "value": "up to 7.6x",
+          "label": "three magnifications"
+        },
+        {
+          "value": "37 g",
+          "label": "two oculars with lenses"
+        },
+        {
+          "value": "33–65 cm",
+          "label": "working distance, set to you"
+        },
+        {
+          "value": "5 years",
+          "label": "warranty"
+        }
+      ],
+      "details": [
+        {
+          "spots": [
+            {
+              "title": "Wide and Crystal-clear Field of View",
+              "text": "Crystal-clear image from edge to edge and a wide field of view for precise work, even in the most demanding procedures. A lightweight, ultra-compact loupe with fine-focus for optimal visual sharpness."
+            },
+            {
+              "title": "Freedom of Movement",
+              "text": "Maintained by excellent depth of field."
+            },
+            {
+              "title": "Light and Compact",
+              "text": "Engineered with titanium and carbon for a lightweight, durable and truly compact design."
+            },
+            {
+              "title": "Precision Optical Engineering",
+              "text": "Get a relaxed and crystal-clear image without any disturbing reflections."
+            },
+            {
+              "title": "Fine-adjustable Focus",
+              "text": "Adjustable fine-focus on each ocular allows you to achieve a perfectly focused image."
+            }
+          ]
+        },
+        {
+          "spots": [
+            {
+              "title": "High Quality Lenses",
+              "text": "Hi-index multi-layer lenses: Lighter, thinner and more impact-resistant. No reflections or colour separation."
+            },
+            {
+              "title": "Prisma Lens System Available",
+              "text": "Extra declination available for improved posture."
+            },
+            {
+              "title": "BlueLight Protection (BLP)",
+              "text": "An optimal eye protection, safeguarding your eyes from harmful UV and blue-violet light."
+            }
+          ]
+        }
+      ],
+      "magnifications": [
+        {
+          "fieldOfView": "9.5 cm",
+          "depthOfField": "11.5 cm",
+          "use": "General and restorative procedures."
+        },
+        {
+          "fieldOfView": "6.2 cm",
+          "depthOfField": "8 cm",
+          "use": "Intricate restorative work."
+        },
+        {
+          "fieldOfView": "4.3 cm",
+          "depthOfField": "3.5 cm",
+          "use": "Endodontics, microsurgery and deep cavities."
+        }
+      ],
+      "viewer": {
+        "eyebrow": "Three magnifications",
+        "title": "Up to 7.6x for the finest detail",
+        "text": "Choose a magnification to see what changes in your field of view at 45 cm."
+      },
+      "light": {
+        "paragraphs": [
+          "We recommend adding a light to your Kepler Kompakt to get even more out of every magnification.",
+          "Kepler Kompakt works with ExamVision LED lights. The connection system keeps the light stable, so bright, shadow-free illumination falls exactly where you work."
+        ]
+      },
+      "frames": [
+        {
+          "name": "with LED light"
+        },
+        {
+          "name": "side view"
+        },
+        {
+          "name": "on a titanium frame"
+        }
+      ]
+    },
+    "galilean-hd": {
+      "hero": {
+        "intro": "The most comfortable loupe you will ever wear. Ultra-light titanium, a wide field of view and deep focus for full days of basic to intermediate work.",
+        "highlight": "4 magnifications: 2.3x, 2.8x, 3.3x, 3.8x"
+      },
+      "stats": [
+        {
+          "value": "2.3–3.8x",
+          "label": "four magnifications"
+        },
+        {
+          "value": "26 g",
+          "label": "two oculars with lenses"
+        },
+        {
+          "value": "30–60 cm",
+          "label": "working distance, set to you"
+        },
+        {
+          "value": "5 years",
+          "label": "warranty"
+        }
+      ],
+      "details": [
+        {
+          "spots": [
+            {
+              "title": "Accommodate Any Prescription",
+              "text": "Your prescription can be built into the loupe and the outer lenses to enable you to work in comfort."
+            },
+            {
+              "title": "Working Distance",
+              "text": "Tailored from 30-60 cm to meet your ergonomic and vision precision needs."
+            },
+            {
+              "title": "Declination Angle",
+              "text": "Personalised declination angles up to 40° for optimised posture and comfort."
+            },
+            {
+              "title": "Maximum Field Depth and Width",
+              "text": "HD gives you the best depth of field and a wide and sharp image."
+            },
+            {
+              "title": "Titanium Ocular Casing",
+              "text": "Strong high-end titanium housing which gives a crystal-clear image with true colour transmission. Choose between three exclusive colours: Blue Slate, Rose Gold and Raw."
+            }
+          ]
+        },
+        {
+          "spots": [
+            {
+              "title": "Adjustable Titanium and Carbon Frame",
+              "text": "The frame is stable, strong and adjustable and can be precisely fitted to your features."
+            },
+            {
+              "title": "Non-allergy Nosepad",
+              "text": "The comfortable support nosepad in transparent silicon is available in several sizes, ensuring a perfect fit."
+            },
+            {
+              "title": "LED Lights",
+              "text": "The LED loupe light is attached by a connection system and maintains the light in a stable manner."
+            },
+            {
+              "title": "Highest-quality Custom Lenses",
+              "text": "Tailor your carrier and loupe lenses and adapt your prescription as needed in line with eyesight changes."
+            },
+            {
+              "title": "BlueLight Protection (BLP)",
+              "text": "An optimal eye protection, safeguarding your eyes from harmful UV and Blue-Violet light."
+            }
+          ]
+        }
+      ],
+      "magnifications": [
+        {
+          "fieldOfView": "12 cm",
+          "depthOfField": "28 cm",
+          "use": "Diagnosis and general procedures, with the widest view."
+        },
+        {
+          "fieldOfView": "10.5 cm",
+          "depthOfField": "20 cm",
+          "use": "All-day wear for general dentistry."
+        },
+        {
+          "fieldOfView": "8 cm",
+          "depthOfField": "15 cm",
+          "use": "Restorative and surgical work."
+        },
+        {
+          "fieldOfView": "6.5 cm",
+          "depthOfField": "10 cm",
+          "use": "Intermediate procedures that need more detail."
+        }
+      ],
+      "viewer": {
+        "eyebrow": "Four magnifications",
+        "title": "Wide view, deep focus",
+        "text": "Choose a magnification to see what changes in your field of view at 45 cm."
+      },
+      "light": {
+        "paragraphs": [
+          "We recommend adding a light to your Galilean HD to get even more out of every magnification.",
+          "Galilean HD works with ExamVision LED lights. The connection system keeps the light stable, so bright, shadow-free illumination falls exactly where you work."
+        ]
+      },
+      "frames": [
+        {
+          "name": "Red Dot design award winner"
+        },
+        {
+          "name": "Rose Gold oculars on Carbon frame"
+        },
+        {
+          "name": "coloured oculars"
+        },
+        {
+          "name": "Blue Slate, Rose Gold and Raw"
+        }
+      ]
+    },
+    "galilean-essential": {
+      "hero": {
+        "intro": "The finest entry-level loupe, made to your measurements in Denmark. A smart first choice for students, hygienists and anyone new to loupes.",
+        "highlight": "2 magnifications: 2.5x and 3.0x"
+      },
+      "stats": [
+        {
+          "value": "2.5x | 3.0x",
+          "label": "magnifications"
+        },
+        {
+          "value": "19 g",
+          "label": "two oculars with lenses"
+        },
+        {
+          "value": "30–55 cm",
+          "label": "working distance, set to you"
+        },
+        {
+          "value": "5 years",
+          "label": "warranty"
+        }
+      ],
+      "details": [
+        {
+          "spots": [
+            {
+              "title": "Accommodates Any Prescription",
+              "text": "Your prescription can be built into the loupe and the outer lenses to enable you to work in comfort."
+            },
+            {
+              "title": "Working Distance",
+              "text": "Tailored from 30-55 cm to meet your ergonomic, vision and precision needs."
+            },
+            {
+              "title": "Light, Bioplastic Ocular",
+              "text": "Great optical quality with minimised glare thanks to dark, non-reflective housing."
+            },
+            {
+              "title": "Maximum Field Depth and Width",
+              "text": "The Galilean Essential loupe gives you a great depth of field and a wide and sharp image."
+            },
+            {
+              "title": "Declination Angle",
+              "text": "Personalised declination angles up to 40° for optimised posture and comfort."
+            }
+          ]
+        },
+        {
+          "spots": [
+            {
+              "title": "Stainless-steel Quality Essential Metro Frame",
+              "text": "The Essential Metro frame design is a timeless, unisex style."
+            },
+            {
+              "title": "Non-allergy Nosepad",
+              "text": "The comfortable support nosepad in silicon is available in several sizes, ensuring a perfect fit."
+            },
+            {
+              "title": "LED Lights",
+              "text": "Compatible with a range of LED lights. Slides smoothly on and off, and maintains the light in a stable manner."
+            },
+            {
+              "title": "Highest-quality Custom Lenses",
+              "text": "Tailor your carrier and loupe lenses and adapt your prescription as needed in line with eyesight changes."
+            },
+            {
+              "title": "BlueLight Protection (BLP)",
+              "text": "An optimal eye protection, safeguarding your eyes from harmful UV and Blue-Violet light."
+            }
+          ]
+        }
+      ],
+      "magnifications": [
+        {
+          "fieldOfView": "11 cm",
+          "depthOfField": "25 cm",
+          "use": "Hygiene, diagnosis and everyday work."
+        },
+        {
+          "fieldOfView": "8.3 cm",
+          "depthOfField": "15 cm",
+          "use": "More detail for students and general dentistry."
+        }
+      ],
+      "viewer": {
+        "eyebrow": "Two magnifications",
+        "title": "Your first step into magnification",
+        "text": "Choose a magnification to see what changes in your field of view at 45 cm."
+      },
+      "frames": [
+        {
+          "name": "on the Essential Metro frame"
+        },
+        {
+          "name": "at work"
+        },
+        {
+          "name": "everyday wear"
+        }
+      ]
+    }
+  }
+}

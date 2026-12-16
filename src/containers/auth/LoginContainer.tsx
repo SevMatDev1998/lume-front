@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import toast from "react-hot-toast";
@@ -9,10 +9,13 @@ import RouteEnum from "@/enums/route.enum";
 import { Button, Field, Input } from "@/components/ui";
 import { useLoginMutation } from "@/services/auth/auth.service";
 import { LoginFormType, loginSchema } from "@/yupValidation/AuthValidation";
-import { getApiErrorMessage } from "@/utils/utils";
+import useApiErrorMessage from "@/hooks/useApiErrorMessage";
 import { nextPathFromUrl } from "@/utils/redirect";
 
 const LoginContainer = () => {
+  const t = useTranslations("auth");
+  const tCommon = useTranslations("common");
+  const getApiErrorMessage = useApiErrorMessage();
   const router = useRouter();
   const [login, { isLoading }] = useLoginMutation();
   const {
@@ -24,7 +27,7 @@ const LoginContainer = () => {
   const onSubmit = async (data: LoginFormType) => {
     try {
       await login(data).unwrap();
-      toast.success("Signed in");
+      toast.success(t("login.done"));
       router.push(nextPathFromUrl(RouteEnum.ACCOUNT));
     } catch (error) {
       toast.error(getApiErrorMessage(error));
@@ -33,17 +36,17 @@ const LoginContainer = () => {
 
   return (
     <form className="flex flex-col gap-4" noValidate onSubmit={handleSubmit(onSubmit)}>
-      <Field label="Email" error={errors.email?.message}>
+      <Field label={t("fields.email")} error={errors.email?.message}>
         <Input type="email" autoComplete="email" {...register("email")} />
       </Field>
-      <Field label="Password" error={errors.password?.message}>
+      <Field label={t("fields.password")} error={errors.password?.message}>
         <Input type="password" autoComplete="current-password" {...register("password")} />
       </Field>
       <Link href={RouteEnum.FORGOT_PASSWORD} className="self-end text-xs underline">
-        Forgot password?
+        {t("login.forgot")}
       </Link>
       <Button type="submit" block disabled={isLoading}>
-        {isLoading ? "Signing in…" : "Log in"}
+        {isLoading ? t("login.submitting") : tCommon("logIn")}
       </Button>
     </form>
   );

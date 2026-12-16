@@ -1,0 +1,63 @@
+{
+  "title": "ExamVision Frames",
+  "intro": [
+    "Selecting the right frame to support your loupes is just as important as selecting the correct magnification.",
+    "With ExamVision, you can expect an extensive range of colours and frames that not only provide support, comfort and functionality but also elevate your professional appearance."
+  ],
+  "items": {
+    "curve": {
+      "intro": [
+        "Our new wrap-around Curve frame is here to give you maximum colour choice and combinations. We understand the importance of maintaining your personal style in your professional life.",
+        "With 3 Titanium frame colours to be matched with a choice of 8 different rims, you can effortlessly match your loupe to your desired aesthetic. Choose from the selection of 24 different looks and enjoy a world of colour."
+      ],
+      "description": "The elegantly curved and protective, wrap-around Curve frame ensures a great fit suitable with any of our four loupe systems. The frame colours Rose Gold and Blue Slate can be matched with our new Galilean HD Coloured Oculars and for further personalisation, our 7 temple tip colours each have a corresponding rim colour."
+    },
+    "carbon": {
+      "intro": [
+        "Now introducing Carbon. The elegant and stylishly dark carbon-fibre front is complemented by your preferred titanium temples in Raw, Rose Gold or Blue Slate. For an extra touch of personalisation, pair it with our new matching Galilean HD Coloured Oculars or choose any other Kepler Advanced or Galilean Essential loupe."
+      ],
+      "description": "The perfect synergy of high-end materials. A unique combination of a strong and durable carbon-fibre front and titanium temples in three colours. At only 13.5 g Carbon is the perfect choice for comfortable all-day wear and can be fitted with any prescription."
+    },
+    "panto": {
+      "intro": [
+        "Iconic. Modern. Urban. Panto has a timeless, lightweight style with a perfect shape, suitable for most faces. The rounded edges and the sleek, vintage feel are combined in a frame durable enough for your every procedure. Available in Classic and SPLASH Colours."
+      ],
+      "description": "An iconic design meets crystal-clear magnification. At only 10.6 g (frame only) Panto can be fitted with any of our four loupes systems and any prescription including multifocal solutions, to ensure a perfect optical result and crystal-clear magnification."
+    },
+    "sport": {
+      "intro": [
+        "We have facelifted our Red Dot Design winning Sport frame for an even lighter fit and perfect balance."
+      ],
+      "description": "The comfortably curved design can be fitted with any of our four loupe systems to stylishly suit your professional needs. Sport comes in colours Desert Rose, Lunar Grey or Midnight Blue and the lightweight titanium frame (only 14.4 g) can be combined with a choice between six temple tip colours for further personalisation."
+    },
+    "icon": {
+      "intro": [
+        "Lightweight titanium temples and front make up the elegant Icon frame. Icon allows a customised loupe angle to be fitted, to facilitate an optimal ergonomic position."
+      ],
+      "description": "The cable management in the temples is an elegant Icon frame feature, doing away with extra clips, and the removable side shields give almost invisible protection against splashes and debris. Icon frame is available with any prescription including multifocal solutions, to ensure a perfect optical result."
+    },
+    "metro-essential": {
+      "intro": [
+        "The stainless-steel Essential Metro frame design is a timeless, unisex style that comes in 3 gorgeous matte colours – Urban Violet, City Green & Downtown Mocha. A perfect fit with the stylish new dark grey Galilean Essential oculars."
+      ],
+      "description": "Essential Metro is part of our Essential range. Its stainless-steel quality frame with the classic look is perfect for students, hygienists and others looking for a stylish, light, and affordable frame."
+    }
+  },
+  "colorGroups": {
+    "frame": "Frame colours",
+    "rim": "Rim colours",
+    "templeTip": "Temple tip colours",
+    "temple": "Temple colours",
+    "splash": "Splash colours",
+    "classic": "Classic colours"
+  },
+  "accessories": {
+    "total-pure-intense": "Total Pure & Intense",
+    "essential-nano": "Essential Nano",
+    "essential-alpha": "Essential Alpha",
+    "neck-cord": "Neck Cord",
+    "diamond": "Diamond",
+    "ruby": "Ruby",
+    "sapphire": "Sapphire"
+  }
+}

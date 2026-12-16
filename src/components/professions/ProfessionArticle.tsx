@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ArticleSection, ProfessionPage } from "@/types";
 import { Container } from "@/components/ui";
@@ -21,6 +22,7 @@ const Sections = ({ sections }: { sections: ArticleSection[] }) =>
   ));
 
 export const ProfessionArticle = ({ article, more }: Pick<ProfessionPage, "article" | "more">) => {
+  const t = useTranslations("common");
   const [open, setOpen] = useState(false);
 
   return (
@@ -48,7 +50,7 @@ export const ProfessionArticle = ({ article, more }: Pick<ProfessionPage, "artic
               <span className="flex size-10 items-center justify-center rounded-full bg-ink text-xl font-light text-white [transition:transform_.3s_cubic-bezier(.175,.885,.32,1.275)] group-aria-expanded:[transform:rotate(135deg)]">
                 +
               </span>
-              {open ? "Read less" : "Read more"}
+              {open ? t("showLess") : t("readMore")}
             </button>
           </>
         )}

@@ -1,0 +1,78 @@
+{
+  "title": "Top-quality Optics and Specialist Advice",
+  "intro": "ExamVision is a specialist in optics. As its official dealer in Armenia, we fit every loupe to you individually, for sharper vision and a better working posture.",
+  "solutionsLink": "Optical solutions",
+  "coatingsLink": "Coatings and filters",
+  "specialistsTitle": "Optical Specialists",
+  "specialistsText": "ExamVision specialises in optics and optical solutions. We are proud to offer the most customisable loupes on the market, built from only the finest components and with a wide range of magnifications. Our ExamVision specialists can take your unique measurements at your place of work. Your loupes and magnification of choice will then be made to measure by optometrists in Denmark. All our products are the result of a perfect synergy between technology and handcraft. We produce and assemble each loupe based on individual measurements. They then undergo a rigorous quality control process before leaving the factory.",
+  "specialists": [
+    {
+      "title": "The Most Customisable Loupes on the Market",
+      "text": "ExamVision provides you with unrivalled optical performance. ExamVision loupes include built-in benchmark features for eye protection, smudge resistance and reflection elimination. Your consultation with your specialist ExamVision dealer is an opportunity to achieve the best possible optical solution for your loupes, both in the oculars and in the carrier lenses made to measure by optometrists in Denmark."
+    },
+    {
+      "title": "High-quality Work Depends on Optimised Vision",
+      "text": "The specially designed ExamVision frames allow any prescription in the loupe and in the carrier lenses, to ensure a perfect optical result for your working environment. Your ExamVision loupes are also future proof for prescription changes. All loupes are produced with world-class optics that incorporate only the finest anti-reflective features, protective coatings and filters, and the oculars also come with built-in chromatic aberration (colour-separation) prevention as standard."
+    }
+  ],
+  "solutionsTitle": "Ultimate Optical Solutions",
+  "solutionsText": "Carrier lens solutions - 100% customised.",
+  "solutions": [
+    {
+      "title": "Monofocal Carrier Lenses",
+      "paragraphs": [
+        "Also called Single Vision lenses, which correct for only one distance. If they correct for far distance, the user’s eyes must accommodate to see clearly up close. For young eyes (under 40) this is easy, but the ability to accommodate declines with age and some may need an adjusted correction for near/intermediate distances, or alternatively a multifocal lens."
+      ]
+    },
+    {
+      "title": "Multifocal Lenses",
+      "paragraphs": [
+        "Multifocal lenses (also called progressive or varifocal lenses) combine multiple optical powers in the same lens, without any visible lines. Multifocals are the modern evolution of bifocals, where you can do away with swapping your glasses each time you change from one distance to another. It is easy to adjust to multifocals in your loupes in a work situation."
+      ]
+    }
+  ],
+  "coatingsTitle": "Protective Coatings and Filters",
+  "coatingsText": "ExamVision offers you world class optics with the finest anti-reflective, protective coatings built into the carrier lenses. They provide you with a lightweight, high-quality loupe which is more scratch-resistant and has increased light transmission to protect and improve your vision. Effective, protective coatings offer you and your eyes protection against harmful UV and Blue light.",
+  "coatings": [
+    {
+      "title": "Hi-index Lenses",
+      "paragraphs": [
+        "Hi-index lenses are lighter and thinner than ordinary lenses. They provide a more elegant looking loupe far more comfortable to wear.",
+        "ExamVision uses Hi-index lenses as standard in all loupes."
+      ]
+    },
+    {
+      "title": "Vision+Lens Protection (VLP) Coatings",
+      "paragraphs": [
+        "VLP is an enhanced coating that provides much greater scratch resistance than basic and standard coatings. Built-in anti-reflection provides greater comfort and sharpness of vision and filters 99% of harmful ultra-violet light. It also repels dust and smudges, reducing the amount of cleaning necessary.",
+        "ExamVision uses VLP coated lenses as standard for ocular and carrier lenses on all loupe systems."
+      ]
+    }
+  ],
+  "blueLightTitle": "Extra Protection Against Blue-Violet Light",
+  "blueLightText": "Protect yourself. High quality work depends on healthy eyes.",
+  "blueLight": [
+    {
+      "title": "BlueLight Protection (BLP)",
+      "paragraphs": [
+        "Working in a bright, high-exposure LED environment means your eyes are vulnerable to harmful UV and Blue-Violet light. Blue-Violet light is more visible than UV light, occupying the 400-455 nm band in the light spectrum (see illustration). These harmful blue wavelengths are not kept out by the VLP coating. Over time harmful light can contribute to eye diseases like cataracts or age-related macular degeneration (AMD).",
+        "As an optional extra, ExamVision loupes can include optimal BlueLight Protection (BLP) in both ocular and carrier lenses, which provides protection three times more effective than standard prescription lenses, against harmful UV and Blue-Violet light.",
+        "ExamVision strongly recommends that loupe users who spend long periods in LED environments use BlueLight Protection (BLP) in both the ocular and carrier lenses, because effective protection keeps the eyes in better condition while offering more comfortable and relaxed vision. A high-exposure LED environment describes all general clinic lighting above a colour temperature of 4,500 Kelvin (blue-white coloured light)."
+      ]
+    },
+    {
+      "title": "Your Eyes Are One of Your Most Valuable Assets",
+      "paragraphs": [
+        "One or more of these factors can put you at risk of developing eye diseases:"
+      ],
+      "points": [
+        "Long working hours in a high exposure LED environment",
+        "Being over 45 years of age",
+        "Genetic disposition to AMD",
+        "Early signs of AMD"
+      ]
+    }
+  ],
+  "blpNote": "BlueLight Protection (BLP) is included as a non-anti-reflective coating, a filter or embedded within the lenses.",
+  "uvWarning": "<strong>NOTE:</strong> BlueLight Protection (BLP) is NOT sufficient to protect your eyes when using a UV curing light."
+}

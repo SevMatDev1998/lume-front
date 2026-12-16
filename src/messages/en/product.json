@@ -1,0 +1,15 @@
+{
+  "lightEyebrow": "ExamVision · LED light",
+  "systemEyebrow": "ExamVision · {system} system",
+  "allLights": "All lights",
+  "downloadPdf": "Download PDF",
+  "magnifications": "Magnifications:",
+  "subcategories": {
+    "galilean": "Galilean",
+    "kepler": "Kepler",
+    "frames": "Frames",
+    "led-lights": "LED Lights",
+    "loupe-accessories": "Loupe accessories",
+    "light-accessories": "Light accessories"
+  }
+}

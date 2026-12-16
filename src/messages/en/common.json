@@ -1,0 +1,27 @@
+{
+  "bookVisit": "Book a visit",
+  "explore": "Explore",
+  "products": "Products",
+  "designOwnLoupe": "Design your own loupe",
+  "configure3d": "Configure in 3D",
+  "readMore": "Read more",
+  "showLess": "Show less",
+  "viewMore": "View more",
+  "loading": "Loading…",
+  "close": "Close",
+  "logIn": "Log in",
+  "signUp": "Sign up",
+  "myAccount": "My account",
+  "myOrders": "My orders",
+  "comment": "Comment",
+  "photo": "Photo",
+  "downloads": "Downloads",
+  "brochure": "Corporate Brochure Dental (PDF)",
+  "professions": {
+    "DENTIST": "Dentist",
+    "HYGIENIST": "Hygienist",
+    "SURGEON": "Surgeon",
+    "STUDENT": "Student",
+    "OTHER": "Other"
+  }
+}

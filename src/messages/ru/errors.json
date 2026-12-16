@@ -1,0 +1,13 @@
+{
+  "unknown": "Что-то пошло не так. Попробуйте еще раз.",
+  "userExists": "Пользователь с таким email уже есть",
+  "userNotFound": "Пользователь не найден",
+  "invalidCredentials": "Неверный email или пароль",
+  "confirmEmailFirst": "Сначала подтвердите email",
+  "emailConfirmed": "Email уже подтвержден",
+  "invalidConfirmation": "Ссылка для подтверждения недействительна или устарела",
+  "invalidReset": "Ссылка для сброса пароля недействительна или устарела",
+  "timeUnavailable": "Это время недоступно для записи",
+  "timeBooked": "Это время уже занято",
+  "productNotFound": "Товар не найден"
+}

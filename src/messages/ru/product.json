@@ -1,0 +1,15 @@
+{
+  "lightEyebrow": "ExamVision · LED-свет",
+  "systemEyebrow": "ExamVision · система {system}",
+  "allLights": "Весь свет",
+  "downloadPdf": "Скачать PDF",
+  "magnifications": "Увеличения:",
+  "subcategories": {
+    "galilean": "Galilean",
+    "kepler": "Kepler",
+    "frames": "Оправы",
+    "led-lights": "LED-свет",
+    "loupe-accessories": "Аксессуары для луп",
+    "light-accessories": "Аксессуары для света"
+  }
+}

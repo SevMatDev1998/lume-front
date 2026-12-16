@@ -1,0 +1,13 @@
+{
+  "unknown": "Something went wrong. Please try again.",
+  "userExists": "User already exists",
+  "userNotFound": "User not found",
+  "invalidCredentials": "Wrong email or password",
+  "confirmEmailFirst": "Please confirm your email first",
+  "emailConfirmed": "Email is already confirmed",
+  "invalidConfirmation": "The confirmation link is not valid or has expired",
+  "invalidReset": "The password reset link is not valid or has expired",
+  "timeUnavailable": "This time is not available for booking",
+  "timeBooked": "This time is already booked",
+  "productNotFound": "Product not found"
+}

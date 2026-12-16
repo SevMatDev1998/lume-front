@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "Support",
+    "description": "Instructions for Use, technical specifications and declarations of conformity for ExamVision loupes and lights."
+  },
+  "title": "ExamVision Support",
+  "intro": "Download the Instructions for Use, technical specifications and declarations of conformity for your loupes and lights. For spare parts, repair or refurbishment, contact us directly.",
+  "service": "Service & Warranty",
+  "documents": {
+    "instructions": {
+      "title": "Instructions for Use",
+      "groups": [
+        {
+          "title": "Loupes",
+          "documents": [
+            {
+              "title": "Loupes"
+            }
+          ]
+        },
+        {
+          "title": "Lights",
+          "documents": [
+            {
+              "title": "Total & PowerGo V2"
+            },
+            {
+              "title": "Focus Light System"
+            },
+            {
+              "title": "Essential Alpha"
+            },
+            {
+              "title": "Safe charging of batteries"
+            }
+          ]
+        }
+      ]
+    },
+    "specifications": {
+      "title": "Technical Specifications",
+      "groups": [
+        {
+          "title": "Loupes",
+          "documents": [
+            {
+              "title": "Galilean HD"
+            },
+            {
+              "title": "Galilean Essential"
+            },
+            {
+              "title": "Kepler Reflekt"
+            },
+            {
+              "title": "Kepler Advanced"
+            },
+            {
+              "title": "Kepler Kompakt"
+            }
+          ]
+        },
+        {
+          "title": "Lights",
+          "documents": [
+            {
+              "title": "Total Intense & PowerGo"
+            },
+            {
+              "title": "Total Pure & PowerGo"
+            },
+            {
+              "title": "Focus Bright & Focus Xtend"
+            },
+            {
+              "title": "Focus True & Focus Xtend"
+            },
+            {
+              "title": "Essential Nano & Focus Xtend"
+            },
+            {
+              "title": "Essential Alpha"
+            }
+          ]
+        }
+      ]
+    },
+    "conformity": {
+      "title": "Declaration of Conformity",
+      "groups": [
+        {
+          "title": "",
+          "documents": [
+            {
+              "title": "Loupes"
+            },
+            {
+              "title": "Lights"
+            },
+            {
+              "title": "Frames"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "videos": "Videos",
+  "videosText": "Guidance videos on setting up, using and caring for your loupes and lights are available on the <link>ExamVision YouTube channel</link>."
+}

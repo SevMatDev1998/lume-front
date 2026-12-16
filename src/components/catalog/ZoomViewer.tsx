@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { PointerEvent, useCallback, useEffect, useRef, useState } from "react";
-import { ZOOM_LABELS, ZOOM_LAYERS, ZOOM_MARKS, ZOOM_RANGE } from "@/constants/magnifications";
+import { ZOOM_LAYERS, ZOOM_MARKS, ZOOM_RANGE, ZOOM_VIEWS } from "@/constants/magnifications";
 import { cn } from "@/utils/cn";
 
 const BASE_WIDTH = 1000;
@@ -26,6 +27,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 const formatZoom = (value: number) => `${value.toFixed(1)}×`;
 
 export const ZoomViewer = () => {
+  const t = useTranslations("viewer.zoom");
   const [value, setValue] = useState(ZOOM_RANGE.min);
   const valueRef = useRef(value);
   const pointRef = useRef({ x: 0.5, y: 0.5 });
@@ -152,7 +154,7 @@ export const ZoomViewer = () => {
     draw();
   };
 
-  const label = ZOOM_LABELS.findLast((item) => value >= item.from)?.label;
+  const { view } = ZOOM_VIEWS.findLast((item) => value >= item.from) ?? ZOOM_VIEWS[0];
   const progress = ((value - ZOOM_RANGE.min) / (ZOOM_RANGE.max - ZOOM_RANGE.min)) * 100;
 
   return (
@@ -160,7 +162,7 @@ export const ZoomViewer = () => {
       <div
         ref={viewRef}
         role="img"
-        aria-label="Simulated view through the loupe at the selected magnification"
+        aria-label={t("label")}
         onPointerMove={handlePointerMove}
         onPointerDown={(event) => {
           draggingRef.current = true;
@@ -189,21 +191,20 @@ export const ZoomViewer = () => {
         ))}
         <span className="absolute bottom-4 left-4 flex items-baseline gap-3 rounded-xl bg-black/45 px-5 py-3 text-white backdrop-blur-md">
           <b className="text-3xl font-semibold tabular-nums sm:text-4xl">{formatZoom(value)}</b>
-          <span className="text-sm sm:text-base">{label}</span>
+          <span className="text-sm sm:text-base">{t(`views.${view}`)}</span>
         </span>
         <span className="absolute top-4 right-4 rounded-full bg-black/45 px-4 py-1.5 text-sm text-white backdrop-blur-md">
-          Simulated view
+          {t("simulated")}
         </span>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
         <div className="flex flex-col gap-2">
           <p className="text-xl font-semibold">
-            Continuous zoom, {formatZoom(ZOOM_RANGE.min)} to {ZOOM_RANGE.max}×
+            {t("title", { from: formatZoom(ZOOM_RANGE.min), to: `${ZOOM_RANGE.max}×` })}
           </p>
           <p className="text-[17px] leading-[1.6] font-light text-muted">
-            Drag the slider to zoom without steps or lens changes. On a computer, move over the
-            image to look around.
+            {t("text")}
           </p>
         </div>
         <div className="flex flex-col gap-4">
@@ -213,8 +214,8 @@ export const ZoomViewer = () => {
             max={ZOOM_RANGE.max}
             step={0.1}
             value={value}
-            aria-label="Magnification"
-            aria-valuetext={`${value.toFixed(1)} times`}
+            aria-label={t("magnification")}
+            aria-valuetext={t("times", { value: value.toFixed(1) })}
             onChange={(event) => {
               cancelAnimationFrame(frameRef.current);
               update(Number(event.target.value));

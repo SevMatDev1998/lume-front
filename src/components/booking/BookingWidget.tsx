@@ -1,17 +1,19 @@
 "use client";
 
+import { useMessages, useTranslations } from "next-intl";
 import { FormEvent, useState, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
 import RouteEnum from "@/enums/route.enum";
-import { BOOKING_DURATION, BOOKING_UTC_OFFSET, VISIT_PURPOSES, VISIT_TYPES } from "@/constants/booking";
+import { BOOKING_UTC_OFFSET, VISIT_PURPOSES, VISIT_TYPES } from "@/constants/booking";
 import { Button, ButtonLink, Field, Select, Textarea } from "@/components/ui";
 import { useCreateBookingMutation, useGetBusySlotsQuery, useGetScheduleQuery } from "@/services/booking/booking.service";
+import useApiErrorMessage from "@/hooks/useApiErrorMessage";
 import useAuth from "@/hooks/useAuth";
+import useDateFormat from "@/hooks/useDateFormat";
 import { BookingSchedule, VisitPurpose, VisitType } from "@/types";
 import {
   addDays,
   BOOKING_TIME_ZONE,
-  formatDate,
   fromKey,
   isWeekend,
   monthGrid,
@@ -20,10 +22,9 @@ import {
   toKey,
 } from "@/utils/calendar";
 import { cn } from "@/utils/cn";
-import { getApiErrorMessage } from "@/utils/utils";
 import { loginRoute } from "@/utils/redirect";
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const CONTACT_PHONE = "+374 77 210119";
 
 type Step = "pick" | "details" | "done";
 
@@ -38,21 +39,28 @@ const Message = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const BookingCalendar = () => {
+  const t = useTranslations("booking");
+  const tCommon = useTranslations("common");
   const today = useSyncExternalStore(subscribeToNothing, todayKey, () => null);
   const { data: schedule, isError } = useGetScheduleQuery();
 
-  if (isError) return <Message>Online booking is not available right now. Call us at +374 77 210119.</Message>;
-  if (!today || !schedule) return <Message>Loading…</Message>;
+  if (isError) return <Message>{t("unavailable", { phone: CONTACT_PHONE })}</Message>;
+  if (!today || !schedule) return <Message>{tCommon("loading")}</Message>;
 
   return <BookingWidget today={today} schedule={schedule} />;
 };
 
 const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSchedule }) => {
+  const t = useTranslations("booking");
+  const tCommon = useTranslations("common");
+  const { weekdaysShort } = useMessages().dates;
+  const format = useDateFormat();
+  const getApiErrorMessage = useApiErrorMessage();
   const { status, user } = useAuth();
   const firstDay = addDays(fromKey(today), 1);
   const lastDay = addDays(firstDay, schedule.daysAhead);
   const [month, setMonth] = useState(startOfMonth(firstDay));
-  const [visitType, setVisitType] = useState<VisitType>(VISIT_TYPES[0].value);
+  const [visitType, setVisitType] = useState<VisitType>(VISIT_TYPES[0]);
   const [date, setDate] = useState<string>();
   const [time, setTime] = useState<string>();
   const [step, setStep] = useState<Step>("pick");
@@ -68,7 +76,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
   const isAvailable = (day: Date) => day >= firstDay && day <= lastDay && !isWeekend(day);
   const canGoBack = month > startOfMonth(firstDay);
   const canGoForward = startOfMonth(month, 1) <= lastDay;
-  const selectedLabel = date && formatDate(fromKey(date), { weekday: "long", day: "numeric", month: "long" });
+  const selectedLabel = date && format.day(fromKey(date));
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -90,16 +98,16 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
     }
   };
 
-  if (step === "done") {
+  if (step === "done" && selectedLabel && time) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-line p-10 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-ink text-xl text-white">✓</span>
-        <h2 className="text-2xl font-semibold">Visit requested</h2>
+        <h2 className="text-2xl font-semibold">{t("requested")}</h2>
         <p className="text-muted">
-          {selectedLabel}, {time}. We will call you to confirm.
+          {t("requestedText", { date: selectedLabel, time })}
         </p>
         <ButtonLink href={RouteEnum.ACCOUNT} variant="outline">
-          My visits
+          {t("myVisits")}
         </ButtonLink>
       </div>
     );
@@ -109,14 +117,14 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
     <div className="grid overflow-hidden rounded-2xl border border-line lg:grid-cols-[280px_1fr_auto]">
       <aside className="flex flex-col gap-5 border-b border-line p-6 lg:border-r lg:border-b-0">
         <div>
-          <p className="text-sm text-muted">Lume specialist</p>
-          <h2 className="text-xl font-semibold">Book a visit</h2>
+          <p className="text-sm text-muted">{t("specialist")}</p>
+          <h2 className="text-xl font-semibold">{tCommon("bookVisit")}</h2>
         </div>
         <p className="text-sm text-muted">
-          Try loupes on, take measurements or bring your loupes for service. Free of charge and without obligation.
+          {t("text")}
         </p>
         <div className="flex flex-col gap-2 text-sm">
-          <span>◷ {BOOKING_DURATION}</span>
+          <span>◷ {t("duration")}</span>
           <span>◎ {BOOKING_TIME_ZONE}</span>
           {selectedLabel && (
             <span className="font-semibold">
@@ -128,15 +136,15 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
         <div className="flex flex-col gap-2">
           {VISIT_TYPES.map((type) => (
             <button
-              key={type.value}
-              onClick={() => setVisitType(type.value)}
+              key={type}
+              onClick={() => setVisitType(type)}
               className={cn(
                 "rounded-lg border p-3 text-left text-sm transition-colors",
-                visitType === type.value ? "border-ink bg-soft" : "border-line hover:border-ink/40",
+                visitType === type ? "border-ink bg-soft" : "border-line hover:border-ink/40",
               )}
             >
-              <span className="block font-semibold">{type.label}</span>
-              <span className="text-xs text-muted">{type.note}</span>
+              <span className="block font-semibold">{t(`types.${type}.label`)}</span>
+              <span className="text-xs text-muted">{t(`types.${type}.note`)}</span>
             </button>
           ))}
         </div>
@@ -146,12 +154,12 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
         <>
           <section className="p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-semibold">{formatDate(month, { month: "long", year: "numeric" })}</h3>
+              <h3 className="font-semibold">{format.monthYear(month)}</h3>
               <div className="flex gap-1">
                 <button
                   onClick={() => setMonth(startOfMonth(month, -1))}
                   disabled={!canGoBack}
-                  aria-label="Previous month"
+                  aria-label={t("previousMonth")}
                   className="rounded-md px-3 py-1 hover:bg-soft disabled:opacity-30"
                 >
                   ‹
@@ -159,7 +167,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
                 <button
                   onClick={() => setMonth(startOfMonth(month, 1))}
                   disabled={!canGoForward}
-                  aria-label="Next month"
+                  aria-label={t("nextMonth")}
                   className="rounded-md px-3 py-1 hover:bg-soft disabled:opacity-30"
                 >
                   ›
@@ -167,7 +175,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
               </div>
             </div>
             <div className="grid grid-cols-7 gap-1 text-center sm:gap-2">
-              {WEEKDAYS.map((weekday) => (
+              {weekdaysShort.map((weekday) => (
                 <span key={weekday} className="py-2 text-[11px] tracking-wider text-muted uppercase">
                   {weekday}
                 </span>
@@ -201,7 +209,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
           <section className="border-t border-line p-6 lg:w-60 lg:border-t-0 lg:border-l">
             {date ? (
               <>
-                <h3 className="mb-4 font-semibold">{formatDate(fromKey(date), { weekday: "short", day: "numeric" })}</h3>
+                <h3 className="mb-4 font-semibold">{format.shortDay(fromKey(date))}</h3>
                 <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
                   {schedule.slots.map((slot) => {
                     const taken = isBusy(date, slot);
@@ -222,48 +230,47 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
                   })}
                 </div>
                 <Button onClick={() => setStep("details")} disabled={!time} block className="mt-4">
-                  Next
+                  {t("next")}
                 </Button>
               </>
             ) : (
-              <p className="text-sm text-muted">Choose a day to see free time.</p>
+              <p className="text-sm text-muted">{t("chooseDay")}</p>
             )}
           </section>
         </>
       ) : (
         <div className="flex flex-col gap-4 p-6 lg:col-span-2">
           <button type="button" onClick={() => setStep("pick")} className="w-max text-sm text-muted hover:text-ink">
-            ← Change time
+            ← {t("changeTime")}
           </button>
           {status === "user" ? (
             <form onSubmit={submit} className="flex flex-col gap-4">
               <p className="rounded-lg bg-soft p-4 text-sm">
-                We will call {user?.firstName ?? "you"}
-                {user?.phone && ` at ${user.phone}`} to confirm the visit.
+                {user?.phone ? t("callPhone", { phone: user.phone }) : t("call")}
               </p>
-              <Field label="Reason">
+              <Field label={t("reason")}>
                 <Select name="purpose">
                   {VISIT_PURPOSES.map((purpose) => (
-                    <option key={purpose.value} value={purpose.value}>
-                      {purpose.label}
+                    <option key={purpose} value={purpose}>
+                      {t(`purposes.${purpose}`)}
                     </option>
                   ))}
                 </Select>
               </Field>
-              <Field label="Comment">
-                <Textarea name="comment" maxLength={1000} placeholder="Clinic address, what you want to try on…" />
+              <Field label={tCommon("comment")}>
+                <Textarea name="comment" maxLength={1000} placeholder={t("commentPlaceholder")} />
               </Field>
               <Button type="submit" className="sm:w-max" disabled={isLoading}>
-                {isLoading ? "Booking…" : "Confirm visit"}
+                {isLoading ? t("submitting") : t("confirm")}
               </Button>
             </form>
           ) : (
             <div className="flex flex-col items-start gap-3 rounded-lg bg-soft p-6 text-sm">
-              <p>Log in or create an account to book the visit. It takes a minute.</p>
+              <p>{t("guest")}</p>
               <div className="flex flex-wrap gap-2">
-                <ButtonLink href={loginRoute(RouteEnum.BOOKING)}>Log in</ButtonLink>
+                <ButtonLink href={loginRoute(RouteEnum.BOOKING)}>{tCommon("logIn")}</ButtonLink>
                 <ButtonLink href={RouteEnum.REGISTER} variant="outline">
-                  Sign up
+                  {tCommon("signUp")}
                 </ButtonLink>
               </div>
             </div>

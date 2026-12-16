@@ -1,6 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import toast from "react-hot-toast";
@@ -9,9 +10,12 @@ import { Button, Field, Input } from "@/components/ui";
 import { ProfileFields } from "@/components/account/ProfileFields";
 import { useSignUpMutation } from "@/services/auth/auth.service";
 import { SignUpFormType, signUpSchema } from "@/yupValidation/AuthValidation";
-import { getApiErrorMessage } from "@/utils/utils";
+import useApiErrorMessage from "@/hooks/useApiErrorMessage";
 
 const SignUpContainer = () => {
+  const t = useTranslations("auth");
+  const tCommon = useTranslations("common");
+  const getApiErrorMessage = useApiErrorMessage();
   const router = useRouter();
   const [signUp, { isLoading }] = useSignUpMutation();
   const form = useForm<SignUpFormType>({ resolver: yupResolver(signUpSchema) });
@@ -34,24 +38,24 @@ const SignUpContainer = () => {
     <FormProvider {...form}>
       <form className="flex flex-col gap-4" noValidate onSubmit={handleSubmit(onSubmit)}>
         <ProfileFields />
-        <Field label="Email" error={errors.email?.message}>
+        <Field label={t("fields.email")} error={errors.email?.message}>
           <Input type="email" autoComplete="email" {...register("email")} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Password" error={errors.password?.message}>
+          <Field label={t("fields.password")} error={errors.password?.message}>
             <Input type="password" autoComplete="new-password" {...register("password")} />
           </Field>
-          <Field label="Repeat password" error={errors.confirmedPassword?.message}>
+          <Field label={t("fields.repeatPassword")} error={errors.confirmedPassword?.message}>
             <Input type="password" autoComplete="new-password" {...register("confirmedPassword")} />
           </Field>
         </div>
         <Field error={errors.consent?.message}>
           <span className="flex items-center gap-2 text-xs text-muted">
-            <input type="checkbox" {...register("consent")} /> I agree with the privacy policy
+            <input type="checkbox" {...register("consent")} /> {t("register.consent")}
           </span>
         </Field>
         <Button type="submit" block disabled={isLoading}>
-          {isLoading ? "Creating account…" : "Sign up"}
+          {isLoading ? t("register.submitting") : tCommon("signUp")}
         </Button>
       </form>
     </FormProvider>

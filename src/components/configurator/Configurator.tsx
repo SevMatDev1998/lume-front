@@ -1,9 +1,10 @@
 "use client";
 
+import { useMessages, useTranslations } from "next-intl";
 import { ReactNode, useState } from "react";
 import { swatch } from "@/constants/catalog";
 import { CatalogProduct } from "@/types";
-import { optionValues } from "@/utils/catalog";
+import { optionLabel, optionValues } from "@/utils/catalog";
 import { OrderButton } from "@/components/product/OrderButton";
 import { cn } from "@/utils/cn";
 import { ConfiguratorSelection, ConfiguratorViewer } from "./ConfiguratorViewer";
@@ -32,6 +33,8 @@ const OptionButton = ({ active, onClick, children }: { active: boolean; onClick:
 type ConfiguratorProps = { loupes: CatalogProduct[]; frames: CatalogProduct[] };
 
 export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
+  const t = useTranslations("configurator");
+  const { options } = useMessages();
   const [loupe, setLoupe] = useState(loupes[0]);
   const [magnification, setMagnification] = useState(optionValues(loupes[0], "MAGNIFICATION")[0] ?? "");
   const [frame, setFrame] = useState(frames[0]);
@@ -54,7 +57,7 @@ export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
       </div>
 
       <div className="flex flex-col px-5 sm:px-6">
-        <OptionGroup step={1} title="Loupe model">
+        <OptionGroup step={1} title={t("loupeModel")}>
           {loupes.map((model) => (
             <OptionButton key={model.slug} active={model.slug === loupe.slug} onClick={() => selectLoupe(model)}>
               {model.name}
@@ -62,7 +65,7 @@ export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
           ))}
         </OptionGroup>
 
-        <OptionGroup step={2} title="Magnification">
+        <OptionGroup step={2} title={t("magnification")}>
           {optionValues(loupe, "MAGNIFICATION").map((value) => (
             <OptionButton key={value} active={value === magnification} onClick={() => setMagnification(value)}>
               {value}
@@ -70,7 +73,7 @@ export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
           ))}
         </OptionGroup>
 
-        <OptionGroup step={3} title="Frame">
+        <OptionGroup step={3} title={t("frame")}>
           {frames.map((model) => (
             <OptionButton key={model.slug} active={model.slug === frame.slug} onClick={() => selectFrame(model)}>
               {model.name}
@@ -78,13 +81,13 @@ export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
           ))}
         </OptionGroup>
 
-        <OptionGroup step={4} title={`Frame colour · ${color}`}>
+        <OptionGroup step={4} title={t("frameColour", { colour: optionLabel(options, color) })}>
           {optionValues(frame, "COLOR").map((option) => (
             <button
               key={option}
               onClick={() => setColor(option)}
-              aria-label={option}
-              title={option}
+              aria-label={optionLabel(options, option)}
+              title={optionLabel(options, option)}
               className={cn(
                 "size-9 rounded-full border-2 ring-offset-2 transition",
                 option === color ? "border-white ring-2 ring-ink" : "border-line",
@@ -99,8 +102,11 @@ export const Configurator = ({ loupes, frames }: ConfiguratorProps) => {
             productSlug={loupe.slug}
             productName={loupe.name}
             selection={[magnification, `${frame.name} frame`, color].filter(Boolean).join(" · ")}
+            selectionLabel={[magnification, t("frameName", { name: frame.name }), optionLabel(options, color)]
+              .filter(Boolean)
+              .join(" · ")}
           />
-          <p className="text-xs text-muted">Price and delivery time are discussed by phone.</p>
+          <p className="text-xs text-muted">{t("price")}</p>
         </div>
       </div>
     </div>

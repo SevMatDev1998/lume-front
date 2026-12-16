@@ -1,0 +1,40 @@
+{
+  "labels": {
+    "MAGNIFICATION": "Увеличение",
+    "COLOR": "Цвет",
+    "SIZE": "Размер",
+    "TEMPLE_TIP": "Наконечники дужек"
+  },
+  "colors": {
+    "Black": "Черный",
+    "Raw": "Натуральный металл",
+    "Red": "Красный",
+    "Rose Gold": "Розовое золото",
+    "Blue Slate": "Синий сланец",
+    "Lunar Grey": "Лунный серый",
+    "Midnight Blue": "Полуночный синий",
+    "Desert Rose": "Пустынная роза",
+    "Dusty Gold": "Пыльное золото",
+    "Sage Green": "Шалфейный зеленый",
+    "Pure White": "Чистый белый",
+    "Azure Blue": "Лазурный синий",
+    "Urban Violet": "Городской фиолетовый",
+    "City Green": "Городской зеленый",
+    "Downtown Mocha": "Городской мокко",
+    "Petrol": "Петроль",
+    "Burgundy": "Бордовый",
+    "Vanilla": "Ваниль",
+    "Army": "Хаки",
+    "Orange": "Оранжевый",
+    "Grey": "Серый",
+    "Havana": "Гавана",
+    "Burnt Bronze": "Жженая бронза",
+    "Antique Plum": "Античная слива",
+    "Purple Mist": "Пурпурный туман"
+  },
+  "sizes": {
+    "Small": "Маленький",
+    "Medium": "Средний",
+    "Large": "Большой"
+  }
+}

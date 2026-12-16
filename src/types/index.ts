@@ -2,9 +2,9 @@ import type { StaticImageData } from "next/image";
 import { PROFESSIONS } from "@/constants/professions";
 import { VISIT_PURPOSES, VISIT_TYPES } from "@/constants/booking";
 
-export type Profession = (typeof PROFESSIONS)[number]["value"];
-export type VisitType = (typeof VISIT_TYPES)[number]["value"];
-export type VisitPurpose = (typeof VISIT_PURPOSES)[number]["value"];
+export type Profession = (typeof PROFESSIONS)[number];
+export type VisitType = (typeof VISIT_TYPES)[number];
+export type VisitPurpose = (typeof VISIT_PURPOSES)[number];
 export type InquiryStatus = "NEW" | "IN_PROGRESS" | "CLOSED";
 export type BookingStatus = "NEW" | "CONFIRMED" | "DONE" | "CANCELLED";
 export type OptionType = "MAGNIFICATION" | "COLOR" | "SIZE" | "TEMPLE_TIP";
@@ -100,8 +100,14 @@ export interface ShowcaseFeature {
 
 export type ArticleSection = Partial<Pick<ShowcaseFeature, "title" | "paragraphs" | "points">>;
 
-export interface ProfessionPage {
+export interface ProfessionCard {
   slug: string;
+  title: string;
+  text: string;
+  image: StaticImageData;
+}
+
+export interface ProfessionPage {
   title: string;
   intro: string;
   image: StaticImageData;
@@ -121,6 +127,26 @@ export interface LoupePage extends ShowcaseHero {
   viewer: { eyebrow: string; title: string; text: string };
   light?: { image: StaticImageData; paragraphs: string[] };
   frames: { name: string; image: StaticImageData }[];
+}
+
+export interface MagnificationRow extends Omit<LoupeMagnification, "value" | "zoom" | "use"> {
+  title: string;
+  text: string;
+  loupe: string;
+  loupeSlug: string;
+  image: StaticImageData;
+  benefits: string[];
+}
+
+export interface FrameDetail {
+  slug: string;
+  intro: string[];
+  description: string;
+  gallery: readonly StaticImageData[];
+  colorGroups: { name: string; colors: readonly { name: string; hex: string; image: StaticImageData }[] }[];
+  accessories: { name: string; href: string; image?: StaticImageData }[];
+  loupes: readonly string[];
+  sizes: readonly string[];
 }
 
 export interface CatalogProduct {

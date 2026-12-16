@@ -1,16 +1,10 @@
+import { getMessages } from "next-intl/server";
 import Image from "next/image";
 import headingPhoto from "@/assets/lights-heading.jpg";
 import batteryPhoto from "@/assets/lights-battery.jpg";
 import accessoriesPhoto from "@/assets/lights-accessories.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
-import {
-  BATTERY_CARE,
-  BATTERY_CAUTIONS,
-  ILLUMINATION_DETAILS,
-  ILLUMINATION_INTRO,
-  LIGHT_CARD_IMAGES,
-  SAFE_CHARGING_TIPS,
-} from "@/constants/lights";
+import { LIGHT_CARD_IMAGES } from "@/constants/lights";
 import { ModelCard } from "@/components/catalog/ModelCard";
 import { getCategoryProducts } from "@/api/catalog";
 import { ButtonLink, CircleLink, Container, ReadMore } from "@/components/ui";
@@ -18,13 +12,14 @@ import { ContentSection, InfoCard } from "@/components/sections/ContentSection";
 import { PageHeading } from "@/components/sections/PageHeading";
 
 export const LightsSection = async () => {
-  const lights = await getCategoryProducts("lights");
+  const [products, { common, lights }] = await Promise.all([getCategoryProducts("lights"), getMessages()]);
+  const { battery, charging, illumination, accessories } = lights;
 
   return (
     <>
       <PageHeading
-        eyebrow="Products"
-        title="ExamVision Lights"
+        eyebrow={common.products}
+        title={lights.title}
         image={headingPhoto}
         className="[--heading-bg:#3a3d3e]"
         imageClassName="max-sm:object-[50%_75%]"
@@ -32,27 +27,24 @@ export const LightsSection = async () => {
         actions={
           <>
             <ButtonLink href={RouteEnum.BOOKING} variant="light">
-              Book a visit
+              {common.bookVisit}
             </ButtonLink>
             <ButtonLink
               href="#range"
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-ink"
             >
-              View light range
+              {lights.viewRange}
             </ButtonLink>
           </>
         }
       >
-        Experience outstanding visibility with advanced LED illumination
-        engineered to complement your ExamVision loupes. Enjoy bright,
-        consistent, shadow-free light that reveals every detail of your working
-        field.
+        {lights.intro}
       </PageHeading>
 
-      <ContentSection id="range" title="Light range">
+      <ContentSection id="range" title={lights.range}>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {lights.map((light) => {
+          {products.map((light) => {
             const cardImage = LIGHT_CARD_IMAGES[light.slug];
             return (
               <ModelCard
@@ -73,7 +65,7 @@ export const LightsSection = async () => {
           <div className="relative aspect-4/3">
             <Image
               src={batteryPhoto}
-              alt="ExamVision PowerGo control unit with Total LED"
+              alt={battery.alt}
               fill
               unoptimized
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
@@ -82,66 +74,53 @@ export const LightsSection = async () => {
           </div>
           <div className="flex max-w-md flex-col lg:pl-20 xl:max-w-none xl:pl-32">
             <h2 className="mb-8 text-4xl font-light tracking-tight xl:text-5xl">
-              Battery Safety, Use & Maintenance
+              {battery.title}
             </h2>
             <div className="flex flex-col gap-3 text-lg leading-relaxed font-light text-muted">
-              <p>
-                A lithium-ion battery, or Li-ion battery, is a special type of
-                rechargeable battery. Li-ion batteries are characterized by
-                higher specific energy, energy density, and energy efficiency
-                and a longer cycle life and overall lifespan than other types of
-                rechargeable batteries.
-              </p>
-              <p>
-                Please read the information below to ensure best safety, use and
-                care of your batteries.
-              </p>
+              {battery.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
         </Container>
       </section>
 
       <ContentSection
-        title="Safe Charging of Batteries"
+        title={charging.title}
         intro={
           <>
             <p>
-              All light products from ExamVision will be accompanied (in
-              packaging/case) by a paper insert emphasising the importance of
-              not charging or using batteries that are damaged or faulty.
+              {charging.intro[0]}
             </p>
             <p className="mt-2">
-              To minimise the risk of fire and injury when charging batteries,
-              please follow these important safety tips:
+              {charging.intro[1]}
             </p>
           </>
         }
       >
         <div className="flex flex-col gap-8">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SAFE_CHARGING_TIPS.map((tip) => (
+            {charging.tips.map((tip) => (
               <InfoCard key={tip.title} title={tip.title}>
                 {tip.text}
               </InfoCard>
             ))}
           </div>
           <p className="max-w-2xl text-muted">
-            By following these general guidelines, you can reduce the risk of
-            fire and ensure safer charging of your batteries. For further safety
-            instructions continue below.
+            {charging.outro}
           </p>
           <ReadMore>
             <div className="grid gap-8 pt-2 lg:grid-cols-2 lg:gap-16">
               <div className="flex flex-col gap-2">
-                <h3 className="font-semibold">Caution!</h3>
+                <h3 className="font-semibold">{charging.caution}</h3>
                 <ul className="flex list-disc flex-col gap-2 pl-4 text-muted">
-                  {BATTERY_CAUTIONS.map((caution) => (
+                  {charging.cautions.map((caution) => (
                     <li key={caution}>{caution}</li>
                   ))}
                 </ul>
               </div>
               <div className="flex flex-col gap-5">
-                {BATTERY_CARE.map((item) => (
+                {charging.care.map((item) => (
                   <div key={item.title} className="flex flex-col gap-1">
                     <h3 className="font-semibold">{item.title}</h3>
                     <p className="text-muted">{item.text}</p>
@@ -154,19 +133,19 @@ export const LightsSection = async () => {
       </ContentSection>
 
       <ContentSection
-        title="Illumination Exactly Where You Want It"
-        intro="ExamVision specialises in optical solutions and offers a wide range of dental and surgical headlights to supplement your magnifying loupe. A loupe light will add precision and improved vision to your daily work routine."
+        title={illumination.title}
+        intro={illumination.intro}
       >
         <div className="flex max-w-3xl flex-col gap-4">
-          <h3 className="text-xl font-semibold">Light is Not Just Light</h3>
-          {ILLUMINATION_INTRO.map((paragraph) => (
+          <h3 className="text-xl font-semibold">{illumination.subtitle}</h3>
+          {illumination.paragraphs.map((paragraph) => (
             <p key={paragraph} className="text-muted">
               {paragraph}
             </p>
           ))}
           <ReadMore>
             <div className="flex flex-col gap-6 pt-2">
-              {ILLUMINATION_DETAILS.map((detail) => (
+              {illumination.details.map((detail) => (
                 <div key={detail.title} className="flex flex-col gap-2">
                   <h3 className="font-semibold">{detail.title}</h3>
                   {detail.paragraphs.map((paragraph) => (
@@ -186,7 +165,7 @@ export const LightsSection = async () => {
           <div className="relative aspect-4/3">
             <Image
               src={accessoriesPhoto}
-              alt="ExamVision loupes with LED light, filter and Visionshield"
+              alt={accessories.alt}
               fill
               unoptimized
               sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
@@ -195,18 +174,16 @@ export const LightsSection = async () => {
           </div>
           <div className="flex max-w-md flex-col lg:pl-20 xl:max-w-none xl:pl-32">
             <h2 className="mb-8 text-4xl font-light tracking-tight xl:text-5xl">
-              Light Accessories
+              {accessories.title}
             </h2>
             <p className="text-lg leading-relaxed font-light text-muted">
-              ExamVision provides a range of products which complement and
-              complete your loupes. Our specialists in optics and ergonomics
-              ensure a solution tailored entirely to you.
+              {accessories.text}
             </p>
             <CircleLink
               href={`${catalogSectionRoute("accessories")}#lights`}
               className="mt-12"
             >
-              Accessories
+              {accessories.link}
             </CircleLink>
           </div>
         </Container>

@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "Աջակցություն",
+    "description": "ExamVision լուպաների և լույսերի օգտագործման հրահանգներ, տեխնիկական բնութագրեր և համապատասխանության հայտարարագրեր։"
+  },
+  "title": "ExamVision աջակցություն",
+  "intro": "Ներբեռնեք ձեր լուպաների և լույսերի օգտագործման հրահանգները, տեխնիկական բնութագրերը և համապատասխանության հայտարարագրերը։ Պահեստամասերի, վերանորոգման կամ վերականգնման համար կապվեք անմիջապես մեզ հետ։",
+  "service": "Սպասարկում և երաշխիք",
+  "documents": {
+    "instructions": {
+      "title": "Օգտագործման հրահանգներ",
+      "groups": [
+        {
+          "title": "Լուպաներ",
+          "documents": [
+            {
+              "title": "Լուպաներ"
+            }
+          ]
+        },
+        {
+          "title": "Լույսեր",
+          "documents": [
+            {
+              "title": "Total & PowerGo V2"
+            },
+            {
+              "title": "Focus լուսային համակարգ"
+            },
+            {
+              "title": "Essential Alpha"
+            },
+            {
+              "title": "Մարտկոցների անվտանգ լիցքավորում"
+            }
+          ]
+        }
+      ]
+    },
+    "specifications": {
+      "title": "Տեխնիկական բնութագրեր",
+      "groups": [
+        {
+          "title": "Լուպաներ",
+          "documents": [
+            {
+              "title": "Galilean HD"
+            },
+            {
+              "title": "Galilean Essential"
+            },
+            {
+              "title": "Kepler Reflekt"
+            },
+            {
+              "title": "Kepler Advanced"
+            },
+            {
+              "title": "Kepler Kompakt"
+            }
+          ]
+        },
+        {
+          "title": "Լույսեր",
+          "documents": [
+            {
+              "title": "Total Intense & PowerGo"
+            },
+            {
+              "title": "Total Pure & PowerGo"
+            },
+            {
+              "title": "Focus Bright & Focus Xtend"
+            },
+            {
+              "title": "Focus True & Focus Xtend"
+            },
+            {
+              "title": "Essential Nano & Focus Xtend"
+            },
+            {
+              "title": "Essential Alpha"
+            }
+          ]
+        }
+      ]
+    },
+    "conformity": {
+      "title": "Համապատասխանության հայտարարագիր",
+      "groups": [
+        {
+          "title": "",
+          "documents": [
+            {
+              "title": "Լուպաներ"
+            },
+            {
+              "title": "Լույսեր"
+            },
+            {
+              "title": "Շրջանակներ"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "videos": "Տեսանյութեր",
+  "videosText": "Լուպաների և լույսերի կարգավորման, օգտագործման և խնամքի մասին տեսանյութերը հասանելի են <link>ExamVision-ի YouTube ալիքում</link>։"
+}

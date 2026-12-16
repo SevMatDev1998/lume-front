@@ -1,18 +1,19 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useMessages, useTranslations, type Messages } from "next-intl";
 import { ReactNode, useState } from "react";
 import { productRoute } from "@/enums/route.enum";
-import { FRAME_DETAILS } from "@/constants/frames";
+import { FrameDetail } from "@/types";
+import { optionLabel } from "@/utils/catalog";
 import { Container } from "@/components/ui";
 import { cn } from "@/utils/cn";
 
-type Frame = (typeof FRAME_DETAILS)[number];
-type ColourGroup = Frame["colorGroups"][number];
+type ColourGroup = FrameDetail["colorGroups"][number];
 
 type FrameShowcaseProps = {
-  frame: Frame;
+  frame: FrameDetail;
   title: string;
   loupeNames: Record<string, string>;
 };
@@ -27,10 +28,6 @@ const ROUND_BUTTON =
 const SIZE_CHIP =
   "rounded-full border border-[#1d1d1f]/25 px-3.5 py-1.5 text-[14px] font-semibold text-[#1d1d1f] lg:px-4 lg:text-[17px]";
 const LINK_CHIP = cn(SIZE_CHIP, "transition hover:border-[#1d1d1f] hover:bg-[#1d1d1f] hover:text-white");
-
-const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
-const countWord = (count: number) => COUNT_WORDS[count] ?? String(count);
-const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const ChevronUp = () => (
   <svg viewBox="0 0 36 36" className="size-9 fill-current" aria-hidden>
@@ -51,26 +48,26 @@ const PlusIcon = () => (
   </svg>
 );
 
-const buildItems = (frame: Frame, title: string, loupeNames: Record<string, string>): Item[] => {
-  const [design, details] = frame.description;
-  const [gallery1, gallery2, gallery3, gallery4, accessoriesPhoto = gallery1] = frame.gallery;
+type BuildItemsInput = FrameShowcaseProps & { t: ReturnType<typeof useTranslations<"viewer.frame">>; messages: Messages };
+
+const buildItems = ({ frame, title, loupeNames, t, messages }: BuildItemsInput): Item[] => {
+  const [gallery1, , gallery3, gallery4, accessoriesPhoto = gallery1] = frame.gallery;
   const colourItems = frame.colorGroups.map((group, index) => ({
-    label: index === 0 ? "Colours" : capitalise(group.name.toLowerCase()),
-    title: `${capitalise(group.name.toLowerCase())}.`,
-    body: `Choose from ${countWord(group.colors.length)} ${index === 0 ? "gorgeous finishes" : "colours"}.`,
+    label: index === 0 ? t("colours") : group.name,
+    title: t("heading", { title: group.name }),
+    body: t(index === 0 ? "chooseFinish" : "chooseColour", { count: group.colors.length }),
     group,
   }));
 
   return [
     ...colourItems,
-    { label: "Design", title: "Design.", body: design, photo: gallery1 },
-    ...(details ? [{ label: "Made for you", title: "Made for you.", body: details, photo: gallery2 }] : []),
+    { label: t("design"), title: t("heading", { title: t("design") }), body: frame.description, photo: gallery1 },
     {
-      label: "Loupe systems",
-      title: `${capitalise(countWord(frame.loupes.length))} loupe systems.`,
+      label: t("loupeSystems"),
+      title: t("heading", { title: t("loupeSystemsCount", { count: frame.loupes.length }) }),
       body: (
         <>
-          {title} fits every loupe below, fitted and balanced to your prescription.
+          {t("fits", { title })}
           <span className="mt-4 flex flex-wrap gap-2">
             {frame.loupes.map((slug) => (
               <Link key={slug} href={productRoute("loupes", slug)} className={LINK_CHIP}>
@@ -83,13 +80,13 @@ const buildItems = (frame: Frame, title: string, loupeNames: Record<string, stri
       photo: gallery3,
     },
     {
-      label: "Sizes",
-      title: "Sizes.",
+      label: t("sizes"),
+      title: t("heading", { title: t("sizes") }),
       body: (
         <span className="mt-4 flex flex-wrap gap-2">
           {frame.sizes.map((size) => (
             <span key={size} className={SIZE_CHIP}>
-              {size}
+              {optionLabel(messages.options, size)}
             </span>
           ))}
         </span>
@@ -97,11 +94,11 @@ const buildItems = (frame: Frame, title: string, loupeNames: Record<string, stri
       photo: gallery4,
     },
     {
-      label: "Accessories",
-      title: "Accessories.",
+      label: t("accessories"),
+      title: t("heading", { title: t("accessories") }),
       body: (
         <>
-          Complete your loupe with lights and everyday essentials.
+          {t("accessoriesText")}
           <span className="mt-4 flex flex-wrap gap-2">
             {frame.accessories.map((accessory) => (
               <Link
@@ -130,7 +127,11 @@ const buildItems = (frame: Frame, title: string, loupeNames: Record<string, stri
 };
 
 export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) => {
-  const items = buildItems(frame, title, loupeNames);
+  const t = useTranslations("viewer.frame");
+  const tCommon = useTranslations("common");
+  const messages = useMessages();
+  const colourName = (name: string) => optionLabel(messages.options, name);
+  const items = buildItems({ frame, title, loupeNames, t, messages });
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState<Record<string, string>>(() =>
     Object.fromEntries(frame.colorGroups.map((group) => [group.name, group.colors[0].name])),
@@ -171,12 +172,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
     <>
       <p className={cn(BODY, "text-[#1d1d1f]")}>
         <strong className="font-semibold">{item.title}</strong> {item.body}
-        {item.group && currentColour && (
-          <>
-            {" "}
-            {title} shown in {currentColour.name}.
-          </>
-        )}
+        {item.group && currentColour && ` ${t("shown", { title, colour: colourName(currentColour.name) })}`}
       </p>
       {item.group && (
         <div className="mt-6 flex flex-wrap justify-center gap-3.5">
@@ -186,8 +182,8 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
               <button
                 key={colour.name}
                 type="button"
-                title={colour.name}
-                aria-label={colour.name}
+                title={colourName(colour.name)}
+                aria-label={colourName(colour.name)}
                 aria-pressed={isSelected}
                 onClick={() => setSelected({ ...selected, [item.group!.name]: colour.name })}
                 className={cn(
@@ -208,7 +204,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
       <Container className="flex flex-col gap-12 py-20 sm:py-28">
         <div className="flex max-w-[41rem] flex-col gap-6">
           <h2 className="text-[40px] leading-[1.1] font-semibold min-[735px]:text-[48px] min-[735px]:leading-[1.083] min-[735px]:tracking-[-0.003em] min-[1069px]:text-[64px] min-[1069px]:leading-[1.0625] min-[1069px]:tracking-[-0.009em]">
-            Take a closer look at {title}.
+            {t("closer", { title })}
           </h2>
           {frame.intro.map((paragraph) => (
             <p
@@ -225,7 +221,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
             <Image
               key={image.src}
               src={image}
-              alt={currentColour ? `${title}, ${current.group!.name}: ${currentColour.name}` : title}
+              alt={currentColour ? `${title}, ${current.group!.name}: ${colourName(currentColour.name)}` : title}
               fill
               unoptimized
               sizes="(min-width: 1024px) 60vw, 100vw"
@@ -251,7 +247,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
                 >
                   <button
                     type="button"
-                    aria-label="Close"
+                    aria-label={tCommon("close")}
                     onClick={() => setOpen(false)}
                     className={cn(ROUND_BUTTON, "absolute top-3 right-3 size-8 bg-[#1d1d1f]/10")}
                   >
@@ -262,7 +258,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
                 <div className="flex gap-3">
                   <button
                     type="button"
-                    aria-label="Previous item"
+                    aria-label={t("previous")}
                     disabled={active === 0}
                     onClick={() => select(active - 1)}
                     className={cn(ROUND_BUTTON, "-rotate-90", PILL_BG)}
@@ -271,7 +267,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
                   </button>
                   <button
                     type="button"
-                    aria-label="Next item"
+                    aria-label={t("next")}
                     disabled={active === items.length - 1}
                     onClick={() => select(active + 1)}
                     className={cn(ROUND_BUTTON, "rotate-90", PILL_BG)}
@@ -305,7 +301,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
             <div className="hidden shrink-0 flex-col gap-4 lg:flex">
               <button
                 type="button"
-                aria-label="Previous item"
+                aria-label={t("previous")}
                 disabled={active === 0}
                 onClick={() => select(active - 1)}
                 className={cn(
@@ -318,7 +314,7 @@ export const FrameShowcase = ({ frame, title, loupeNames }: FrameShowcaseProps) 
               </button>
               <button
                 type="button"
-                aria-label="Next item"
+                aria-label={t("next")}
                 disabled={active === items.length - 1}
                 onClick={() => select(active + 1)}
                 className={cn(

@@ -1,16 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { ReactNode, useRef, useState } from "react";
 import fovIcon from "@/assets/magnifications/rows/icon-fov.png";
 import dofIcon from "@/assets/magnifications/rows/icon-dof.png";
 import { productRoute } from "@/enums/route.enum";
-import { GALILEAN_MAGNIFICATIONS } from "@/constants/magnifications";
+import { MagnificationRow } from "@/types";
 import { EV_BODY, EV_H2, EV_SECTION, EV_WRAP } from "@/components/catalog/examvisionStyles";
 import { cn } from "@/utils/cn";
-
-type MagnificationRow = (typeof GALILEAN_MAGNIFICATIONS)[number];
 
 const HEADING = "mt-0 mb-[.6em] text-[18px] leading-[1.2] font-normal text-black lg:text-[22px]";
 const ICON_LIST = "m-0 list-none p-0 text-[15px] [&_li]:my-5 [&_li]:flex [&_li]:items-center [&_li]:leading-[1.2]";
@@ -30,6 +29,7 @@ const Column = ({ className, children }: { className: string; children: ReactNod
 );
 
 const AccordionItem = ({ row }: { row: MagnificationRow }) => {
+  const t = useTranslations("viewer.specs");
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -94,7 +94,7 @@ const AccordionItem = ({ row }: { row: MagnificationRow }) => {
           </div>
           <div className="-mx-5 flex flex-wrap items-start lg:mt-5">
             <Column className="lg:basis-1/6">
-              <h4 className={HEADING}>Loupe System</h4>
+              <h4 className={HEADING}>{t("system")}</h4>
               <ul className="m-0 list-none p-0">
                 <li>
                   <Link
@@ -116,24 +116,24 @@ const AccordionItem = ({ row }: { row: MagnificationRow }) => {
               />
             </Column>
             <Column className="lg:basis-1/4">
-              <h4 className={HEADING}>Magnification Specs</h4>
+              <h4 className={HEADING}>{t("title")}</h4>
               <ul className={ICON_LIST}>
                 <li>
                   <Image src={fovIcon} alt="" width={20} height={20} unoptimized />
                   <span className="ml-[15px]">
-                    Field of View <b className="ml-2 font-bold">{row.fieldOfView}</b>
+                    {t("fieldOfView")} <b className="ml-2 font-bold">{row.fieldOfView}</b>
                   </span>
                 </li>
                 <li>
                   <Image src={dofIcon} alt="" width={20} height={20} unoptimized />
                   <span className="ml-[15px]">
-                    Depth of Field <b className="ml-2 font-bold">{row.depthOfField}</b>
+                    {t("depthOfField")} <b className="ml-2 font-bold">{row.depthOfField}</b>
                   </span>
                 </li>
               </ul>
             </Column>
             <Column className="lg:basis-1/4">
-              <h4 className={HEADING}>Benefits</h4>
+              <h4 className={HEADING}>{t("benefits")}</h4>
               <ul className={ICON_LIST}>
                 {row.benefits.map((benefit) => (
                   <li key={benefit}>

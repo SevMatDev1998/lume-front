@@ -1,0 +1,21 @@
+{
+  "profile": "Profile",
+  "logOut": "Log out",
+  "requests": "Requests",
+  "noRequests": "You have not sent any requests yet.",
+  "viewProducts": "View products",
+  "visits": "Visits",
+  "noVisits": "You have no visits booked.",
+  "configurator": "Configurator",
+  "saved": "Profile saved",
+  "saving": "Saving…",
+  "save": "Save",
+  "statuses": {
+    "NEW": "New",
+    "IN_PROGRESS": "In progress",
+    "CONFIRMED": "Confirmed",
+    "DONE": "Done",
+    "CLOSED": "Closed",
+    "CANCELLED": "Cancelled"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "Book a visit",
+    "description": "Book a free loupe fitting or service visit with Lume anywhere in Armenia."
+  },
+  "eyebrow": "Booking",
+  "intro": "Choose a day and time. We will call you to confirm.",
+  "unavailable": "Online booking is not available right now. Call us at {phone}.",
+  "requested": "Visit requested",
+  "requestedText": "{date}, {time}. We will call you to confirm.",
+  "myVisits": "My visits",
+  "specialist": "Lume specialist",
+  "text": "Try loupes on, take measurements or bring your loupes for service. Free of charge and without obligation.",
+  "duration": "45 min",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "next": "Next",
+  "chooseDay": "Choose a day to see free time.",
+  "changeTime": "Change time",
+  "call": "We will call you to confirm the visit.",
+  "callPhone": "We will call you at {phone} to confirm the visit.",
+  "reason": "Reason",
+  "commentPlaceholder": "Clinic address, what you want to try on…",
+  "submitting": "Booking…",
+  "confirm": "Confirm visit",
+  "guest": "Log in or create an account to book the visit. It takes a minute.",
+  "types": {
+    "OFFICE": {
+      "label": "At our office",
+      "note": "4 Mazmanian street, Yerevan"
+    },
+    "CLINIC": {
+      "label": "At your clinic",
+      "note": "We come to you anywhere in Armenia"
+    }
+  },
+  "purposes": {
+    "FITTING": "Fitting and measurement",
+    "SERVICE": "Service and adjustment",
+    "CONSULTATION": "Consultation"
+  }
+}

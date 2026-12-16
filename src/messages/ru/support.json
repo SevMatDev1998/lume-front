@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "Поддержка",
+    "description": "Инструкции, технические характеристики и декларации соответствия для луп и света ExamVision."
+  },
+  "title": "Поддержка ExamVision",
+  "intro": "Скачайте инструкции, технические характеристики и декларации соответствия для ваших луп и света. По запчастям, ремонту и восстановлению обращайтесь к нам напрямую.",
+  "service": "Сервис и гарантия",
+  "documents": {
+    "instructions": {
+      "title": "Инструкции по применению",
+      "groups": [
+        {
+          "title": "Лупы",
+          "documents": [
+            {
+              "title": "Лупы"
+            }
+          ]
+        },
+        {
+          "title": "Свет",
+          "documents": [
+            {
+              "title": "Total & PowerGo V2"
+            },
+            {
+              "title": "Система света Focus"
+            },
+            {
+              "title": "Essential Alpha"
+            },
+            {
+              "title": "Безопасная зарядка батарей"
+            }
+          ]
+        }
+      ]
+    },
+    "specifications": {
+      "title": "Технические характеристики",
+      "groups": [
+        {
+          "title": "Лупы",
+          "documents": [
+            {
+              "title": "Galilean HD"
+            },
+            {
+              "title": "Galilean Essential"
+            },
+            {
+              "title": "Kepler Reflekt"
+            },
+            {
+              "title": "Kepler Advanced"
+            },
+            {
+              "title": "Kepler Kompakt"
+            }
+          ]
+        },
+        {
+          "title": "Свет",
+          "documents": [
+            {
+              "title": "Total Intense & PowerGo"
+            },
+            {
+              "title": "Total Pure & PowerGo"
+            },
+            {
+              "title": "Focus Bright & Focus Xtend"
+            },
+            {
+              "title": "Focus True & Focus Xtend"
+            },
+            {
+              "title": "Essential Nano & Focus Xtend"
+            },
+            {
+              "title": "Essential Alpha"
+            }
+          ]
+        }
+      ]
+    },
+    "conformity": {
+      "title": "Декларация соответствия",
+      "groups": [
+        {
+          "title": "",
+          "documents": [
+            {
+              "title": "Лупы"
+            },
+            {
+              "title": "Свет"
+            },
+            {
+              "title": "Оправы"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "videos": "Видео",
+  "videosText": "Видео о настройке, использовании и уходе за лупами и светом есть на <link>YouTube-канале ExamVision</link>."
+}

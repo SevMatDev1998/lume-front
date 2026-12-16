@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -8,9 +9,13 @@ import RouteEnum from "@/enums/route.enum";
 import { Button, ButtonLink, Field, Input } from "@/components/ui";
 import { useResetPasswordMutation } from "@/services/auth/auth.service";
 import { ResetPasswordFormType, resetPasswordSchema } from "@/yupValidation/AuthValidation";
-import { getApiErrorMessage } from "@/utils/utils";
+import useApiErrorMessage from "@/hooks/useApiErrorMessage";
 
 const ResetPasswordContainer = () => {
+  const t = useTranslations("auth");
+  const tCommon = useTranslations("common");
+  const getApiErrorMessage = useApiErrorMessage();
+  const tAccount = useTranslations("account");
   const token = useSearchParams().get("token");
   const [resetPassword, { isLoading, isSuccess }] = useResetPasswordMutation();
   const {
@@ -28,15 +33,15 @@ const ResetPasswordContainer = () => {
   };
 
   if (!token) {
-    return <p className="rounded-lg bg-soft p-4 text-sm">The link is not complete. Open it again from the email.</p>;
+    return <p className="rounded-lg bg-soft p-4 text-sm">{t("reset.incomplete")}</p>;
   }
 
   if (isSuccess) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="rounded-lg bg-soft p-4 text-sm">Your password is changed. Log in with the new password.</p>
+        <p className="rounded-lg bg-soft p-4 text-sm">{t("reset.done")}</p>
         <ButtonLink href={RouteEnum.LOGIN} block>
-          Log in
+          {tCommon("logIn")}
         </ButtonLink>
       </div>
     );
@@ -44,14 +49,14 @@ const ResetPasswordContainer = () => {
 
   return (
     <form className="flex flex-col gap-4" noValidate onSubmit={handleSubmit(onSubmit)}>
-      <Field label="New password" error={errors.newPassword?.message}>
+      <Field label={t("fields.newPassword")} error={errors.newPassword?.message}>
         <Input type="password" autoComplete="new-password" {...register("newPassword")} />
       </Field>
-      <Field label="Repeat password" error={errors.confirmedPassword?.message}>
+      <Field label={t("fields.repeatPassword")} error={errors.confirmedPassword?.message}>
         <Input type="password" autoComplete="new-password" {...register("confirmedPassword")} />
       </Field>
       <Button type="submit" block disabled={isLoading}>
-        {isLoading ? "Saving…" : "Save"}
+        {isLoading ? tAccount("saving") : tAccount("save")}
       </Button>
     </form>
   );

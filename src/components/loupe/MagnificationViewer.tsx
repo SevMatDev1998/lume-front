@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Image, { StaticImageData } from "next/image";
 import { useState } from "react";
 import { LoupePage } from "@/types";
@@ -14,13 +15,14 @@ export const MagnificationViewer = ({
   magnifications,
   viewer,
 }: MagnificationViewerProps) => {
+  const t = useTranslations("viewer.magnification");
   const [active, setActive] = useState(0);
   const current = magnifications[active];
 
   const facts = [
-    { value: current.value, label: "magnification" },
-    { value: current.fieldOfView, label: "field of view" },
-    { value: current.depthOfField, label: "depth of field" },
+    { value: current.value, label: t("value") },
+    { value: current.fieldOfView, label: t("fieldOfView") },
+    { value: current.depthOfField, label: t("depthOfField") },
   ];
 
   return (
@@ -28,7 +30,7 @@ export const MagnificationViewer = ({
       <div className="relative mx-auto aspect-square w-full max-w-105 overflow-hidden rounded-full border border-line bg-soft">
         <Image
           src={image}
-          alt={`Preview at ${current.value}`}
+          alt={t("preview", { value: current.value })}
           fill
           unoptimized
           sizes="420px"

@@ -1,0 +1,45 @@
+{
+  "notFound": {
+    "text": "This page does not exist",
+    "home": "Home"
+  },
+  "contactCta": {
+    "title": "Want to try them on?",
+    "text": "We will visit your clinic anywhere in Armenia for a free fitting."
+  },
+  "fittingCta": {
+    "title": "Try them in your clinic. Free.",
+    "text": "We visit your clinic anywhere in Armenia, take your measurements and let you evaluate the optics in your own working position. The fitting is complimentary and carries no obligation."
+  },
+  "fittingSteps": {
+    "title": "From first fitting to clinical use",
+    "step": "Step {number}",
+    "items": [
+      {
+        "title": "Free fitting",
+        "text": "We visit your clinic so you can try the demo loupes in your own working position."
+      },
+      {
+        "title": "Measurements",
+        "text": "We measure your working distance, declination angle and prescription."
+      },
+      {
+        "title": "Frame and colour",
+        "text": "You choose the frame, colour, temple tips and options."
+      },
+      {
+        "title": "Made in Denmark",
+        "text": "Handcrafted in 6 to 8 weeks and quality checked before shipping."
+      },
+      {
+        "title": "Delivery",
+        "text": "We deliver your loupes and adjust them to you at your workplace."
+      },
+      {
+        "title": "Service",
+        "text": "Free check-ups and support for as long as you use your loupes."
+      }
+    ]
+  },
+  "inNumbers": "In numbers"
+}

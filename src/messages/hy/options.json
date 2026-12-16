@@ -1,0 +1,40 @@
+{
+  "labels": {
+    "MAGNIFICATION": "Խոշորացում",
+    "COLOR": "Գույն",
+    "SIZE": "Չափս",
+    "TEMPLE_TIP": "Թևիկների ծայրակալներ"
+  },
+  "colors": {
+    "Black": "Սև",
+    "Raw": "Բնական մետաղ",
+    "Red": "Կարմիր",
+    "Rose Gold": "Վարդագույն ոսկի",
+    "Blue Slate": "Կապույտ թերթաքար",
+    "Lunar Grey": "Լուսնային մոխրագույն",
+    "Midnight Blue": "Կեսգիշերային կապույտ",
+    "Desert Rose": "Անապատի վարդ",
+    "Dusty Gold": "Փոշոտ ոսկի",
+    "Sage Green": "Եղեսպակի կանաչ",
+    "Pure White": "Մաքուր սպիտակ",
+    "Azure Blue": "Լազուր կապույտ",
+    "Urban Violet": "Քաղաքային մանուշակագույն",
+    "City Green": "Քաղաքային կանաչ",
+    "Downtown Mocha": "Քաղաքային մոկկա",
+    "Petrol": "Պետրոլ",
+    "Burgundy": "Բորդո",
+    "Vanilla": "Վանիլ",
+    "Army": "Խակի",
+    "Orange": "Նարնջագույն",
+    "Grey": "Մոխրագույն",
+    "Havana": "Հավանա",
+    "Burnt Bronze": "Այրված բրոնզ",
+    "Antique Plum": "Անտիկ սալոր",
+    "Purple Mist": "Մանուշակագույն մշուշ"
+  },
+  "sizes": {
+    "Small": "Փոքր",
+    "Medium": "Միջին",
+    "Large": "Մեծ"
+  }
+}

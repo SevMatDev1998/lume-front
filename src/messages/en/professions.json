@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Professions",
+    "description": "ExamVision loupes for dentists, hygienists, surgeons, students and other professions in Armenia."
+  },
+  "profession": "Profession",
+  "title": "Custom-crafted Loupes for Dedicated Professionals",
+  "intro": "ExamVision provides high-end, custom-tailored loupes for dentistry, surgery and every other profession where magnification and clear vision matter. Find the loupe solution made for your work.",
+  "text": "ExamVision loupes are custom-crafted and made to measure exactly to you. But the functional use of a loupe varies, depending whether you work as a dentist doing complicated procedures all day, an experienced surgeon standing and performing demanding surgery, a hygienist, a student or something entirely different.",
+  "clientsTitle": "ExamVision clients currently enjoying perfect vision at work:",
+  "clients": [
+    "General dental surgeons",
+    "Dental hygienists",
+    "Orthodontists",
+    "Surgeons",
+    "Cosmetic surgeons",
+    "Veterinary surgeons",
+    "Electronics manufacturers",
+    "Jewellers"
+  ],
+  "imageAlt": "ExamVision loupes with Visionshield",
+  "choose": "Choose Profession",
+  "loupesLights": "Loupes & Lights",
+  "exploreLoupe": "Explore loupe",
+  "faq": "FAQ",
+  "gateway": {
+    "dental": {
+      "title": "Dental",
+      "text": "More precision and a healthy posture during long treatments. Kepler loupes for endodontics and prosthetics."
+    },
+    "hygienist": {
+      "title": "Hygienist",
+      "text": "Lightweight Galilean loupes with a wide field of view for daily hygiene work."
+    },
+    "surgical": {
+      "title": "Surgical",
+      "text": "High magnification and bright LED light for long operations and oral surgery."
+    },
+    "student": {
+      "title": "Student",
+      "text": "Start with the right posture from day one. Special conditions for dental students and young doctors."
+    },
+    "other": {
+      "title": "Other",
+      "text": "Veterinarians, jewellers, electronics and every other profession where clear vision matters."
+    }
+  }
+}
