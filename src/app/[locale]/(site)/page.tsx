@@ -1,5 +1,5 @@
 import { getMessages } from "next-intl/server";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import heroDesktopPhoto from "@/assets/hero-desktop.jpg";
@@ -71,13 +71,24 @@ export default async function HomePage() {
       <Container className="border-t border-line py-14">
         <h2 className="mb-6 text-2xl font-semibold">{home.whoFor}</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-          {PROFESSION_GATEWAY.map(({ slug }) => (
+          {PROFESSION_GATEWAY.map(({ slug, image }) => (
             <Link
               key={slug}
               href={professionPageRoute(slug)}
-              className="rounded-xl bg-soft p-5 text-sm font-semibold hover:bg-line"
+              className="group relative aspect-3/4 overflow-hidden rounded-xl bg-soft max-lg:last:col-span-2 max-lg:last:aspect-video"
             >
-              {professions.gateway[slug].title}
+              <Image
+                src={image}
+                alt=""
+                fill
+                unoptimized
+                sizes="(min-width: 1024px) 20vw, 50vw"
+                className="object-cover object-left transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
+              <span className="absolute inset-x-4 bottom-4 text-base font-semibold text-white">
+                {professions.gateway[slug].title}
+              </span>
             </Link>
           ))}
         </div>
