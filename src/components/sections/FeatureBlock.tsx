@@ -35,7 +35,7 @@ export const FeatureBlock = ({
   <section className={cn("border-b border-line", wide && "overflow-x-clip", className)}>
     <Container
       className={cn(
-        "grid items-center gap-10 py-16 sm:py-22 lg:grid-cols-2 lg:gap-16",
+        "grid items-center gap-10 py-5 lg:grid-cols-2 lg:gap-16 lg:py-22",
         wide && (flipped ? "lg:grid-cols-[1fr_2fr] lg:gap-12" : "lg:grid-cols-[2fr_1fr] lg:gap-12"),
       )}
     >
