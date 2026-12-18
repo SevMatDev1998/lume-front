@@ -12,7 +12,7 @@ import { dropdownNav, mainNav } from "./navigation";
 
 const STAGGER_MS = 50;
 const SLIDE_AWAY =
-  "transition-[translate,opacity] duration-400 ease-[cubic-bezier(.25,.46,.45,.94)] xl:group-data-[scroll=down]/header:-translate-y-header xl:group-data-[scroll=down]/header:opacity-0";
+  "transition-[translate,opacity] duration-400 ease-[cubic-bezier(.25,.46,.45,.94)] min-[1440px]:group-data-[scroll=down]/header:-translate-y-header min-[1440px]:group-data-[scroll=down]/header:opacity-0";
 
 export const Header = async () => {
   const messages = await getMessages();
@@ -37,10 +37,10 @@ export const Header = async () => {
       </Link>
       <ScrollHeader className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur transition-[background-color,border-color,backdrop-filter] duration-500 data-[scroll=down]:pointer-events-none data-[scroll=down]:border-transparent data-[scroll=down]:bg-transparent data-[scroll=down]:backdrop-blur-none">
         <Container className="relative flex h-header items-center justify-end gap-4 sm:justify-between 2xl:gap-6">
-          <div className="pointer-events-auto absolute left-1/2 -translate-x-1/2 rounded-xl transition-[background-color,box-shadow,translate,opacity] duration-500 max-xl:group-data-[scroll=down]/header:-translate-y-header max-xl:group-data-[scroll=down]/header:opacity-0 sm:static sm:translate-x-0 xl:-ml-5 xl:px-5 xl:py-3 xl:group-data-[scroll=down]/header:bg-white xl:group-data-[scroll=down]/header:shadow-[0_0_24px_rgb(0_0_0/0.12)]">
+          <div className="pointer-events-auto absolute left-1/2 -translate-x-1/2 rounded-xl transition-[background-color,box-shadow,translate,opacity] duration-500 max-[1440px]:group-data-[scroll=down]/header:-translate-y-header max-[1440px]:group-data-[scroll=down]/header:opacity-0 sm:static sm:translate-x-0 min-[1440px]:-ml-5 min-[1440px]:px-5 min-[1440px]:py-3 min-[1440px]:group-data-[scroll=down]/header:bg-white min-[1440px]:group-data-[scroll=down]/header:shadow-[0_0_24px_rgb(0_0_0/0.12)]">
             <Logo />
           </div>
-          <nav className="hidden items-center gap-5 font-nav text-sm leading-[1.3125rem] text-black 2xl:gap-8 xl:flex">
+          <nav className="hidden items-center gap-4 font-nav text-sm leading-[1.3125rem] text-black 2xl:gap-8 min-[1440px]:flex">
             {items.map((item, index) => (
               <div key={item.key} className={SLIDE_AWAY} style={{ transitionDelay: `${index * STAGGER_MS}ms` }}>
                 {item}
@@ -48,13 +48,13 @@ export const Header = async () => {
             ))}
           </nav>
           <div
-            className={`hidden items-center gap-5 xl:flex ${SLIDE_AWAY}`}
+            className={`hidden items-center gap-4 min-[1440px]:flex ${SLIDE_AWAY}`}
             style={{ transitionDelay: `${items.length * STAGGER_MS}ms` }}
           >
             <LanguageSwitcher />
             <AuthLink className="font-nav text-sm leading-[1.3125rem] whitespace-nowrap text-black underline-offset-4 hover:underline" />
           </div>
-          <div className="pointer-events-auto -mr-2 rounded-xl transition-[background-color,box-shadow] duration-500 group-data-[scroll=down]/header:bg-white group-data-[scroll=down]/header:shadow-[0_0_24px_rgb(0_0_0/0.12)] xl:hidden">
+          <div className="pointer-events-auto -mr-2 rounded-xl transition-[background-color,box-shadow] duration-500 group-data-[scroll=down]/header:bg-white group-data-[scroll=down]/header:shadow-[0_0_24px_rgb(0_0_0/0.12)] min-[1440px]:hidden">
             <MobileMenu nav={{ main, dropdown }} />
           </div>
         </Container>

@@ -21,7 +21,7 @@ export const MobileMenu = ({ nav }: { nav: SiteNav }) => {
   };
 
   return (
-    <div className="xl:hidden">
+    <div className="min-[1440px]:hidden">
       <button
         onClick={() => dialogRef.current?.showModal()}
         aria-label={t("openMenu")}

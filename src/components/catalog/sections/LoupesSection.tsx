@@ -17,6 +17,7 @@ export const LoupesSection = async () => {
         title={loupes.title}
         image={headingPhoto}
         className="[--heading-bg:#3a3d3e]"
+        imageClassName="max-lg:object-[calc(50%-10px)_top] lg:[transform:translate(22%,18%)_scale(1.5)] xl:[transform:translate(8%,18%)_scale(1.5)]"
         fullScreen
         actions={
           <>

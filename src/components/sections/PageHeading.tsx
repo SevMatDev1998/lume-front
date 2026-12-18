@@ -99,6 +99,7 @@ export const PageHeading = ({
           className={cn(
             "absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent lg:from-(--heading-bg) lg:via-transparent lg:via-30%",
             !fullScreen && "sm:from-(--heading-bg) sm:via-transparent sm:via-30%",
+            fullScreen && "max-lg:bg-linear-to-t max-lg:from-black/80 max-lg:via-black/40 max-lg:via-50%",
             overlayClassName,
           )}
         />

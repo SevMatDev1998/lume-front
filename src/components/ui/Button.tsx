@@ -20,7 +20,7 @@ type StyleProps = { variant?: Variant; size?: Size; block?: boolean };
 
 const buttonClass = ({ variant = "primary", size = "md", block }: StyleProps, className?: string) =>
   cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors disabled:opacity-50",
+    "inline-flex shrink-0 items-center justify-center gap-2 rounded-full whitespace-nowrap font-medium transition-colors disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     block && "w-full",

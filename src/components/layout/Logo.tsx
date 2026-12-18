@@ -16,7 +16,7 @@ export const Logo = ({ withPartner = true }: { withPartner?: boolean }) => {
         <>
           <span aria-hidden className="h-7 w-px bg-line sm:h-8" />
           <span className="flex flex-col gap-0.75">
-            <span className="text-[7.5px] leading-none font-medium tracking-[0.16em] text-muted uppercase sm:text-[9.5px]">
+            <span className="text-[7.5px] leading-none font-medium tracking-[0.08em] text-muted uppercase sm:text-[9.5px]">
               {t("officialDealer")}
             </span>
             <span className="text-xs leading-none font-semibold tracking-[0.04em] sm:text-[15px]">

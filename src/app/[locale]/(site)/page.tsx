@@ -45,15 +45,15 @@ export default async function HomePage() {
             {home.text}
           </p>
           <div className="flex flex-wrap gap-3">
-            <ButtonLink href={RouteEnum.CATALOG} variant="light">
-              {home.viewProducts}
-            </ButtonLink>
             <ButtonLink
               href={RouteEnum.CONTACT}
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-ink"
             >
               {home.contactUs}
+            </ButtonLink>
+            <ButtonLink href={RouteEnum.CATALOG} variant="light">
+              {home.viewProducts}
             </ButtonLink>
           </div>
         </Container>
