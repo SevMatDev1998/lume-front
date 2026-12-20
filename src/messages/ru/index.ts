@@ -8,6 +8,7 @@ import common from "./common.json";
 import configurator from "./configurator.json";
 import contact from "./contact.json";
 import dates from "./dates.json";
+import ergonomics from "./ergonomics.json";
 import errors from "./errors.json";
 import frames from "./frames.json";
 import home from "./home.json";
@@ -36,6 +37,7 @@ const ru: Messages = {
   configurator,
   contact,
   dates,
+  ergonomics,
   errors,
   frames,
   home,

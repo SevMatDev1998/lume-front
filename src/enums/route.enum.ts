@@ -4,6 +4,7 @@ export enum RouteEnum {
   CONFIGURATOR = "/configurator",
   PROFESSIONS = "/professions",
   SERVICE = "/service",
+  ERGONOMICS = "/ergonomics",
   SUPPORT = "/support",
   BOOKING = "/booking",
   ABOUT = "/about",

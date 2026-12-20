@@ -12,6 +12,7 @@ const PAGES = [
   RouteEnum.CONFIGURATOR,
   RouteEnum.PROFESSIONS,
   RouteEnum.SERVICE,
+  RouteEnum.ERGONOMICS,
   RouteEnum.SUPPORT,
   RouteEnum.BOOKING,
   RouteEnum.CONTACT,

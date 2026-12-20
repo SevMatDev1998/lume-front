@@ -91,7 +91,7 @@ export interface ShowcaseHero {
 
 export interface ShowcaseFeature {
   title: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   subtitle?: string;
   paragraphs?: readonly string[];
   points?: string[];

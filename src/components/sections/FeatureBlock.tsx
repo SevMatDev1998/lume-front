@@ -13,6 +13,7 @@ type FeatureBlockProps = ShowcaseFeature & {
   blend?: boolean;
   className?: string;
   imageClassName?: string;
+  mediaClassName?: string;
   textClassName?: string;
 };
 
@@ -30,6 +31,7 @@ export const FeatureBlock = ({
   blend,
   className,
   imageClassName,
+  mediaClassName,
   textClassName,
 }: FeatureBlockProps) => (
   <section className={cn("border-b border-line", wide && "overflow-x-clip", className)}>
@@ -46,6 +48,7 @@ export const FeatureBlock = ({
           flipped && "lg:order-last",
           wide && (flipped ? "lg:origin-left" : "lg:origin-right"),
           wide && "lg:scale-118",
+          mediaClassName,
         )}
       >
         <Image

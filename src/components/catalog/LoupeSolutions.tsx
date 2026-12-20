@@ -82,7 +82,7 @@ export const LoupeSolutions = async () => {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <CircleLink href={RouteEnum.BOOKING} className="mt-12">
+            <CircleLink href={RouteEnum.ERGONOMICS} className="mt-12">
               {ergonomics.title}
             </CircleLink>
           </div>
