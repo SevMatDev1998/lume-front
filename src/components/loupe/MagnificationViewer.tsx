@@ -72,7 +72,6 @@ export const MagnificationViewer = ({
             </div>
           ))}
         </dl>
-        <p className="mt-4">{current.use}</p>
       </div>
     </div>
   );

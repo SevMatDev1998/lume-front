@@ -76,7 +76,6 @@ export interface LoupeMagnification {
   fieldOfView: string;
   depthOfField: string;
   image: StaticImageData;
-  use: string;
 }
 
 export interface ShowcaseHero {
@@ -129,7 +128,7 @@ export interface LoupePage extends ShowcaseHero {
   frames: { name: string; image: StaticImageData }[];
 }
 
-export interface MagnificationRow extends Omit<LoupeMagnification, "value" | "image" | "use"> {
+export interface MagnificationRow extends Omit<LoupeMagnification, "value" | "image"> {
   title: string;
   text: string;
   loupe: string;
