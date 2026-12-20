@@ -1,7 +1,7 @@
 import { getMessages } from "next-intl/server";
 import headingPhoto from "@/assets/catalog-frames.jpg";
 import RouteEnum from "@/enums/route.enum";
-import { getCatalog } from "@/api/catalog";
+import { getCategoryProducts, getProduct } from "@/data/products";
 import { FRAME_DETAILS } from "@/constants/frames";
 import { BROCHURE_PDF } from "@/constants/optics";
 import { ButtonLink, Container } from "@/components/ui";
@@ -10,14 +10,9 @@ import { FrameShowcase } from "@/components/catalog/FrameShowcase";
 import { PageHeading } from "@/components/sections/PageHeading";
 
 export const FramesSection = async () => {
-  const [catalog, { common, frames }] = await Promise.all([getCatalog(), getMessages()]);
-  const nameOf = (slug: string) =>
-    catalog.find((product) => product.slug === slug)?.name;
-  const loupeNames = Object.fromEntries(
-    catalog
-      .filter((product) => product.category?.slug === "loupes")
-      .map((loupe) => [loupe.slug, loupe.name]),
-  );
+  const { common, frames } = await getMessages();
+  const nameOf = (slug: string) => getProduct(slug)?.name;
+  const loupeNames = Object.fromEntries(getCategoryProducts("loupes").map((loupe) => [loupe.slug, loupe.name]));
 
   return (
     <>

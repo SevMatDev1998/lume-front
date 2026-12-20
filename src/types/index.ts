@@ -150,13 +150,12 @@ export interface FrameDetail {
 }
 
 export interface CatalogProduct {
-  id: string;
   slug: string;
   name: string;
   description: string | null;
   images: string[];
   pdfUrl: string | null;
-  category: { slug: string; name: string } | null;
+  category: { slug: string; name: string };
   subcategory: { slug: string; name: string };
   specs: { label: string; value: string }[];
   options: Partial<Record<OptionType, string[]>>;

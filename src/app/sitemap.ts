@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCatalog } from "@/api/catalog";
+import { PRODUCTS } from "@/data/products";
 import { CATALOG_SECTIONS } from "@/constants/catalog";
 import { PROFESSION_GATEWAY } from "@/constants/professions";
 import RouteEnum, { catalogSectionRoute, productRoute, professionPageRoute } from "@/enums/route.enum";
@@ -17,10 +17,8 @@ const PAGES = [
   RouteEnum.CONTACT,
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = (await getCatalog()).flatMap(({ category, slug }) =>
-    category ? [productRoute(category.slug, slug)] : [],
-  );
+export default function sitemap(): MetadataRoute.Sitemap {
+  const products = PRODUCTS.map(({ category, slug }) => productRoute(category.slug, slug));
   const hrefs = [
     ...PAGES,
     ...CATALOG_SECTIONS.map(({ slug }) => catalogSectionRoute(slug)),

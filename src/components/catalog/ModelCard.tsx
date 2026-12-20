@@ -14,7 +14,7 @@ export const ModelCard = ({ product }: { product: CatalogProduct }) => {
 
   return (
     <Link
-      href={productRoute(product.category?.slug ?? "loupes", product.slug)}
+      href={productRoute(product.category.slug, product.slug)}
       className="group relative block aspect-10/12 overflow-hidden rounded-xl bg-soft shadow-md transition-shadow duration-300 hover:shadow-xl"
     >
       <ProductImage

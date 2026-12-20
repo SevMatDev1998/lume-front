@@ -6,7 +6,7 @@ import heroDesktopPhoto from "@/assets/hero-desktop.jpg";
 import heroMobilePhoto from "@/assets/hero-mobile.jpg";
 import RouteEnum, { professionPageRoute } from "@/enums/route.enum";
 import { ModelCard } from "@/components/catalog/ModelCard";
-import { getCategoryProducts } from "@/api/catalog";
+import { getCategoryProducts } from "@/data/products";
 import { Badge, ButtonLink, Container } from "@/components/ui";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { PROFESSION_GATEWAY } from "@/constants/professions";
@@ -17,7 +17,8 @@ export const generateMetadata = async () => {
 };
 
 export default async function HomePage() {
-  const [loupes, { home, professions }] = await Promise.all([getCategoryProducts("loupes"), getMessages()]);
+  const { home, professions } = await getMessages();
+  const loupes = getCategoryProducts("loupes");
   const heroImage = { alt: home.heroAlt, fill: true, unoptimized: true } as const;
   const heroDesktop = getImageProps({ ...heroImage, src: heroDesktopPhoto }).props;
   const heroMobile = getImageProps({ ...heroImage, src: heroMobilePhoto, fetchPriority: "high" }).props;

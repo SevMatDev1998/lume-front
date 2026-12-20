@@ -1,14 +1,15 @@
 import { getMessages } from "next-intl/server";
 import headingPhoto from "@/assets/loupes-heading.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
-import { getCategoryProducts } from "@/api/catalog";
+import { getCategoryProducts } from "@/data/products";
 import { ButtonLink, Container } from "@/components/ui";
 import { ModelCard } from "@/components/catalog/ModelCard";
 import { PageHeading } from "@/components/sections/PageHeading";
 import { LoupeSolutions } from "@/components/catalog/LoupeSolutions";
 
 export const LoupesSection = async () => {
-  const [products, { common, loupes }] = await Promise.all([getCategoryProducts("loupes"), getMessages()]);
+  const { common, loupes } = await getMessages();
+  const products = getCategoryProducts("loupes");
 
   return (
     <>

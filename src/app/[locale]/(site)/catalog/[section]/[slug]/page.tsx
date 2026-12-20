@@ -14,26 +14,21 @@ import { LoupeShowcase } from "@/components/loupe/LoupeShowcase";
 import { LIGHT_PAGES } from "@/constants/lightPages";
 import { LightShowcase } from "@/components/light/LightShowcase";
 import { PageHeading } from "@/components/sections/PageHeading";
-import { getCatalog, getProduct } from "@/api/catalog";
+import { getProduct, PRODUCTS } from "@/data/products";
 import { LightPage, LoupePage, OptionType } from "@/types";
 import { optionLabel, optionValues } from "@/utils/catalog";
 import { mergeText } from "@/utils/messages";
 
 const ORDER_OPTION_TYPES: OptionType[] = ["MAGNIFICATION", "COLOR", "SIZE"];
 
-export async function generateStaticParams() {
-  return (await getCatalog()).flatMap((product) =>
-    product.category
-      ? [{ section: product.category.slug, slug: product.slug }]
-      : [],
-  );
-}
+export const generateStaticParams = () =>
+  PRODUCTS.map(({ category, slug }) => ({ section: category.slug, slug }));
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/catalog/[section]/[slug]">): Promise<Metadata> {
   const { section, slug } = await params;
-  const product = await getProduct(slug);
+  const product = getProduct(slug);
   return product
     ? pageMetadata(productRoute(section, slug), { title: product.name, description: product.description ?? undefined })
     : {};
@@ -43,8 +38,8 @@ const ProductContent = async ({
   params,
 }: Pick<PageProps<"/[locale]/catalog/[section]/[slug]">, "params">) => {
   const { section, slug } = await params;
-  const product = await getProduct(slug);
-  if (!product?.category || product.category.slug !== section) notFound();
+  const product = getProduct(slug);
+  if (product?.category.slug !== section) notFound();
 
   const t = await getTranslations("product");
   const messages = await getMessages();

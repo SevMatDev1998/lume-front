@@ -4,16 +4,14 @@ import RouteEnum from "@/enums/route.enum";
 import { Container } from "@/components/ui";
 import { PageHeading } from "@/components/sections/PageHeading";
 import { Configurator } from "@/components/configurator/Configurator";
-import { getCategoryProducts } from "@/api/catalog";
+import { getCategoryProducts } from "@/data/products";
 
 export const generateMetadata = async () => pageMetadata(RouteEnum.CONFIGURATOR, (await getMessages()).configurator.meta);
 
 export default async function ConfiguratorPage() {
-  const [loupes, frames, { configurator }] = await Promise.all([
-    getCategoryProducts("loupes"),
-    getCategoryProducts("frames"),
-    getMessages(),
-  ]);
+  const { configurator } = await getMessages();
+  const loupes = getCategoryProducts("loupes");
+  const frames = getCategoryProducts("frames");
 
   return (
     <>

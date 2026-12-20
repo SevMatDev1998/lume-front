@@ -6,13 +6,14 @@ import accessoriesPhoto from "@/assets/lights-accessories.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
 import { LIGHT_CARD_IMAGES } from "@/constants/lights";
 import { ModelCard } from "@/components/catalog/ModelCard";
-import { getCategoryProducts } from "@/api/catalog";
+import { getCategoryProducts } from "@/data/products";
 import { ButtonLink, CircleLink, Container, ReadMore } from "@/components/ui";
 import { ContentSection, InfoCard } from "@/components/sections/ContentSection";
 import { PageHeading } from "@/components/sections/PageHeading";
 
 export const LightsSection = async () => {
-  const [products, { common, lights }] = await Promise.all([getCategoryProducts("lights"), getMessages()]);
+  const { common, lights } = await getMessages();
+  const products = getCategoryProducts("lights");
   const { battery, charging, illumination, accessories } = lights;
 
   return (

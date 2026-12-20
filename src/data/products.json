@@ -1,0 +1,864 @@
+[
+  {
+    "slug": "kepler-advanced",
+    "name": "Kepler Advanced",
+    "description": "Four magnifications in one loupe, for the most demanding work.",
+    "images": [
+      "https://examvision.com/media/kadfl0ey/2025-ka_product_front.jpg?width=1200&quality=80",
+      "https://examvision.com/media/ea3pwvvp/2025-ka_product_back.jpg?width=1200&quality=80",
+      "https://examvision.com/media/2ylj5j5b/2025-03-homepage-ka-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/0cpf2b1h/2026-01-mag-carrousel-ka.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "loupes",
+      "name": "Loupes"
+    },
+    "subcategory": {
+      "slug": "kepler",
+      "name": "Kepler"
+    },
+    "specs": [],
+    "options": {
+      "MAGNIFICATION": [
+        "4.0x",
+        "5.0x",
+        "6.0x",
+        "7.0x"
+      ]
+    }
+  },
+  {
+    "slug": "curve",
+    "name": "Curve",
+    "description": "A wrap around frame with the largest number of colour combinations.",
+    "images": [
+      "https://examvision.com/media/gfeponpc/2023-10-frames-curve-frame-rose.jpg?width=1200&quality=80",
+      "https://examvision.com/media/nuglr4d4/2023-10-frames-curve-frame-blue.jpg?width=1200&quality=80",
+      "https://examvision.com/media/hjfnolf4/2023-10-frames-curve-rim-black.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Titanium"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Kepler Kompakt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "COLOR": [
+        "Rose Gold",
+        "Blue Slate",
+        "Lunar Grey"
+      ],
+      "SIZE": [
+        "Small",
+        "Large"
+      ],
+      "TEMPLE_TIP": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ]
+    }
+  },
+  {
+    "slug": "visionshield-max",
+    "name": "Visionshield MAX",
+    "description": "Full face visor in XXL. Flexible, does not splinter, can be cleaned and reused.",
+    "images": [
+      "https://examvision.com/media/jk1p3o1c/2025-06-visionshields-max.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "total-pure-intense",
+    "name": "Total Pure & Total Intense",
+    "description": "The brightest lights in the range.",
+    "images": [
+      "https://examvision.com/media/ew1fahpb/2023-11-lights-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/032djym3/2023-11-tl-surgeon-tl-page-we-care-for-your-eyes.jpg?width=1200&quality=80",
+      "https://examvision.com/media/daoow3ok/2023-11-lux-demands-tl-page.jpg?width=1200&quality=80",
+      "https://examvision.com/media/jh0bl0aw/2023-11-tl-bean-intense-tl-page.jpg?width=1200&quality=80",
+      "https://examvision.com/media/vzsjzun3/2023-11-tl-bean-2-tl-page.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "lights",
+      "name": "LED Lights"
+    },
+    "subcategory": {
+      "slug": "led-lights",
+      "name": "LED Lights"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "visionshield-l-xl",
+    "name": "Visionshield L & XL",
+    "description": "Full face visor against splashes. L fits Galilean, XL fits Kepler loupes.",
+    "images": [
+      "https://examvision.com/media/paph1tiq/2025-07-visionshields-module.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "essential-nano",
+    "name": "Essential Nano",
+    "description": "Ultra compact light for everyday work.",
+    "images": [
+      "https://examvision.com/media/jg1crqt1/2026-04-focusplusnano-module.jpg?width=1200&quality=80",
+      "https://examvision.com/media/hq2cf1tw/optic-safety_header_01.jpg?width=1200&quality=80",
+      "https://examvision.com/media/qmxjgbsn/lights_nano_lamp_size.jpg?width=1200&quality=80",
+      "https://examvision.com/media/55boxh03/lights_nano_bean_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "lights",
+      "name": "LED Lights"
+    },
+    "subcategory": {
+      "slug": "led-lights",
+      "name": "LED Lights"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "carbon",
+    "name": "Carbon",
+    "description": "Carbon fibre front with titanium temples, comfortable for the whole day and any prescription.",
+    "images": [
+      "https://examvision.com/media/gnrhqaic/2023-08-frames-carbon-v2-gold-1.jpg?width=1200&quality=80",
+      "https://examvision.com/media/tokftmlu/2023-08-frames-carbon-v2-blue.jpg?width=1200&quality=80",
+      "https://examvision.com/media/vpcfx2mp/2023-08-frames-carbon-v2-raw-1.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Carbon fibre and titanium"
+      },
+      {
+        "label": "Weight",
+        "value": "13.5 g"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "COLOR": [
+        "Rose Gold",
+        "Blue Slate",
+        "Raw"
+      ],
+      "SIZE": [
+        "Small",
+        "Large"
+      ],
+      "TEMPLE_TIP": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ]
+    }
+  },
+  {
+    "slug": "kepler-reflekt",
+    "name": "Kepler Reflekt",
+    "description": "Ultra light with a steep angle, for long high precision treatments.",
+    "images": [
+      "https://examvision.com/media/qonknd05/2024-01-kr-page-front.jpg?width=1200&quality=80",
+      "https://examvision.com/media/bdlbobza/2024-01-kr-page-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/rozhkgiq/2025-07-mag-carrousel-kr.jpg?width=1200&quality=80",
+      "https://examvision.com/media/vegft0dd/2024-01-kr-page-back-copy.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "loupes",
+      "name": "Loupes"
+    },
+    "subcategory": {
+      "slug": "kepler",
+      "name": "Kepler"
+    },
+    "specs": [],
+    "options": {
+      "MAGNIFICATION": [
+        "4.0x",
+        "6.0x"
+      ]
+    }
+  },
+  {
+    "slug": "kepler-kompakt",
+    "name": "Kepler Kompakt",
+    "description": "Compact housing with a sharp image from edge to edge.",
+    "images": [
+      "https://examvision.com/media/gyoffu21/2026-01-kk-page-front.jpg?width=1200&quality=80",
+      "https://examvision.com/media/4hugzzhs/2026-01-kk-page-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/kmxn4t1o/2026-01-mag-carrousel-kk.jpg?width=1200&quality=80",
+      "https://examvision.com/media/azgp5yea/2026-01-kk-page-back.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "loupes",
+      "name": "Loupes"
+    },
+    "subcategory": {
+      "slug": "kepler",
+      "name": "Kepler"
+    },
+    "specs": [],
+    "options": {
+      "MAGNIFICATION": [
+        "3.4x",
+        "5.0x",
+        "7.6x"
+      ]
+    }
+  },
+  {
+    "slug": "panto",
+    "name": "Panto",
+    "description": "A light, rounded vintage frame that suits most faces and multifocal prescriptions.",
+    "images": [
+      "https://examvision.com/media/2hrlt5mh/frames-panto-picture-blue.jpg?width=1200&quality=80",
+      "https://examvision.com/media/3u1libpg/2026-01-frames-panto-splash-rose-gold.jpg?width=1200&quality=80",
+      "https://examvision.com/media/3z1nmbse/2022-04-frames-panto-splash-dusty-gold.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Titanium"
+      },
+      {
+        "label": "Weight",
+        "value": "10.6 g"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Kepler Kompakt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "TEMPLE_TIP": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ],
+      "COLOR": [
+        "Midnight Blue",
+        "Desert Rose",
+        "Lunar Grey",
+        "Dusty Gold",
+        "Rose Gold",
+        "Sage Green",
+        "Pure White"
+      ],
+      "SIZE": [
+        "Small",
+        "Medium",
+        "Large"
+      ]
+    }
+  },
+  {
+    "slug": "sideshields",
+    "name": "Sideshields",
+    "description": "Almost invisible side protection against splashes. Three pairs in a pack.",
+    "images": [
+      "https://examvision.com/media/xpjdkwej/2025-07-sideshields-acc.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "essential-alpha",
+    "name": "Essential Alpha",
+    "description": "A simple and light entry level light.",
+    "images": [
+      "https://examvision.com/media/0htjymrk/lights_alpha_unit_01.jpg?width=1200&quality=80",
+      "https://examvision.com/media/zmoflq55/alpha-ess-header-02-2023.jpg?width=1200&quality=80",
+      "https://examvision.com/media/l41e0gqc/alpha-ess-inside-pic_02-2023.jpg?width=1200&quality=80",
+      "https://examvision.com/media/hkjn0cty/lights_alpha_bean_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "lights",
+      "name": "LED Lights"
+    },
+    "subcategory": {
+      "slug": "led-lights",
+      "name": "LED Lights"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "cleaning-solution",
+    "name": "Cleaning solution",
+    "description": "With a microfibre cloth it removes dirt, dust and grease from the lenses.",
+    "images": [
+      "https://examvision.com/media/3jbfyssz/acce_spray_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "sport",
+    "name": "Sport",
+    "description": "The Red Dot winning sport frame, redesigned to be lighter and better balanced.",
+    "images": [
+      "https://examvision.com/media/wusos40i/frames-sport-picture-lunar.jpg?width=1200&quality=80",
+      "https://examvision.com/media/ursp4mam/frames-sport-picture-blue.jpg?width=1200&quality=80",
+      "https://examvision.com/media/pebhkvid/frames-sport-picture-rose.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Titanium"
+      },
+      {
+        "label": "Weight",
+        "value": "14.4 g"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Kepler Kompakt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "COLOR": [
+        "Lunar Grey",
+        "Midnight Blue",
+        "Desert Rose"
+      ],
+      "SIZE": [
+        "Small",
+        "Large"
+      ],
+      "TEMPLE_TIP": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ]
+    }
+  },
+  {
+    "slug": "focus-bright-true",
+    "name": "Focus Bright & Focus True",
+    "description": "Focused light with a sharp, even spot.",
+    "images": [
+      "https://examvision.com/media/0cypdpe2/2026-04-focus-module.jpg?width=1200&quality=80",
+      "https://examvision.com/media/igufwksq/2026-04-focus-led-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/jv0b1u52/2026-04-focus-bright-beam.jpg?width=1200&quality=80",
+      "https://examvision.com/media/e1pdllgt/2026-04-focus-true-beam.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "lights",
+      "name": "LED Lights"
+    },
+    "subcategory": {
+      "slug": "led-lights",
+      "name": "LED Lights"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "icon",
+    "name": "Icon",
+    "description": "An elegant titanium frame with a custom loupe angle, hidden cables and optional gemstones.",
+    "images": [
+      "https://examvision.com/media/efrj1vml/2023-03-frames-icon-black.jpg?width=1200&quality=80",
+      "https://examvision.com/media/geyoghvl/2023-03-frames-icon-blue.jpg?width=1200&quality=80",
+      "https://examvision.com/media/icajypvj/2023-03-frames-icon-red.jpg?width=1200&quality=80",
+      "https://examvision.com/media/d0hf5sdd/2023-03-frames-icon-raw.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Titanium"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Kepler Kompakt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "SIZE": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "COLOR": [
+        "Black",
+        "Azure Blue",
+        "Red",
+        "Raw"
+      ]
+    }
+  },
+  {
+    "slug": "temple-tip-extender",
+    "name": "Temple tip extender",
+    "description": "Keeps the loupes in place so they do not slide.",
+    "images": [
+      "https://examvision.com/media/v3bkjvog/acce_extenders_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "coloured-temple-tips",
+    "name": "Coloured temple tips",
+    "description": "Latex free, anti allergy tips.",
+    "images": [
+      "https://examvision.com/media/b2gf3mya/2022-04-accesories-all-temples-tips.jpeg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {
+      "COLOR": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ]
+    }
+  },
+  {
+    "slug": "metro-essential",
+    "name": "Metro Essential",
+    "description": "A timeless unisex stainless steel frame from the Essential range, made for students and hygienists.",
+    "images": [
+      "https://examvision.com/media/dorjuchu/2025-12-metro-essential-purple-frame-page.jpg?width=1200&quality=80",
+      "https://examvision.com/media/yuwkbyyt/2023-03-frames-metro-green.jpg?width=1200&quality=80",
+      "https://examvision.com/media/zaqbipkv/2023-03-frames-metro-brown.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "subcategory": {
+      "slug": "frames",
+      "name": "Frames"
+    },
+    "specs": [
+      {
+        "label": "Material",
+        "value": "Stainless steel"
+      },
+      {
+        "label": "Fits loupes",
+        "value": "Kepler Advanced, Kepler Reflekt, Kepler Kompakt, Galilean HD, Galilean Essential"
+      }
+    ],
+    "options": {
+      "TEMPLE_TIP": [
+        "Petrol",
+        "Burgundy",
+        "Vanilla",
+        "Army",
+        "Orange",
+        "Black",
+        "Grey"
+      ],
+      "SIZE": [
+        "Small",
+        "Large"
+      ],
+      "COLOR": [
+        "Urban Violet",
+        "City Green",
+        "Downtown Mocha"
+      ]
+    }
+  },
+  {
+    "slug": "neck-cord",
+    "name": "Neck cord",
+    "description": "Extra security. Free with every ExamVision loupe.",
+    "images": [
+      "https://examvision.com/media/hfidq21q/acce_cord_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "nose-pads",
+    "name": "Nose pads",
+    "description": "Latex free clear silicone.",
+    "images": [
+      "https://examvision.com/media/n3nl33jc/acce_nosepad_02.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "jewels",
+    "name": "Jewels",
+    "description": "A diamond, ruby or sapphire for the Icon frame, handmade by a Danish jeweller.",
+    "images": [
+      "https://examvision.com/media/qymhc3kj/acce_jewels_03.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "loupe-case",
+    "name": "Loupe case",
+    "description": "For work and travel, for the loupe only or the loupe with the light.",
+    "images": [
+      "https://examvision.com/media/4zsfnvqg/acce_metal_case_02.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "loupe-accessories",
+      "name": "Loupe accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "galilean-hd",
+    "name": "Galilean HD",
+    "description": "Lightweight titanium housings for basic and intermediate procedures.",
+    "images": [
+      "https://examvision.com/media/n2pdhcoq/2026-02-gal-page-front.jpg?width=1200&quality=80",
+      "https://examvision.com/media/gnqkwwuy/2023-11-galilean-hd-header.jpg?width=1200&quality=80",
+      "https://examvision.com/media/xrahh1so/2025-07-mag-carrousel-hd.jpg?width=1200&quality=80",
+      "https://examvision.com/media/wsmfaecs/2024-09-gal-page-back-loupe-light.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "loupes",
+      "name": "Loupes"
+    },
+    "subcategory": {
+      "slug": "galilean",
+      "name": "Galilean"
+    },
+    "specs": [],
+    "options": {
+      "MAGNIFICATION": [
+        "2.3x",
+        "2.8x",
+        "3.3x",
+        "3.8x"
+      ]
+    }
+  },
+  {
+    "slug": "powergo-control-unit",
+    "name": "PowerGo control unit",
+    "description": "Touch control with low, medium and high modes.",
+    "images": [
+      "https://examvision.com/media/2bfntx0c/2023-11-accessories-powergo-unit.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [
+      {
+        "label": "Weight",
+        "value": "155 g"
+      },
+      {
+        "label": "Battery",
+        "value": "8+ hours on high"
+      }
+    ],
+    "options": {}
+  },
+  {
+    "slug": "focus-xtend-control-unit",
+    "name": "Focus Xtend control unit",
+    "description": "Hands free control for a sterile workflow.",
+    "images": [
+      "https://examvision.com/media/clvhwgor/2026-04-new-focus-xtend-unit.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [
+      {
+        "label": "Battery",
+        "value": "Up to 24 hours on low"
+      }
+    ],
+    "options": {}
+  },
+  {
+    "slug": "galilean-essential",
+    "name": "Galilean Essential",
+    "description": "Entry level loupes for students, hygienists and first time users.",
+    "images": [
+      "https://examvision.com/media/dcqks02f/ess-product-front-02_2023-02.jpg?width=1200&quality=80",
+      "https://examvision.com/media/uubfaroc/ess_product-back.jpg?width=1200&quality=80",
+      "https://examvision.com/media/mqxp4b5k/ess_header_02-2023.jpg?width=1200&quality=80",
+      "https://examvision.com/media/hrypxbis/2025-07-mag-carrousel-ess.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "loupes",
+      "name": "Loupes"
+    },
+    "subcategory": {
+      "slug": "galilean",
+      "name": "Galilean"
+    },
+    "specs": [],
+    "options": {
+      "MAGNIFICATION": [
+        "2.5x",
+        "3.0x"
+      ]
+    }
+  },
+  {
+    "slug": "curing-filter",
+    "name": "Curing filter",
+    "description": "Magnetic flip filter that blocks UV and near UV light.",
+    "images": [
+      "https://examvision.com/media/ihue14u1/2023-11-acce-page-new-curing-filter.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "led-connect-system",
+    "name": "LED Connect system",
+    "description": "Slide on mount that can be locked. Coaxial version for steeper angles.",
+    "images": [
+      "https://examvision.com/media/4dklbgyh/2024-coaxial-accesories.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "cable-clips",
+    "name": "Cable clips and adapters",
+    "description": "Hold the cable on the temples and on your clothes.",
+    "images": [
+      "https://examvision.com/media/rktbz4ci/acce_clips_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [],
+    "options": {}
+  },
+  {
+    "slug": "belt-clip",
+    "name": "Belt clip",
+    "description": "Clip with a ratchet that rotates.",
+    "images": [
+      "https://examvision.com/media/40sdpow0/acce_bellclip_01.jpg?width=1200&quality=80"
+    ],
+    "pdfUrl": null,
+    "category": {
+      "slug": "accessories",
+      "name": "Accessories"
+    },
+    "subcategory": {
+      "slug": "light-accessories",
+      "name": "Light accessories"
+    },
+    "specs": [],
+    "options": {}
+  }
+]

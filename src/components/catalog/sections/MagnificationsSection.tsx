@@ -6,7 +6,7 @@ import allMagnificationsPhoto from "@/assets/magnifications/all-mags.jpg";
 import headingPhoto from "@/assets/magnifications-heading.jpg";
 import RouteEnum, { catalogSectionRoute } from "@/enums/route.enum";
 import { cn } from "@/utils/cn";
-import { getCategoryProducts } from "@/api/catalog";
+import { getCategoryProducts } from "@/data/products";
 import { optionValues } from "@/utils/catalog";
 import { ButtonLink, Container } from "@/components/ui";
 import { ContentSection, InfoCard } from "@/components/sections/ContentSection";
@@ -33,7 +33,8 @@ const pdfLink = (index: number) => {
 
 export const MagnificationsSection = async () => {
   const t = await getTranslations("magnifications");
-  const [loupes, { common, magnifications }] = await Promise.all([getCategoryProducts("loupes"), getMessages()]);
+  const { common, magnifications } = await getMessages();
+  const loupes = getCategoryProducts("loupes");
   const lensSystems = mergeText(LENS_SYSTEMS, magnifications.lensSystems);
   const [galilean, kepler] = magnifications.lensSystems;
 
