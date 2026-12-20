@@ -141,23 +141,19 @@
       "magnifications": [
         {
           "fieldOfView": "6.5 cm",
-          "depthOfField": "8 cm",
-          "use": "General procedures and diagnosis."
+          "depthOfField": "8 cm"
         },
         {
           "fieldOfView": "6 cm",
-          "depthOfField": "7 cm",
-          "use": "Intricate restorative work."
+          "depthOfField": "7 cm"
         },
         {
           "fieldOfView": "5.5 cm",
-          "depthOfField": "6 cm",
-          "use": "Endodontics and fine detail."
+          "depthOfField": "6 cm"
         },
         {
           "fieldOfView": "5 cm",
-          "depthOfField": "5 cm",
-          "use": "Near-microscopic work."
+          "depthOfField": "5 cm"
         }
       ],
       "viewer": {
@@ -189,7 +185,7 @@
     "kepler-reflekt": {
       "hero": {
         "intro": "Sit upright and still see everything around you. Kepler Reflekt sits low in the lens, so your patient, your tools and your x-rays stay in view without taking the loupes off.",
-        "highlight": "The world's lightest reflective loupe: 4.0x and 6.0x"
+        "highlight": "Available in 2 magnifications: 4.0x and 6.0x"
       },
       "stats": [
         {
@@ -258,13 +254,11 @@
       "magnifications": [
         {
           "fieldOfView": "7.2 cm",
-          "depthOfField": "13 cm",
-          "use": "General procedures, diagnosis and all-day wear."
+          "depthOfField": "13 cm"
         },
         {
           "fieldOfView": "5.6 cm",
-          "depthOfField": "8 cm",
-          "use": "Intricate procedures that need high magnification."
+          "depthOfField": "8 cm"
         }
       ],
       "viewer": {
@@ -296,11 +290,11 @@
     "kepler-kompakt": {
       "hero": {
         "intro": "3.4x, 5.0x and 7.6x in our most compact Kepler. Redesigned in 2025 to be even lighter, with a refined fine focus for deep cavities and microsurgery.",
-        "highlight": "Our lightest high magnification loupe: up to 7.6x"
+        "highlight": "High on precision, featherlight on you."
       },
       "stats": [
         {
-          "value": "up to 7.6x",
+          "value": "3.4x | 5x | 7.6x",
           "label": "three magnifications"
         },
         {
@@ -361,18 +355,15 @@
       "magnifications": [
         {
           "fieldOfView": "9.5 cm",
-          "depthOfField": "11.5 cm",
-          "use": "General and restorative procedures."
+          "depthOfField": "11.5 cm"
         },
         {
           "fieldOfView": "6.2 cm",
-          "depthOfField": "8 cm",
-          "use": "Intricate restorative work."
+          "depthOfField": "8 cm"
         },
         {
           "fieldOfView": "4.3 cm",
-          "depthOfField": "3.5 cm",
-          "use": "Endodontics, microsurgery and deep cavities."
+          "depthOfField": "3.5 cm"
         }
       ],
       "viewer": {
@@ -400,7 +391,7 @@
     },
     "galilean-hd": {
       "hero": {
-        "intro": "The most comfortable loupe you will ever wear. Ultra-light titanium, a wide field of view and deep focus for full days of basic to intermediate work.",
+        "intro": "The most comfortable loupe you will ever wear. Ultra-light titanium, a wide field of view and deep focus deliver exceptional comfort and visual clarity throughout the working day. An excellent choice for a wide range of dental procedures.",
         "highlight": "4 magnifications: 2.3x, 2.8x, 3.3x, 3.8x"
       },
       "stats": [
@@ -474,23 +465,19 @@
       "magnifications": [
         {
           "fieldOfView": "12 cm",
-          "depthOfField": "28 cm",
-          "use": "Diagnosis and general procedures, with the widest view."
+          "depthOfField": "28 cm"
         },
         {
           "fieldOfView": "10.5 cm",
-          "depthOfField": "20 cm",
-          "use": "All-day wear for general dentistry."
+          "depthOfField": "20 cm"
         },
         {
           "fieldOfView": "8 cm",
-          "depthOfField": "15 cm",
-          "use": "Restorative and surgical work."
+          "depthOfField": "15 cm"
         },
         {
           "fieldOfView": "6.5 cm",
-          "depthOfField": "10 cm",
-          "use": "Intermediate procedures that need more detail."
+          "depthOfField": "10 cm"
         }
       ],
       "viewer": {
@@ -595,13 +582,11 @@
       "magnifications": [
         {
           "fieldOfView": "11 cm",
-          "depthOfField": "25 cm",
-          "use": "Hygiene, diagnosis and everyday work."
+          "depthOfField": "25 cm"
         },
         {
           "fieldOfView": "8.3 cm",
-          "depthOfField": "15 cm",
-          "use": "More detail for students and general dentistry."
+          "depthOfField": "15 cm"
         }
       ],
       "viewer": {
