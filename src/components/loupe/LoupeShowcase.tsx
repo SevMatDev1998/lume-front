@@ -50,7 +50,6 @@ export const LoupeShowcase = async ({ name, page }: LoupeShowcaseProps) => {
         <section className="bg-soft">
           <Container className="py-16 sm:py-22">
             <MagnificationViewer
-              image={page.details[0].image}
               magnifications={page.magnifications}
               viewer={page.viewer}
             />

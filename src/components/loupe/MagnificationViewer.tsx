@@ -1,17 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 import { useState } from "react";
 import { LoupePage } from "@/types";
 import { cn } from "@/utils/cn";
 
-type MagnificationViewerProps = Pick<LoupePage, "magnifications" | "viewer"> & {
-  image: StaticImageData;
-};
+type MagnificationViewerProps = Pick<LoupePage, "magnifications" | "viewer">;
 
 export const MagnificationViewer = ({
-  image,
   magnifications,
   viewer,
 }: MagnificationViewerProps) => {
@@ -29,13 +26,12 @@ export const MagnificationViewer = ({
     <div className="grid items-center gap-14 lg:grid-cols-2">
       <div className="relative mx-auto aspect-square w-full max-w-105 overflow-hidden rounded-full border border-line bg-soft">
         <Image
-          src={image}
+          src={current.image}
           alt={t("preview", { value: current.value })}
           fill
           unoptimized
           sizes="420px"
-          style={{ transform: `scale(${current.zoom})` }}
-          className="object-cover transition-transform duration-500"
+          className="scale-120 object-cover"
         />
       </div>
       <div>

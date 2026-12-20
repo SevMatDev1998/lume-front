@@ -35,6 +35,21 @@ import galileanEssentialBack from "@/assets/loupes/ge-back.jpg";
 import galileanEssentialGallery1 from "@/assets/loupes/ge-gallery-1.jpg";
 import galileanEssentialGallery2 from "@/assets/loupes/ge-gallery-2.jpg";
 import galileanEssentialGallery3 from "@/assets/loupes/ge-gallery-3.jpg";
+import galileanEssentialMag25 from "@/assets/magnifications/rows/galilean-essential-2-5.jpg";
+import galileanEssentialMag30 from "@/assets/magnifications/rows/galilean-essential-3-0.jpg";
+import galileanHdMag23 from "@/assets/magnifications/rows/galilean-hd-2-3.jpg";
+import galileanHdMag28 from "@/assets/magnifications/rows/galilean-hd-2-8.jpg";
+import galileanHdMag33 from "@/assets/magnifications/rows/galilean-hd-3-3.jpg";
+import galileanHdMag38 from "@/assets/magnifications/rows/galilean-hd-3-8.jpg";
+import keplerAdvancedMag40 from "@/assets/magnifications/rows/kepler-advanced-4-0.jpg";
+import keplerAdvancedMag50 from "@/assets/magnifications/rows/kepler-advanced-5-0.jpg";
+import keplerAdvancedMag60 from "@/assets/magnifications/rows/kepler-advanced-6-0.jpg";
+import keplerAdvancedMag70 from "@/assets/magnifications/rows/kepler-advanced-7-0.jpg";
+import keplerKompaktMag34 from "@/assets/magnifications/rows/kepler-kompakt-3-4.jpg";
+import keplerKompaktMag50 from "@/assets/magnifications/rows/kepler-kompakt-5-0.jpg";
+import keplerKompaktMag76 from "@/assets/magnifications/rows/kepler-kompakt-7-6.jpg";
+import keplerReflektMag40 from "@/assets/magnifications/rows/kepler-reflekt-4-0.jpg";
+import keplerReflektMag60 from "@/assets/magnifications/rows/kepler-reflekt-6-0.jpg";
 
 export const LOUPE_PAGES = {
   "kepler-advanced": {
@@ -66,10 +81,10 @@ export const LOUPE_PAGES = {
       },
     ],
     magnifications: [
-      { value: "4.0x", zoom: 1.2 },
-      { value: "5.0x", zoom: 1.5 },
-      { value: "6.0x", zoom: 1.8 },
-      { value: "7.0x", zoom: 2.15 },
+      { value: "4.0x", image: keplerAdvancedMag40 },
+      { value: "5.0x", image: keplerAdvancedMag50 },
+      { value: "6.0x", image: keplerAdvancedMag60 },
+      { value: "7.0x", image: keplerAdvancedMag70 },
     ],
     light: { image: keplerAdvancedLight },
     frames: [
@@ -106,8 +121,8 @@ export const LOUPE_PAGES = {
       },
     ],
     magnifications: [
-      { value: "4.0x", zoom: 1.2 },
-      { value: "6.0x", zoom: 1.8 },
+      { value: "4.0x", image: keplerReflektMag40 },
+      { value: "6.0x", image: keplerReflektMag60 },
     ],
     light: { image: keplerReflektLight },
     frames: [
@@ -143,9 +158,9 @@ export const LOUPE_PAGES = {
       },
     ],
     magnifications: [
-      { value: "3.4x", zoom: 1.1 },
-      { value: "5.0x", zoom: 1.5 },
-      { value: "7.6x", zoom: 2.3 },
+      { value: "3.4x", image: keplerKompaktMag34 },
+      { value: "5.0x", image: keplerKompaktMag50 },
+      { value: "7.6x", image: keplerKompaktMag76 },
     ],
     light: { image: keplerKompaktLight },
     frames: [
@@ -182,10 +197,10 @@ export const LOUPE_PAGES = {
       },
     ],
     magnifications: [
-      { value: "2.3x", zoom: 1.05 },
-      { value: "2.8x", zoom: 1.15 },
-      { value: "3.3x", zoom: 1.25 },
-      { value: "3.8x", zoom: 1.35 },
+      { value: "2.3x", image: galileanHdMag23 },
+      { value: "2.8x", image: galileanHdMag28 },
+      { value: "3.3x", image: galileanHdMag33 },
+      { value: "3.8x", image: galileanHdMag38 },
     ],
     light: { image: galileanHdLight },
     frames: [
@@ -223,8 +238,8 @@ export const LOUPE_PAGES = {
       },
     ],
     magnifications: [
-      { value: "2.5x", zoom: 1.1 },
-      { value: "3.0x", zoom: 1.2 },
+      { value: "2.5x", image: galileanEssentialMag25 },
+      { value: "3.0x", image: galileanEssentialMag30 },
     ],
     frames: [
       { image: galileanEssentialGallery1 },
