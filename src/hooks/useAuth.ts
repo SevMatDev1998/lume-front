@@ -13,7 +13,8 @@ const useAuth = () => {
   const { isLoading } = useGetInfoQuery(undefined, { skip: !hasToken });
   const { user, isLogin } = useAppSelector((state) => state.auth);
 
-  const status = hasToken === null || (hasToken && !isLogin && isLoading) ? "loading" : isLogin ? "user" : "guest";
+  const status =
+    hasToken === null ? "loading" : user ? "user" : hasToken && (isLogin || isLoading) ? "loading" : "guest";
 
   return { user, status } as const;
 };
