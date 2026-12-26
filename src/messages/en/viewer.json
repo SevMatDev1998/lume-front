@@ -33,15 +33,9 @@
   "zoom": {
     "label": "Simulated view through the loupe at the selected magnification",
     "simulated": "Simulated view",
-    "title": "Continuous zoom, {from} to {to}",
-    "text": "Drag the slider to zoom without steps or lens changes. On a computer, move over the image to look around.",
+    "title": "Magnification from {from} to {to}",
+    "text": "Drag the slider or pick a magnification to see the view through ExamVision loupes.",
     "magnification": "Magnification",
-    "times": "{value} times",
-    "views": {
-      "smile": "Full smile overview",
-      "incisors": "Two central incisors",
-      "enamel": "Enamel and gum line",
-      "surface": "Fine surface detail"
-    }
+    "times": "{value} times"
   }
 }

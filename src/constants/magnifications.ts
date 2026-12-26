@@ -1,9 +1,6 @@
 import galileanOverview from "@/assets/magnifications/overview-galilean.jpg";
 import keplerReflektOverview from "@/assets/magnifications/overview-kepler-reflekt.jpg";
 import keplerKompaktAdvancedOverview from "@/assets/magnifications/overview-kepler-kompakt-advanced.jpg";
-import zoomOverview from "@/assets/magnifications/zoom-1.webp";
-import zoomIncisors from "@/assets/magnifications/zoom-2.webp";
-import zoomDetail from "@/assets/magnifications/zoom-3.webp";
 import galileanHdRow23 from "@/assets/magnifications/rows/galilean-hd-2-3.jpg";
 import galileanEssentialRow25 from "@/assets/magnifications/rows/galilean-essential-2-5.jpg";
 import galileanHdRow28 from "@/assets/magnifications/rows/galilean-hd-2-8.jpg";
@@ -126,19 +123,17 @@ export const KEPLER_MAGNIFICATIONS = [
   },
 ];
 
-export const ZOOM_RANGE = { min: 3.3, max: 30, intro: 12 };
-
-export const ZOOM_LAYERS = [
-  { image: zoomOverview, magnification: 3.3, center: [0.5, 0.5], fadeIn: [0, 0] },
-  { image: zoomIncisors, magnification: 7.71, center: [0.4996, 0.4385], fadeIn: [6, 7.7] },
-  { image: zoomDetail, magnification: 9.32, center: [0.4995, 0.4376], fadeIn: [13, 17.5] },
+export const ZOOM_STEPS = [
+  { value: 2.3, image: galileanHdRow23, loupes: [{ slug: "galilean-hd", name: "Galilean HD" }] },
+  { value: 2.5, image: galileanEssentialRow25, loupes: [{ slug: "galilean-essential", name: "Galilean Essential" }] },
+  { value: 2.8, image: galileanHdRow28, loupes: [{ slug: "galilean-hd", name: "Galilean HD" }] },
+  { value: 3.0, image: galileanEssentialRow30, loupes: [{ slug: "galilean-essential", name: "Galilean Essential" }] },
+  { value: 3.3, image: galileanHdRow33, loupes: [{ slug: "galilean-hd", name: "Galilean HD" }] },
+  { value: 3.4, image: keplerKompaktRow34, loupes: [{ slug: "kepler-kompakt", name: "Kepler Kompakt" }] },
+  { value: 3.8, image: galileanHdRow38, loupes: [{ slug: "galilean-hd", name: "Galilean HD" }] },
+  { value: 4.0, image: keplerAdvancedRow40, loupes: [{ slug: "kepler-advanced", name: "Kepler Advanced" }, { slug: "kepler-reflekt", name: "Kepler Reflekt" }] },
+  { value: 5.0, image: keplerAdvancedRow50, loupes: [{ slug: "kepler-advanced", name: "Kepler Advanced" }, { slug: "kepler-kompakt", name: "Kepler Kompakt" }] },
+  { value: 6.0, image: keplerAdvancedRow60, loupes: [{ slug: "kepler-advanced", name: "Kepler Advanced" }, { slug: "kepler-reflekt", name: "Kepler Reflekt" }] },
+  { value: 7.0, image: keplerAdvancedRow70, loupes: [{ slug: "kepler-advanced", name: "Kepler Advanced" }] },
+  { value: 7.6, image: keplerKompaktRow76, loupes: [{ slug: "kepler-kompakt", name: "Kepler Kompakt" }] },
 ];
-
-export const ZOOM_MARKS = [3.3, 6, 12, 20, 30];
-
-export const ZOOM_VIEWS = [
-  { from: 3.3, view: "smile" },
-  { from: 6, view: "incisors" },
-  { from: 12, view: "enamel" },
-  { from: 20, view: "surface" },
-] as const;
