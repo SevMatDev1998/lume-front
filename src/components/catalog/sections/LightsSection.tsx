@@ -44,18 +44,19 @@ export const LightsSection = async () => {
       </PageHeading>
 
       <ContentSection id="range" title={lights.range}>
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <div className="flex flex-wrap justify-center gap-4 lg:gap-6">
           {products.map((light) => {
             const cardImage = LIGHT_CARD_IMAGES[light.slug];
             return (
-              <ModelCard
-                key={light.slug}
-                product={
-                  cardImage
-                    ? { ...light, images: [cardImage, ...light.images] }
-                    : light
-                }
-              />
+              <div key={light.slug} className="w-[calc(50%-8px)] lg:w-[calc(25%-18px)]">
+                <ModelCard
+                  product={
+                    cardImage
+                      ? { ...light, images: [cardImage, ...light.images] }
+                      : light
+                  }
+                />
+              </div>
             );
           })}
         </div>

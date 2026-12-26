@@ -4,7 +4,7 @@ import { useMessages, useTranslations } from "next-intl";
 import { FormEvent, useState, useSyncExternalStore } from "react";
 import toast from "react-hot-toast";
 import RouteEnum from "@/enums/route.enum";
-import { BOOKING_UTC_OFFSET, VISIT_PURPOSES, VISIT_TYPES } from "@/constants/booking";
+import { BOOKABLE_VISIT_TYPES, BOOKING_UTC_OFFSET, VISIT_PURPOSES } from "@/constants/booking";
 import { Button, ButtonLink, Field, Select, Textarea } from "@/components/ui";
 import { useCreateBookingMutation, useGetBusySlotsQuery, useGetScheduleQuery } from "@/services/booking/booking.service";
 import useApiErrorMessage from "@/hooks/useApiErrorMessage";
@@ -60,7 +60,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
   const firstDay = addDays(fromKey(today), 1);
   const lastDay = addDays(firstDay, schedule.daysAhead);
   const [month, setMonth] = useState(startOfMonth(firstDay));
-  const [visitType, setVisitType] = useState<VisitType>(VISIT_TYPES[0]);
+  const [visitType, setVisitType] = useState<VisitType>(BOOKABLE_VISIT_TYPES[0]);
   const [date, setDate] = useState<string>();
   const [time, setTime] = useState<string>();
   const [step, setStep] = useState<Step>("pick");
@@ -124,7 +124,6 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
           {t("text")}
         </p>
         <div className="flex flex-col gap-2 text-sm">
-          <span>◷ {t("duration")}</span>
           <span>◎ {BOOKING_TIME_ZONE}</span>
           {selectedLabel && (
             <span className="font-semibold">
@@ -134,7 +133,7 @@ const BookingWidget = ({ today, schedule }: { today: string; schedule: BookingSc
           )}
         </div>
         <div className="flex flex-col gap-2">
-          {VISIT_TYPES.map((type) => (
+          {BOOKABLE_VISIT_TYPES.map((type) => (
             <button
               key={type}
               onClick={() => setVisitType(type)}
