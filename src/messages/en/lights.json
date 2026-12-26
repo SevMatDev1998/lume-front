@@ -289,61 +289,6 @@
           ]
         }
       ]
-    },
-    "focus-bright-true": {
-      "hero": {
-        "intro": "The Focus LED system provides an evenly illuminated field of view in a slim, lightweight design.",
-        "highlight": "Gentle on the eyes with even, shadow-free light"
-      },
-      "stats": [
-        {
-          "value": "17 g",
-          "label": "lamp weight"
-        },
-        {
-          "value": "18,600 lux",
-          "label": "Focus Bright at 35 cm"
-        },
-        {
-          "value": "70 mm",
-          "label": "light spot at 35 cm"
-        },
-        {
-          "value": "6–24 h",
-          "label": "operating time"
-        }
-      ],
-      "features": [
-        {
-          "title": "Focus Bright",
-          "subtitle": "Bright, neutral white ≤6,500 Kelvin",
-          "points": [
-            "Light intensity 18,600 lux at 35 cm",
-            "Light spot, 70 mm at 35 cm",
-            "Brightness settings go in high, medium and low",
-            "Lamp weight only 17 g",
-            "Up to 6-24 hours operating time"
-          ]
-        },
-        {
-          "title": "Focus True",
-          "subtitle": "True colour, low-blue ≤6,000 Kelvin",
-          "points": [
-            "Light intensity 15,800 lux at 35 cm",
-            "Light spot, 70 mm at 35 cm",
-            "Brightness settings go in high, medium and low",
-            "Lamp weight only 17 g",
-            "Up to 6-24 hours operating time"
-          ]
-        },
-        {
-          "title": "Focus Xtend Control Unit",
-          "paragraphs": [
-            "ExamVision's range of lights is specially designed to give you the illumination you need and prefer. The Focus Xtend control unit is operated by pressing the front panel, with your hand or elbow. A short press will activate the unit, and further clicks will cycle the unit through low, medium and high settings. Focus Xtend gives you approx. 6 to 24 hours operating time depending on chosen light intensity.",
-            "Flicker-free video: artificial lighting appears continuous to our eyes, but it illuminates using high-frequency pulses of light. Flickering occurs on video when the frame rate captures different levels of light. ExamVision lights have been engineered to keep the level of illumination constant, so the end result will always be clear, flicker-free video."
-          ]
-        }
-      ]
     }
   }
 }

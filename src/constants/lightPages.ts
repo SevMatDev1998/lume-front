@@ -13,10 +13,6 @@ import alphaHero from "@/assets/lights/alpha-hero.jpg";
 import alpha1 from "@/assets/lights/alpha-1.jpg";
 import alpha2 from "@/assets/lights/alpha-2.jpg";
 import alpha3 from "@/assets/lights/alpha-3.jpg";
-import focusHero from "@/assets/lights/focus-hero.jpg";
-import focus1 from "@/assets/lights/focus-1.jpg";
-import focus2 from "@/assets/lights/focus-2.jpg";
-import focus3 from "@/assets/lights/focus-3.jpg";
 
 export const LIGHT_PAGES = {
   "total-pure-intense": {
@@ -37,7 +33,7 @@ export const LIGHT_PAGES = {
     hero: {
       image: nanoHero,
       background: "[--heading-bg:#3f4143]",
-      imageClassName: "lg:object-[15%_top]",
+      imageClassName: "max-lg:object-[8%_top] lg:object-[15%_top] lg:translate-x-[12%] lg:mask-l-from-75%",
     },
     features: [
       { image: nano1 },
@@ -54,17 +50,6 @@ export const LIGHT_PAGES = {
       { image: alpha1 },
       { image: alpha2 },
       { image: alpha3 },
-    ],
-  },
-  "focus-bright-true": {
-    hero: {
-      image: focusHero,
-      background: "[--heading-bg:#353332]",
-    },
-    features: [
-      { image: focus1 },
-      { image: focus2 },
-      { image: focus3 },
     ],
   },
 };

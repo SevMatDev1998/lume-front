@@ -36,8 +36,6 @@ export const SUPPORT_DOCUMENTS = {
         documents: [
           { path: "cpjohwfh/2026-12-07-tech-spec-total-intense-powergo.pdf" },
           { path: "pu3bale4/2026-12-07-tech-spec-total-pure-powergo.pdf" },
-          { path: "1giigas2/2026-09-08-tech-spec-focus-bright-focus-xtend-control-unit.pdf" },
-          { path: "ig3n04y4/2026-09-08-tech-spec-focus-true-focus-xtend-control-unit.pdf" },
           { path: "x1jnsksp/2026-09-08-tech-spec-essential-nano-focus-extend-control-unit.pdf" },
           { path: "cdnjph52/2026-09-08-tech-spec-essential-alpha-essential-alpha-control-unit.pdf" },
         ],

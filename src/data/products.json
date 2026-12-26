@@ -440,28 +440,6 @@
     }
   },
   {
-    "slug": "focus-bright-true",
-    "name": "Focus Bright & Focus True",
-    "description": "Focused light with a sharp, even spot.",
-    "images": [
-      "https://examvision.com/media/0cypdpe2/2026-04-focus-module.jpg?width=1200&quality=80",
-      "https://examvision.com/media/igufwksq/2026-04-focus-led-header.jpg?width=1200&quality=80",
-      "https://examvision.com/media/jv0b1u52/2026-04-focus-bright-beam.jpg?width=1200&quality=80",
-      "https://examvision.com/media/e1pdllgt/2026-04-focus-true-beam.jpg?width=1200&quality=80"
-    ],
-    "pdfUrl": null,
-    "category": {
-      "slug": "lights",
-      "name": "LED Lights"
-    },
-    "subcategory": {
-      "slug": "led-lights",
-      "name": "LED Lights"
-    },
-    "specs": [],
-    "options": {}
-  },
-  {
     "slug": "icon",
     "name": "Icon",
     "description": "An elegant titanium frame with a custom loupe angle, hidden cables and optional gemstones.",
